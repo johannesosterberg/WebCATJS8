@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 Johannes Osterberg, DN9ABC. Befehle und Umrechnungen nach Hamlib (https://github.com/Hamlib/Hamlib, LGPL 2.1 oder neuer),
+   Copyright (C) der dort genannten Autoren, Namen in QUELLEN.md. SPDX-License-Identifier: GPL-3.0-or-later */
 /* ---------- Icom ----------
    CI-V ist binär: FE FE Empfänger Absender Befehl … FD. Befehle laufen einzeln nacheinander, Senden ein und aus kommt immer zuerst dran. */
 const civ=(to,...b)=>new Uint8Array([0xFE,0xFE,to,0xE0,...b,0xFD]);

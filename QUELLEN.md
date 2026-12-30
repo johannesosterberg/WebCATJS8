@@ -6,11 +6,21 @@ WebJS8 steht unter der [GNU General Public License 3](LICENSE) oder neuer. Progr
 
 | Bestandteil | Herkunft | Lizenz | Wo |
 |---|---|---|---|
-| JS8: Protokoll, Kommandoliste, Fehlerkorrektur-Tabellen, Wörterbuch | [JS8Call](https://github.com/js8call/js8call), © 2018 Jordan Sherer KN4CRD und Mitwirkende | GPL 3 | `src/js8core.js`, `src/js8msg.js`, `src/woerter.gz` |
-| JS8: Erkennungsfolgen von FT8 und FT4 | [The FT4 and FT8 Communication Protocols](https://wsjt.sourceforge.io/FT4_FT8_QEX.pdf), S. Franke K9AN, B. Somerville G4WJS, J. Taylor K1JT, und [WSJT-X](https://wsjt.sourceforge.io/wsjtx.html) | GPL 3 | `src/js8core.js` |
-| Befehle und Umrechnungen der Funkgeräte, SWR- und S-Meter-Stützwerte | [Hamlib](https://github.com/Hamlib/Hamlib) und Mitwirkende, für das FTX-1 Terrell Deppe KJ5HST | LGPL 2.1 oder neuer | `src/gemeinsam/rig*.js` |
+| JS8: Protokoll, Kommandoliste, Fehlerkorrektur-Tabellen, Wörterbuch | [JS8Call](https://github.com/js8call/js8call), © 2018 Jordan Sherer KN4CRD und Mitwirkende, entstanden aus [WSJT-X](https://wsjt.sourceforge.io/wsjtx.html) | GPL 3 oder neuer | `src/js8core.js`, `src/js8msg.js`, `src/woerter.gz` |
+| JS8: Erkennungsfolgen von FT8 und FT4 | [The FT4 and FT8 Communication Protocols](https://wsjt.sourceforge.io/FT4_FT8_QEX.pdf), S. Franke K9AN, B. Somerville G4WJS, J. Taylor K1JT, und [WSJT-X](https://wsjt.sourceforge.io/wsjtx.html), © Joseph Taylor K1JT und die WSJT Development Group | GPL 3 oder neuer | `src/js8core.js` |
+| Befehle und Umrechnungen der Funkgeräte, SWR- und S-Meter-Stützwerte | [Hamlib](https://github.com/Hamlib/Hamlib), © Frank Singleton, Stephane Fillod, Nate Bargmann N0NB, Terry Embry, Michael Black W9MDB, Mikael Nousiainen OH3BHX, David Fannin KK6DF, Jeremy Miller KO4SSD, Juergen Rinas, Alessandro Zummo, J. Watson und weitere, für das FTX-1 © 2025 Terrell Deppe KJ5HST | LGPL 2.1 oder neuer, hier nach deren Abschnitt 3 unter der GPL weitergegeben | `src/gemeinsam/rig*.js` |
 
 Der Programmcode für Encoder, Decoder, Übersetzer und Oberflächen ist für dieses Projekt neu geschrieben nach dem Vorbild von JS8Call.
+
+Geändert gegenüber den Vorlagen: Im Dezember 2026 wurde alles in JavaScript neu geschrieben, der Decoder ist eine eigene Umsetzung. Tabellen und Wörterbuch sind inhaltlich unverändert.
+
+## Hinweis der WSJT Development Group
+
+JS8Call ist aus WSJT-X entstanden, und WebJS8 baut auf JS8Call auf. Die Autoren von WSJT-X verlangen dafür diesen Hinweis im Wortlaut:
+
+> The algorithms, source code, look-and-feel of WSJT-X and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, JT4, JT6M, JT9, JT44, JT65, JTMS, Q65, QRA64, ISCAT, and MSK144 are Copyright © 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Uwe Risse, DG2YCB; Brian Moran, N9ADG; John Nelson, G4KLA; Charles Suckling, DL3WDG; Roger Rehr, W3SZ; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; and other members of the WSJT Development Group.
+
+WebJS8 wird weder von der WSJT Development Group noch von JS8Call unterstützt oder empfohlen.
 
 ## Nachgeschlagen
 

@@ -5,7 +5,7 @@ Alles, was gerade zu hören ist. Neueste oben, UTC-Zeit. dB: Signalstärke. Hz: 
 Wen du auf diesem Band gehört hast, zuletzt gehörte oben. Die Entfernung steht dabei, sobald die Station ihr Feld gesendet hat. Am Ende steht, wie schnell sie zuletzt gesendet hat. Antworte am besten genauso schnell. „neu“ heißt: Sie hat dir geschrieben, während ein anderes Gespräch offen war. => Stations you have heard on this band, most recent at the top. The distance appears once the station has sent its grid. The last item is the speed it used most recently. It is best to reply at the same speed. “new” means it wrote to you while another conversation was open.
 CQ sucht jemanden zum Funken. Der Heartbeat ist nur ein Lebenszeichen: Andere Stationen melden oft automatisch zurück, wie stark sie dich hören. Beides wird einmal gesendet. Unter „Weitere JS8-Einstellungen“ kannst du es wiederholen lassen. => CQ looks for someone to talk to. The heartbeat is just a sign of life: other stations often report back automatically how well they hear you. Both are sent once. Under “More JS8 settings” you can have them repeated.
 Weitere JS8-Einstellungen => More JS8 settings
-Privates Projekt ohne Verbindung zu den Herstellern oder zu JS8Call. Ohne Gewähr, Senden auf eigene Verantwortung. => Private project, not connected with the manufacturers or with JS8Call. No warranty, transmit at your own responsibility.
+Privates Projekt ohne Verbindung zu den Herstellern, zu JS8Call oder zur WSJT Development Group. Ohne Gewähr, Senden auf eigene Verantwortung. => Private project, not connected with the manufacturers, JS8Call or the WSJT Development Group. No warranty, transmit at your own responsibility.
 Klick in den Wasserfall legt den Sendeton fest (rot). Klick auf ein grünes Rufzeichen öffnet das Gespräch. Ein „?“ ist JS8, das zu schwach oder gestört ist. Orange ist FT8 oder FT4, das kann diese App nicht lesen. => Click the waterfall to set your transmit tone (red). Click a green callsign to open the conversation. A “?” is JS8 that is too weak or disturbed. Orange is FT8 or FT4, which this app cannot read.
 Gespräch mit {r} öffnen => Open conversation with {r}
 JS8, Rufzeichen noch nicht empfangen => JS8, callsign not received yet
@@ -26,3 +26,5 @@ Gerade ist kein JS8 zu erkennen. => No JS8 to be seen right now.
 Erkennung von FT8 und FT4: => Detection of FT8 and FT4:
 Tonfolgen nach => Tone sequences from
 Quelltext: => Source code:
+WebJS8 baut auf JS8Call auf, © 2018 Jordan Sherer KN4CRD und Mitwirkende. JS8Call ist aus WSJT-X entstanden. Dafür gilt dieser Hinweis: => WebJS8 is based on JS8Call, © 2018 Jordan Sherer KN4CRD and contributors. JS8Call is derived from WSJT-X, to which this notice applies:
+von S. Franke K9AN, B. Somerville G4WJS und J. Taylor K1JT. => by S. Franke K9AN, B. Somerville G4WJS and J. Taylor K1JT.

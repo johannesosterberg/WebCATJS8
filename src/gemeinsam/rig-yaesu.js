@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 Johannes Osterberg, DN9ABC. Befehle und Umrechnungen nach Hamlib (https://github.com/Hamlib/Hamlib, LGPL 2.1 oder neuer),
+   Copyright (C) der dort genannten Autoren, Namen in QUELLEN.md. SPDX-License-Identifier: GPL-3.0-or-later */
 /* ---------- Andere Yaesu-Geräte ----------
    Fast dieselben Befehle wie am FTX-1, einige sind kürzer oder heißen anders. Was nicht in der Liste steht, geht nicht hinaus,
    denn manche Befehle bedeuten bei anderen Geräten etwas anderes (VM zum Beispiel schaltet um statt abzufragen). */

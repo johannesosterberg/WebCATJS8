@@ -1,9 +1,14 @@
 /* JS8-Kern: Kodieren und Dekodieren. Läuft im Hauptfenster und im Worker.
-   Fehlerkorrektur-Tabellen (NM, PAR), CRC und Rahmenaufbau nach JS8Call (https://github.com/js8call/js8call),
-   Copyright (C) 2018 Jordan Sherer KN4CRD und Mitwirkende, GPL 3. Demodulator eigene Umsetzung.
+   Copyright (C) 2026 Johannes Osterberg, DN9ABC (JavaScript-Fassung)
+   Copyright (C) 2018 Jordan Sherer KN4CRD und Mitwirkende (JS8Call, https://github.com/js8call/js8call)
+   Copyright (C) 2001-2026 Joseph Taylor K1JT und die WSJT Development Group (WSJT-X, Grundlage von JS8Call), voller Hinweis in QUELLEN.md
+   Geändert: im Dezember 2026 in JavaScript neu geschrieben, mit eigenem Decoder.
+   Fehlerkorrektur-Tabellen (NM, PAR), CRC und Rahmenaufbau nach JS8Call, Demodulator eigene Umsetzung.
    Zweite Stufe der Fehlerkorrektur (OSD): eigene Umsetzung des bekannten Verfahrens der geordneten Statistik.
    Erkennungsfolgen von FT8 und FT4 nach WSJT-X (Joe Taylor K1JT, Steve Franke K9AN, Bill Somerville G4WJS und Mitwirkende), GPL 3.
-   Lizenz dieser Datei: GNU General Public License, Version 3 oder neuer. */
+   Dieses Programm ist freie Software: Du darfst es unter den Bedingungen der GNU General Public License, Version 3 oder (nach deiner Wahl)
+   jeder späteren Version, weitergeben und ändern. Es kommt OHNE JEDE GEWÄHR. Lizenztext: LICENSE oder https://www.gnu.org/licenses/.
+   SPDX-License-Identifier: GPL-3.0-or-later */
 function JS8Core(){
 /* Betriebsarten: T Symboldauer s, P Durchgang s, D Startverzögerung s, id Kennung in JS8Call */
 const MODES={normal:{id:0,T:.16,P:15,D:.5,c:0},fast:{id:1,T:.1,P:10,D:.2,c:1},turbo:{id:2,T:.05,P:6,D:.1,c:1},slow:{id:4,T:.32,P:30,D:.5,c:1}};

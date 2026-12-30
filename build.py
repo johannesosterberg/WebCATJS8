@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Setzt WebJS8 zu einer einzigen HTML-Datei zusammen: src/app.html -> docs/index.html (von dort startet server.py, und GitHub Pages kann den Ordner direkt ausliefern).
+"""Setzt WebJS8 zu einer einzigen HTML-Datei zusammen: src/app.html -> docs/index.html (GitHub Pages und server.py liefern den Ordner aus).
 
 Marken im Quelltext:  /*@@datei@@*/ in CSS und JavaScript, <!--@@datei@@--> in HTML. Der Pfad gilt ab src/. Dateien dürfen wieder Marken enthalten.
 """

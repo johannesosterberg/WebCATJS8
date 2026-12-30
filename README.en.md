@@ -6,6 +6,8 @@ JS8 in your browser: free text messages over shortwave, even with very weak sign
 
 The protocol comes from [JS8Call](https://github.com/js8call/js8call), so WebJS8 is built to work with stations running JS8Call. It is a private project and not part of JS8Call.
 
+**[Open WebJS8 in your browser](https://johannesosterberg.github.io/WebJS8/)** (Google Chrome or Microsoft Edge on a computer)
+
 ![WebJS8 with waterfall, conversation and stations, sample data](bilder/js8.png)
 
 The picture shows sample data with a simulated radio.
@@ -24,16 +26,28 @@ Not included yet: message inbox (MSG TO, QUERY MSGS) and relaying through other 
 
 ## Getting started
 
-You need **Google Chrome or Microsoft Edge** on a computer (Safari and Firefox cannot talk to serial devices) and **Python 3**.
+There is nothing to install:
+
+1. Open **[https://johannesosterberg.github.io/WebJS8/](https://johannesosterberg.github.io/WebJS8/)** in **Google Chrome or Microsoft Edge** on a computer. Safari and Firefox cannot talk to serial devices.
+2. Connect the radio to the computer over USB and click “Connect”.
+3. Click “Start receiving” and allow the microphone on every visit. This is how the browser gets the audio from the radio.
+
+GitHub only delivers the page, everything else runs on your computer. WebJS8 does not send any data to the internet, and logbook and settings stay in your browser. Only if you let it find your grid square by location does the browser ask its location service.
+
+### Without internet: start it from your own computer
+
+Useful for portable operation, for example. You also need **Python 3**.
 
 1. Download the project (green “Code” button, then “Download ZIP”) and unpack it.
 2. Start it:
    - **Mac:** double-click `WebJS8 starten.command`. The first time, macOS blocks the file because it comes from the internet. Allow it in System Settings → Privacy & Security.
    - **Windows:** double-click `WebJS8 starten.bat` (not tested).
    - **Linux or by hand:** `python3 server.py` (not tested on Linux).
-3. The browser opens `http://localhost:8736/`. Click “Connect”, then “Start receiving”.
+3. The browser opens `http://localhost:8736/`.
 
-Everything runs on your computer. Logbook and settings stay in your browser.
+**Why does this need a server?** Double-clicking the HTML file is not enough. For files on your disk (`file://`), Chrome does not remember the microphone permission and therefore does not reveal the audio outputs either. Without an audio output, WebJS8 cannot transmit. A web page can get lasting access to audio and USB, but only at a secure address: `https://` as in the online version, or `http://localhost` on your own computer. That is what `server.py` is for. It only serves this page and cannot be reached from other computers.
+
+The browser keeps logbook and settings separately for each address, so the online version and the version on your computer each have their own logbook.
 
 ## Radios
 
@@ -63,8 +77,12 @@ No framework, no packages. `python3 build.py` builds a single HTML file in `docs
 
 ## License and liability
 
-[GNU General Public License 3](LICENSE) or later. Sources and third-party parts are listed in [QUELLEN.md](QUELLEN.md) (German).
+[GNU General Public License 3](LICENSE) or later. © 2026 Johannes Osterberg, DN9ABC. All sources and third-party parts are listed in [QUELLEN.md](QUELLEN.md) (German).
+
+WebJS8 is based on [JS8Call](https://github.com/js8call/js8call), © 2018 Jordan Sherer KN4CRD and contributors. JS8Call is derived from [WSJT-X](https://wsjt.sourceforge.io/wsjtx.html), to which this notice applies:
+
+> The algorithms, source code, look-and-feel of WSJT-X and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, JT4, JT6M, JT9, JT44, JT65, JTMS, Q65, QRA64, ISCAT, and MSK144 are Copyright © 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Uwe Risse, DG2YCB; Brian Moran, N9ADG; John Nelson, G4KLA; Charles Suckling, DL3WDG; Roger Rehr, W3SZ; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; and other members of the WSJT Development Group.
 
 Use at your own risk. I am not liable for damage caused by using this software, for example to the radio, amplifier, antenna or computer. This does not apply in cases of intent or gross negligence, or where the law requires liability.
 
-Idea and testing: Johannes Osterberg, DN9ABC. Programmed with Claude Code (Claude Opus 5.6). Private project, not connected with the manufacturers, JS8Call or WSJT-X.
+Idea and testing: Johannes Osterberg, DN9ABC. Programmed with Claude Code (Claude Opus 5.6). Private project, not connected with the manufacturers, JS8Call or the WSJT Development Group.

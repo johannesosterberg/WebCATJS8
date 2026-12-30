@@ -7,16 +7,22 @@
 
   Quellen
   - JS8-Protokoll, Kommandoliste, Fehlerkorrektur-Tabellen und Wörterbuch: JS8Call, (C) 2018 Jordan Sherer KN4CRD und
-    Mitwirkende, GPL 3. https://github.com/js8call/js8call  Encoder, Decoder und Textschicht sind danach neu in JavaScript geschrieben.
+    Mitwirkende, GPL 3 oder neuer. https://github.com/js8call/js8call  Encoder, Decoder und Textschicht sind danach neu in JavaScript geschrieben.
   - Tonfolgen von FT8 und FT4, nur zum Erkennen: S. Franke K9AN, B. Somerville G4WJS, J. Taylor K1JT, "The FT4 and FT8 Communication
     Protocols", QEX 2020. https://wsjt.sourceforge.io/FT4_FT8_QEX.pdf
+  - JS8Call ist aus WSJT-X entstanden. Hinweis der WSJT Development Group:
+    The algorithms, source code, look-and-feel of WSJT-X and related programs, and protocol specifications for the modes FSK441, FST4,
+    FST4W, FT4, FT8, JT4, JT6M, JT9, JT44, JT65, JTMS, Q65, QRA64, ISCAT, and MSK144 are Copyright © 2001-2026 by one or more of the
+    following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Uwe Risse, DG2YCB;
+    Brian Moran, N9ADG; John Nelson, G4KLA; Charles Suckling, DL3WDG; Roger Rehr, W3SZ; Greg Beam, KI7MT; Michael Black, W9MDB; Edson
+    Pereira, PY2SDR; Philip Karn, KA9Q; and other members of the WSJT Development Group.
   - CAT-Befehle: Yaesu, "FTX-1 CAT Operation Reference Manual" (2507-B), ergänzt um Antworten eines echten Geräts.
   - SWR-Umrechnung: Hamlib, rigs/yaesu/ftx1/ftx1.h, Terrell Deppe KJ5HST, LGPL 2.1 oder neuer.
   - Länderkürzel: eigene Tabelle, abgeglichen mit cty.dat von Jim Reisert AD1C.
   - Andere Funkgeräte: Befehle und Umrechnungen nach Hamlib (LGPL 2.1 oder neuer, https://github.com/Hamlib/Hamlib), Menünummern nach den
     Handbüchern der Hersteller und wfview (https://wfview.org/). An echten Geräten nicht getestet.
 
-  Privates Projekt, keine Verbindung zu Yaesu oder JS8Call. Senden auf eigene Verantwortung.
+  Privates Projekt, keine Verbindung zu Yaesu, JS8Call oder der WSJT Development Group. Senden auf eigene Verantwortung.
 -->
 <html lang="de">
 <head>
@@ -32,6 +38,7 @@ main,header{max-width:1400px;margin:auto;padding-left:16px;padding-right:16px}bo
 #ftRows.only tbody tr:not(.cq):not(.mine):not(.own){display:none}
 #ftHelp{margin-bottom:12px}#ftHelp+.panel{margin-top:0}#jsGuide{margin-bottom:12px}#jsGuide+.panel{margin-top:0}#jsGuide p,#jsGuide ol{max-width:75ch}#jsGuide ol{margin:0;padding-left:22px}#jsGuide li{margin:6px 0}#ftHelp ol{margin:0;padding-left:22px;max-width:75ch}#ftHelp li{margin:5px 0}#ftCheck{list-style:none;padding:0;margin:0;font-size:14px}#ftCheck .good{color:var(--ok)}#ftCheck .bad{color:#ff9c91}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.two{align-items:end}#myGrid::placeholder{text-transform:none}.loc{display:flex;gap:6px;margin-top:4px}.two .loc input{margin-top:0;min-width:0;flex:1}#gridGo{padding:0;width:40px;flex:none;display:grid;place-items:center}#gridInfo:empty{display:none}#jsMore>*+*{margin-top:12px}#jsMore .hint{margin-top:4px}#jsMore .two select{width:100%}.two label,.full{font-size:14px;display:block}.two input,.full select{width:100%;margin-top:4px;accent-color:var(--acc)}#myCall,#myGrid{text-transform:uppercase}
+.hinweis{max-width:720px;margin:8px auto 0;line-height:1.5}
 footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:var(--dim);text-align:center}
 #ftRows .land{white-space:nowrap}
 #wfZone span{position:absolute;top:0;height:270px;border-left:1px dashed rgba(236,234,228,.55);pointer-events:none}#wfUse{position:relative;height:42px;font-size:12px;margin-top:3px}#wfUse span{position:absolute;height:19px;line-height:19px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:3px;text-align:center}#wfSig{position:absolute;top:0;left:0;right:0;height:46px;pointer-events:none;overflow:hidden}#wfSig>*{position:absolute;height:19px;min-height:0;line-height:19px;padding:0;border:0;border-radius:3px;font-size:12px;font-weight:400;text-align:center;white-space:nowrap;pointer-events:auto}#wfSig .js{background:#2f5a3a;color:#e6f5e9}#wfSig button.js{font-weight:600;cursor:pointer}#wfSig button.js:hover{background:#3c754b}#wfSig .no{background:#3c454a;color:var(--text)}#wfSig .ot{background:#6b4a17;color:#ffe9c4}#wfUse .hb{background:#3c454a;color:var(--text)}#wfUse .js{background:#2f5a3a;color:#e6f5e9}#wfUse .ot{top:21px;background:#6b4a17;color:#ffe9c4}
@@ -179,8 +186,9 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
   <input type="checkbox" id="arm" hidden>
   <section class="panel" id="more" style="margin-bottom:24px"><h2>Weitere Einstellungen</h2><div class="opts"><div><label class="arm"><input type="checkbox" id="wakeOn" checked> Computer beim Empfang wach halten</label></div><div><button id="dimGo" aria-pressed="false" title="Bildschirm am Funkgerät dunkel oder wieder hell stellen" disabled>Display dunkel</button><p class="hint">Stellt nur den Bildschirm am Funkgerät auf die kleinste Helligkeit, die LEDs bleiben an. Beim Trennen kommt deine Helligkeit zurück.</p></div></div></section>
 </main>
-<footer>Johannes Osterberg, DN9ABC
+<footer>© 2026 Johannes Osterberg, DN9ABC
 <!--@@gemeinsam/haftung.html@@-->
+<!--@@hinweis-wsjtx.html@@-->
 <details><summary>Quellen und Lizenzen</summary><ul>
 <li><b>Entstehung:</b> Idee und Test von Johannes Osterberg, DN9ABC. Programmiert mit Claude Code (Claude Opus 5.6).</li>
 <li><b>JS8:</b> Protokoll, Kommandos, Fehlerkorrektur-Tabellen und Wörterbuch aus <a href="https://github.com/js8call/js8call" target="_blank" rel="noopener">JS8Call</a> von Jordan Sherer KN4CRD und Mitwirkenden, GPL 3. Encoder und Decoder sind danach neu in JavaScript geschrieben.</li>
@@ -190,7 +198,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 <!--@@gemeinsam/quelle-steuerung.html@@-->
 <li><b>SWR-Umrechnung:</b> Stützwerte aus <a href="https://github.com/Hamlib/Hamlib/blob/master/rigs/yaesu/ftx1/ftx1.h" target="_blank" rel="noopener">Hamlib</a>, Datei von Terrell Deppe KJ5HST, LGPL 2.1 oder neuer.</li>
 <li><b>Länder:</b> eigene Tabelle, abgeglichen mit <a href="https://www.country-files.com/" target="_blank" rel="noopener">cty.dat</a> von Jim Reisert AD1C.</li>
-<li>Privates Projekt ohne Verbindung zu den Herstellern oder zu JS8Call. Ohne Gewähr, Senden auf eigene Verantwortung.</li></ul></details></footer>
+<li>Privates Projekt ohne Verbindung zu den Herstellern, zu JS8Call oder zur WSJT Development Group. Ohne Gewähr, Senden auf eigene Verantwortung.</li></ul></details></footer>
 <div id="tip" role="status" hidden></div>
 <script type="text/plain" id="woerter">/*@@woerter.gz@@*/</script>
 <script>

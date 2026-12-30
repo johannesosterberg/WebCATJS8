@@ -6,6 +6,8 @@ JS8 im Browser: freie Textnachrichten über Kurzwelle, auch bei sehr schwachen S
 
 Das Protokoll stammt von [JS8Call](https://github.com/js8call/js8call), WebJS8 ist also dafür gebaut, sich mit JS8Call-Stationen zu verstehen. Es ist ein privates Projekt und gehört nicht zu JS8Call.
 
+**[WebJS8 im Browser öffnen](https://johannesosterberg.github.io/WebJS8/)** (Google Chrome oder Microsoft Edge auf einem Computer)
+
 ![WebJS8 mit Wasserfall, Gespräch und Stationen, Beispieldaten](bilder/js8.png)
 
 Das Bild zeigt Beispieldaten mit einem nachgebildeten Funkgerät.
@@ -24,16 +26,28 @@ Noch nicht dabei: Postfach (MSG TO, QUERY MSGS) und Weiterleiten über andere St
 
 ## Starten
 
-Du brauchst **Google Chrome oder Microsoft Edge** auf einem Computer (Safari und Firefox können keine seriellen Geräte ansprechen) und **Python 3**.
+Es gibt nichts zu installieren:
+
+1. Öffne **[https://johannesosterberg.github.io/WebJS8/](https://johannesosterberg.github.io/WebJS8/)** in **Google Chrome oder Microsoft Edge** auf einem Computer. Safari und Firefox können keine seriellen Geräte ansprechen.
+2. Verbinde das Funkgerät per USB mit dem Computer und klicke auf „Verbinden“.
+3. Klicke auf „Empfang starten“ und erlaube das Mikrofon mit „Bei jedem Besuch zulassen“. Gemeint ist damit der Ton des Funkgeräts. „FTX-1 einrichten“ erklärt den Rest.
+
+GitHub liefert nur die Seite aus, danach läuft alles auf deinem Computer. WebJS8 überträgt keine Daten ins Internet, Logbuch und Einstellungen liegen nur in deinem Browser. Nur wenn du dein Feld per Standort ermitteln lässt, fragt der Browser seinen Standortdienst.
+
+### Ohne Internet: vom eigenen Computer starten
+
+Praktisch zum Beispiel für den Betrieb unterwegs. Dafür brauchst du zusätzlich **Python 3**.
 
 1. Lade das Projekt herunter (grüner Knopf „Code“, dann „Download ZIP“) und entpacke es.
 2. Starte es:
    - **Mac:** Doppelklick auf `WebJS8 starten.command`. Beim ersten Mal blockiert macOS die Datei, weil sie aus dem Internet stammt. Gib sie unter Systemeinstellungen → Datenschutz & Sicherheit frei.
    - **Windows:** Doppelklick auf `WebJS8 starten.bat` (nicht getestet).
    - **Linux oder von Hand:** `python3 server.py` (unter Linux nicht getestet).
-3. Der Browser öffnet `http://localhost:8736/`. Klicke auf „Verbinden“ und dann auf „Empfang starten“. „FTX-1 einrichten“ erklärt den Rest.
+3. Der Browser öffnet `http://localhost:8736/`.
 
-Alles läuft auf deinem Computer. Logbuch und Einstellungen liegen nur in deinem Browser.
+**Warum braucht es dafür einen Server?** Ein Doppelklick auf die HTML-Datei reicht nicht. Bei Dateien von der Festplatte (`file://`) merkt sich Chrome die Mikrofon-Erlaubnis nicht und gibt deshalb auch die Tonausgänge nicht frei. Ohne Tonausgang kann WebJS8 nicht senden. Eine Webseite bekommt dauerhaft Zugriff auf Ton und USB, aber nur unter einer sicheren Adresse: `https://` wie bei der Online-Fassung oder `http://localhost` auf dem eigenen Computer. Genau dafür ist `server.py` da. Es liefert nur diese Seite aus und ist von anderen Computern nicht erreichbar.
+
+Der Browser speichert Logbuch und Einstellungen getrennt für jede Adresse. Die Online-Fassung und die Fassung auf deinem Computer haben also jeweils ein eigenes Logbuch.
 
 ## Funkgeräte
 
@@ -74,12 +88,16 @@ server.py        liefert docs/ auf diesem Computer aus
 - **Testen:** `test/geraete.html` in Chrome öffnen. Die Seite prüft alle Geräte außer dem FTX-1 und sendet nichts.
 - **Neues Gerät:** Tabelle in `src/gemeinsam/rigs.js` ergänzen, Nachbau in `test/nachbau.js` dazu. Innen spricht die App die CAT-Sprache des FTX-1, die Dateien `rig-yaesu.js`, `rig-icom.js` und `rig-kenwood.js` übersetzen.
 - **Sprache:** Die Oberfläche ist deutsch geschrieben. Die englischen Texte stehen in den `en.txt`, je Zeile `deutsch => englisch`.
-- **Online stellen:** Der Ordner `docs/` lässt sich mit GitHub Pages ausliefern (Settings → Pages → Branch `main`, Ordner `/docs`).
+- **Online-Fassung:** GitHub Pages liefert den Ordner `docs/` aus dem Branch `main` aus. In einer eigenen Kopie des Projekts schaltest du das unter Settings → Pages ein.
 
 ## Lizenz und Haftung
 
-[GNU General Public License 3](LICENSE) oder neuer. Verwendete Quellen und fremde Bestandteile stehen in [QUELLEN.md](QUELLEN.md).
+[GNU General Public License 3](LICENSE) oder neuer. © 2026 Johannes Osterberg, DN9ABC. Alle Quellen und fremden Bestandteile stehen in [QUELLEN.md](QUELLEN.md).
+
+WebJS8 baut auf [JS8Call](https://github.com/js8call/js8call) auf, © 2018 Jordan Sherer KN4CRD und Mitwirkende. JS8Call ist aus [WSJT-X](https://wsjt.sourceforge.io/wsjtx.html) entstanden. Dafür gilt dieser Hinweis:
+
+> The algorithms, source code, look-and-feel of WSJT-X and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, JT4, JT6M, JT9, JT44, JT65, JTMS, Q65, QRA64, ISCAT, and MSK144 are Copyright © 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Uwe Risse, DG2YCB; Brian Moran, N9ADG; John Nelson, G4KLA; Charles Suckling, DL3WDG; Roger Rehr, W3SZ; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; and other members of the WSJT Development Group.
 
 Nutzung auf eigene Gefahr. Ich hafte nicht für Schäden, die durch die Nutzung entstehen, zum Beispiel an Funkgerät, Endstufe, Antenne oder Computer. Das gilt nicht bei Vorsatz oder grober Fahrlässigkeit und nicht, soweit das Gesetz eine Haftung zwingend vorschreibt.
 
-Idee und Test: Johannes Osterberg, DN9ABC. Programmiert mit Claude Code (Claude Opus 5.6). Privates Projekt ohne Verbindung zu den Herstellern, zu JS8Call oder WSJT-X.
+Idee und Test: Johannes Osterberg, DN9ABC. Programmiert mit Claude Code (Claude Opus 5.6). Privates Projekt ohne Verbindung zu den Herstellern, zu JS8Call oder zur WSJT Development Group.

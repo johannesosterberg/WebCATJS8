@@ -1,3 +1,5 @@
+/* Copyright (C) 2026 Johannes Osterberg, DN9ABC. Befehle und Umrechnungen nach Hamlib (https://github.com/Hamlib/Hamlib, LGPL 2.1 oder neuer),
+   Copyright (C) der dort genannten Autoren, Namen in QUELLEN.md. SPDX-License-Identifier: GPL-3.0-or-later */
 /* ---------- Funkgeräte ----------
    Alle Apps sprechen innen die CAT-Sprache des FTX-1. Für andere Geräte übersetzt ein Zwischenstück am Anschluss:
    rig-yaesu.js, rig-icom.js und rig-kenwood.js (Kenwood und Elecraft). Hier stehen nur die Tabellen.

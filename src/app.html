@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!--
+  WebJS8: JS8 im Browser für das Yaesu FTX-1 und andere Funkgeräte
+  Copyright (C) 2026 Johannes Osterberg, DN9ABC. Programmiert mit Claude Code (Claude Opus 5.6).
+  Dieses Programm ist freie Software unter der GNU General Public License, Version 3 oder neuer. Ohne jede Gewähr.
+  Lizenztext: LICENSE im Hauptordner oder https://www.gnu.org/licenses/gpl-3.0.html
+
+  Quellen
+  - JS8-Protokoll, Kommandoliste, Fehlerkorrektur-Tabellen und Wörterbuch: JS8Call, (C) 2018 Jordan Sherer KN4CRD und
+    Mitwirkende, GPL 3. https://github.com/js8call/js8call  Encoder, Decoder und Textschicht sind danach neu in JavaScript geschrieben.
+  - Tonfolgen von FT8 und FT4, nur zum Erkennen: S. Franke K9AN, B. Somerville G4WJS, J. Taylor K1JT, "The FT4 and FT8 Communication
+    Protocols", QEX 2020. https://wsjt.sourceforge.io/FT4_FT8_QEX.pdf
+  - CAT-Befehle: Yaesu, "FTX-1 CAT Operation Reference Manual" (2507-B), ergänzt um Antworten eines echten Geräts.
+  - SWR-Umrechnung: Hamlib, rigs/yaesu/ftx1/ftx1.h, Terrell Deppe KJ5HST, LGPL 2.1 oder neuer.
+  - Länderkürzel: eigene Tabelle, abgeglichen mit cty.dat von Jim Reisert AD1C.
+  - Andere Funkgeräte: Befehle und Umrechnungen nach Hamlib (LGPL 2.1 oder neuer, https://github.com/Hamlib/Hamlib), Menünummern nach den
+    Handbüchern der Hersteller und wfview (https://wfview.org/). An echten Geräten nicht getestet.
+
+  Privates Projekt, keine Verbindung zu Yaesu oder JS8Call. Senden auf eigene Verantwortung.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebJS8 für FTX-1</title>
+<style>
+/*@@gemeinsam/digital.css@@*/
+main,header{max-width:1400px;margin:auto;padding-left:16px;padding-right:16px}body{--breite:1400px}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.rows td{font-size:14px;color:var(--dim);vertical-align:top}.rows td:not(:last-child){padding-top:6px}.rows .slot td{text-align:left!important;font-size:12px;padding-top:8px}
+.rows button{white-space:pre-wrap;overflow-wrap:anywhere}.rows .own button{color:#9cc7ee}.rows .hb button{color:var(--dim)}#jsText{width:100%;margin-top:4px;font:inherit;color:var(--text);background:#30363a;border:1px solid var(--line);border-radius:6px;padding:8px 11px;resize:vertical;text-transform:uppercase}#jsTo{text-transform:uppercase}#jsTo::placeholder{text-transform:none}#jsAuto{accent-color:var(--acc)!important}#ftDx:empty{display:none}
+#ftRows.only tbody tr:not(.cq):not(.mine):not(.own){display:none}
+#ftHelp{margin-bottom:12px}#ftHelp+.panel{margin-top:0}#jsGuide{margin-bottom:12px}#jsGuide+.panel{margin-top:0}#jsGuide p,#jsGuide ol{max-width:75ch}#jsGuide ol{margin:0;padding-left:22px}#jsGuide li{margin:6px 0}#ftHelp ol{margin:0;padding-left:22px;max-width:75ch}#ftHelp li{margin:5px 0}#ftCheck{list-style:none;padding:0;margin:0;font-size:14px}#ftCheck .good{color:var(--ok)}#ftCheck .bad{color:#ff9c91}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.two{align-items:end}#myGrid::placeholder{text-transform:none}.loc{display:flex;gap:6px;margin-top:4px}.two .loc input{margin-top:0;min-width:0;flex:1}#gridGo{padding:0;width:40px;flex:none;display:grid;place-items:center}#gridInfo:empty{display:none}#jsMore>*+*{margin-top:12px}#jsMore .hint{margin-top:4px}#jsMore .two select{width:100%}.two label,.full{font-size:14px;display:block}.two input,.full select{width:100%;margin-top:4px;accent-color:var(--acc)}#myCall,#myGrid{text-transform:uppercase}
+footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:var(--dim);text-align:center}
+#ftRows .land{white-space:nowrap}
+#wfZone span{position:absolute;top:0;height:270px;border-left:1px dashed rgba(236,234,228,.55);pointer-events:none}#wfUse{position:relative;height:42px;font-size:12px;margin-top:3px}#wfUse span{position:absolute;height:19px;line-height:19px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:3px;text-align:center}#wfSig{position:absolute;top:0;left:0;right:0;height:46px;pointer-events:none;overflow:hidden}#wfSig>*{position:absolute;height:19px;min-height:0;line-height:19px;padding:0;border:0;border-radius:3px;font-size:12px;font-weight:400;text-align:center;white-space:nowrap;pointer-events:auto}#wfSig .js{background:#2f5a3a;color:#e6f5e9}#wfSig button.js{font-weight:600;cursor:pointer}#wfSig button.js:hover{background:#3c754b}#wfSig .no{background:#3c454a;color:var(--text)}#wfSig .ot{background:#6b4a17;color:#ffe9c4}#wfUse .hb{background:#3c454a;color:var(--text)}#wfUse .js{background:#2f5a3a;color:#e6f5e9}#wfUse .ot{top:21px;background:#6b4a17;color:#ffe9c4}
+.tri{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,.8fr);gap:12px;margin:12px 0}.tri>.panel{margin-top:0}.tri.set{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;margin-bottom:24px}
+.col{display:flex;flex-direction:column}.col .rows,#jsHeard{flex:1 1 0;min-height:0;height:auto;overflow:auto}.flt{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.flt label{display:flex;gap:7px;align-items:center;min-height:28px}.flt input{accent-color:var(--acc)}
+#ftRows,#ftRows tbody{display:block}#ftRows tr{display:grid;grid-template-columns:auto auto auto auto 1fr;column-gap:12px;padding:5px 4px 3px 8px;border-bottom:1px solid #23282b}#ftRows td{padding:0;font-size:12px;text-align:left}#ftRows td:nth-child(2):not(.tx)::after{content:" dB"}#ftRows td:nth-child(3)::after{content:" Hz"}#ftRows td:last-child{grid-column:1/-1}#ftRows td small{font-size:12px;color:var(--dim)}#ftRows td small.x{color:var(--text);font-weight:600}#ftRows td button{padding:0 4px 0 0;min-height:26px;font-size:15px}
+#ftRows.nohb tr.hb{display:none}#ftRows tr.sel{box-shadow:inset 3px 0 var(--acc)}
+.talkh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}.talkh h2{margin:0}.to{display:flex;gap:10px;align-items:center;font-size:14px}.to input{flex:1;min-width:0}#jsForm #ftDx{margin-top:10px;font-size:17px}
+#jsChat{height:290px;overflow:auto;background:var(--well);border-radius:6px;margin:10px 0;padding:10px;display:flex;flex-direction:column;gap:8px}#jsChat>:first-child{margin-top:auto}#jsChat .b{max-width:86%;align-self:flex-start;background:#2c3236;border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}#jsChat .b.me{align-self:flex-end;background:#24435a}#jsChat .b.ot{background:none;border:1px solid var(--line);color:var(--dim)}#jsChat small{display:block;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}#jsChat .me small{color:#b4cde0}#jsChat .no{margin:auto;max-width:34ch;text-align:center;color:var(--dim);font-size:14px}
+#jsCmds{margin-bottom:10px}#jsCmds button{font-size:13px;min-height:32px;padding:5px 9px}#jsCmds.none{display:none}.act{align-items:center;margin-top:8px}.act .arm{margin:0;flex:1 0 100%}#jsAll{accent-color:var(--acc)}
+#jsHeard{margin-top:4px}#jsHeard button{display:grid;grid-template-columns:1fr auto;gap:1px 8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 8px;min-height:0;font-variant-numeric:tabular-nums}#jsHeard button:hover{background:#2f353a}#jsHeard button[aria-pressed=true]{background:#333a3f;box-shadow:inset 3px 0 var(--acc)}#jsHeard small{font-size:12px;color:var(--dim)}#jsHeard .new{justify-self:end;background:var(--tx);color:#fff;border-radius:9px;padding:0 7px;font-size:12px;font-weight:600}
+@media(max-width:1000px){.tri{grid-template-columns:1fr 1fr}.tri .cSta{grid-column:1/-1}.tri #jsHeard{flex:none;max-height:260px}.tri.set{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.tri,.tri.set{grid-template-columns:minmax(0,1fr)}.cTalk{order:-2}.cSta{order:-1}.col .rows{flex:none;height:360px}#jsChat{height:240px}}
+.msgx{max-width:1368px;margin:0 auto 12px;padding:10px 14px;border-radius:8px;background:#4a3a17;color:#ffe9c4;font-size:14px}.msgx[hidden]{display:none}
+.opts .arm{margin:0}.opts .arm input{accent-color:var(--acc)}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px;align-items:start}
+/*@@gemeinsam/symbole.css@@*/
+</style>
+</head>
+<body>
+<header>
+  <h1>WebJS8 für FTX-1</h1>
+<!--@@gemeinsam/kopf-geraet.html@@-->
+  <button id="guideGo" aria-expanded="false" aria-controls="jsGuide">So geht JS8</button>
+  <button id="ftHelpGo" aria-expanded="false" aria-controls="ftHelp">FTX-1 einrichten</button>
+<!--@@gemeinsam/kopf-rechts.html@@-->
+</header>
+<!--@@gemeinsam/ungetestet.html@@-->
+<main>
+  <div id="msg" role="alert" hidden></div>
+    <section class="panel" id="jsGuide" hidden>
+      <h2>So funkst du mit JS8</h2>
+      <p>JS8 ist wie Chatten über Funk, nur langsam. Ein Text wird in Stücke zerlegt, jedes Stück dauert bei „Normal“ 15 Sekunden.</p>
+      <ol>
+        <li><b>Zuhören:</b> Wähle ein Band und starte den Empfang. Nach und nach erscheinen links Nachrichten.</li>
+        <li><b>Jemanden rufen:</b> Klicke eine Station an. Sie steht dann bei „An“. Mit „Wie hörst du mich?“ fragst du nach deinem Signal. Viele Stationen antworten darauf automatisch.</li>
+        <li><b>Schreiben:</b> Tippe deinen Text und drücke Enter. Schreib kurz, die Sendezeit steht darunter. Antworte erst, wenn die Gegenstation fertig ist (kein „…“ mehr am Ende).</li>
+        <li><b>Selbst rufen:</b> „CQ rufen“ sucht jemanden zum Funken. „Heartbeat“ ist nur ein Lebenszeichen, darauf kommen oft automatische Empfangsberichte.</li>
+        <li><b>Verabschieden:</b> Mit „73, Tschüss“ beendest du das Gespräch. Das QSO kommt dann von selbst ins Log.</li>
+      </ol>
+      <p class="hint"><b>Beispiel:</b> „CQ CQ CQ JO62“, dann „DN9XYZ SNR -12“ (ich höre dich mit −12 dB), „DN9XYZ HALLO, HIER JOHANNES AUS BERLIN“, „DN9XYZ 73“.</p>
+      <p class="hint">Alles ist öffentlich lesbar. Sende nur auf Bändern, für die deine Klasse gilt, und bleib beim Senden am Gerät.</p>
+    </section>
+    <section class="panel" id="ftHelp" hidden>
+      <h2>FTX-1 für JS8 einrichten</h2>
+      <p class="hint" id="rigHint" hidden></p>
+      <ol>
+        <li>FTX-1 einschalten<span class="fx"> (MAIN-Firmware ab 1.08)</span> und per USB-Kabel mit dem Computer verbinden.</li>
+        <li>Oben „Verbinden“ wählen. Oft erscheinen zwei Anschlüsse; antwortet der eine nicht, nimm den anderen. Das Gerät erkennt die App selbst.</li>
+        <li>„Empfang starten“, das Mikrofon erlauben und als Eingang das USB-Audiogerät des FTX-1 wählen.</li>
+        <li>Hier die Einstellungen ans Funkgerät schicken:
+          <div class="btns" style="margin:8px 0"><button id="ftSet">JS8-Einstellungen senden</button></div><ul id="ftCheck"></ul></li>
+        <li>Unter „Senden an“ den USB-Ausgang des FTX-1 wählen, meist „USB Audio Device“.</li>
+        <li>Sendeleistung moderat einstellen, denn JS8 sendet lange Texte mit voller Leistung durch.</li>
+        <li>Beim ersten Senden pegelt die App den Ton automatisch ein.<span class="fx"> Bleibt der Balken „Sendet“ trotzdem leer, am FTX-1 unter RADIO SETTING, MODE DATA den Wert USB MOD GAIN anpassen.</span></li>
+      </ol>
+    </section>
+  <div class="tabs" role="tablist"><button role="tab" id="tabFt" aria-controls="viewFt" aria-selected="true">JS8</button><button role="tab" id="tabSw" aria-controls="viewSw" aria-selected="false">SWR-Messung</button></div>
+  <section class="panel" id="wf">
+    <div class="wfbar"><button id="wfGo" class="on">Empfang starten</button>
+      <label>Kontrast<input type="range" id="wfCon" min="20" max="80" value="50"></label>
+      <span id="wfRead"></span></div>
+    <div id="wfBox" hidden><canvas id="wfSpec" width="1024" height="70"></canvas><div id="wfSig"></div><canvas id="wfFall" width="1024" height="200" role="img" aria-label="Wasserfall des Empfangstons"></canvas><div id="wfZone"></div><div id="wfTx"></div><div id="wfUse"></div><div id="wfLine" hidden></div><div id="wfAxis"></div></div>
+    <p class="hint">Klick in den Wasserfall legt den Sendeton fest (rot). Klick auf ein grünes Rufzeichen öffnet das Gespräch. Ein „?“ ist JS8, das zu schwach oder gestört ist. Orange ist FT8 oder FT4, das kann diese App nicht lesen.</p>
+  </section>
+  <div id="viewFt">
+    <section class="panel ftbar">
+      <strong id="ftUtc" aria-label="UTC-Zeit"></strong><div class="prog" aria-hidden="true"><b id="ftProg"></b></div>
+      <label>Band <select id="ftBand"></select></label>
+      <span id="ftRig"></span><span id="ftStat"></span><span id="clkInfo"></span><span id="ftClock" role="status"></span><button id="clkFix" hidden>Uhr ausgleichen</button>
+    </section>
+    <div class="tri">
+      <section class="panel col cBand">
+        <h2>Band <span id="ftRowsBand"></span></h2>
+        <div class="flt"><label><input type="checkbox" id="ftOnlyCq"> nur CQ und an mich</label><label><input type="checkbox" id="jsNoHb"> ohne Heartbeats</label></div>
+        <div class="rows"><table id="ftRows"><thead hidden><tr><th>UTC</th><th>dB</th><th>Hz</th><th>Land</th><th>Tempo</th><th>Nachricht</th></tr></thead><tbody></tbody></table></div>
+      </section>
+      <section class="panel cTalk">
+        <div class="talkh"><h2>Gespräch</h2><div class="btns"><button id="ftCq">CQ rufen</button><button id="jsHb">Heartbeat</button></div></div>
+        <form id="jsForm">
+          <label class="to">An<input type="text" id="jsTo" list="jsCalls" autocomplete="off" spellcheck="false" placeholder="Rufzeichen, leer = an alle"></label><datalist id="jsCalls"></datalist>
+          <div id="ftDx"></div>
+          <div id="jsChat" role="log" aria-label="Gesprächsverlauf" tabindex="0"></div>
+          <div class="btns" id="jsCmds"></div>
+          <label class="full">Text<textarea id="jsText" rows="2" spellcheck="false"></textarea></label><p class="hint" id="jsEst" role="status"></p>
+          <div class="btns act"><label class="arm"><input type="checkbox" id="armF"> Senden freigeben</label><button id="jsSend" class="on">Senden</button><button type="button" id="ftStop">Stopp</button><button type="button" id="jsLog">QSO ins Log</button></div>
+        </form>
+        <div id="ftNext"></div><div id="ftInfo" role="status"></div>
+      </section>
+      <section class="panel col cSta"><h2>Stationen (<span id="jsHeardN">0</span>)</h2><div id="jsHeard"></div></section>
+    </div>
+    <div class="tri set">
+      <div>
+        <section class="panel">
+          <h2>Meine Station</h2>
+          <div class="two"><label>Mein Rufzeichen<input type="text" id="myCall" autocomplete="off" spellcheck="false"></label><div><label for="myGrid">Mein Feld</label><div class="loc"><input type="text" id="myGrid" autocomplete="off" spellcheck="false" placeholder="z. B. JO62"><button type="button" id="gridGo" title="Per Standort ermitteln" aria-label="Mein Feld per Standort ermitteln"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg></button></div></div></div>
+          <p class="hint" id="gridInfo" role="status"></p>
+          <label class="full" style="margin-top:10px">Geschwindigkeit<select id="jsMode"></select></label>
+          <label class="arm" style="margin:8px 0 0"><input type="checkbox" id="jsAuto"> Automatisch antworten</label>
+          <label class="full">Mein Info-Text (Antwort auf INFO?)<input type="text" id="jsInfo" autocomplete="off" placeholder="z. B. FTX-1, 5 W, DIPOL"></label>
+          <details id="jsMore"><summary>Weitere JS8-Einstellungen</summary>
+            <div class="two"><label>CQ-Ruf<select id="jsCqT"><option value="CQ CQ CQ">CQ CQ CQ</option><option value="CQ DX">CQ DX (weit weg)</option><option value="CQ QRP">CQ QRP (wenig Leistung)</option></select></label><label>CQ wiederholen<select id="jsCqR"><option value="0">aus</option><option value="2">alle 2 Minuten</option><option value="5">alle 5 Minuten</option><option value="10">alle 10 Minuten</option></select></label></div>
+            <label class="full">Heartbeat wiederholen<select id="jsHbR"><option value="0">aus</option><option value="10">alle 10 Minuten</option><option value="15">alle 15 Minuten</option><option value="30">alle 30 Minuten</option></select></label>
+            <label class="full">Mein Status (Antwort auf STATUS?)<input type="text" id="jsStat" autocomplete="off" placeholder="z. B. AM GERAET BIS 22 UHR"></label>
+            <label class="full">Meine Gruppen<input type="text" id="jsGrp" autocomplete="off" spellcheck="false" placeholder="z. B. @DL"></label>
+            <label class="full">Diesen Rufzeichen nie automatisch antworten<input type="text" id="jsNo" autocomplete="off" spellcheck="false"></label>
+            <label class="arm"><input type="checkbox" id="jsAck"> Heartbeats anderer automatisch beantworten</label><p class="hint">Nur zusammen mit „Automatisch antworten“ und nicht während eines Gesprächs.</p>
+            <label class="arm"><input type="checkbox" id="jsBeep"> Ton, wenn mich jemand ruft</label>
+          </details>
+          <label class="arm" style="margin:8px 0 0"><input type="checkbox" id="jsAll" checked> Alle Geschwindigkeiten empfangen</label>
+        </section>
+      </div>
+      <div>
+        <section class="panel chain">
+          <h2>Sendesignal</h2>
+          <div class="step"><label class="row">Tonhöhe im Wasserfall (Hz)<input type="text" inputmode="numeric" id="ftTxf"></label></div>
+          <div class="step"><label class="full">Tonpegel zum Funkgerät <output id="ftLvlOut"></output><input type="range" id="ftLvl" min="0.5" step="0.5" max="100" value="20"></label>
+            <label class="arm" style="margin:4px 0 0"><input type="checkbox" id="ftAuto"> Automatisch einpegeln</label><div class="txm" id="mAlc"></div><p class="hint" id="ftAutoInfo" role="status"></p></div>
+          <div class="step"><div class="sl" id="pwF" style="grid-template-columns:1fr"></div><div class="txm" id="mPo"></div></div>
+          <p class="hint">Diese Anzeigen sind nur während des Sendens aktiv. Bleib dabei am Gerät.</p><div id="txmF" hidden></div>
+        </section>
+      </div>
+      <div>
+        <section class="panel">
+          <h2>Audiogeräte</h2>
+          <label class="full">Empfang von<select id="wfDev" disabled><option>Erst „Empfang starten“</option></select></label>
+          <label class="full" style="margin-top:10px">Senden an<select id="ftOut"><option value="">Erst „Empfang starten“</option></select></label>
+          <div class="btns" style="margin-top:8px"><button id="ftOutGo">Ausgänge neu suchen</button></div><p class="hint" id="ftOutInfo" role="status"></p>
+        </section>
+        <section class="panel">
+        <h2>Schnellwahl</h2><div class="btns"><button id="qSsb">Reset zu SSB-Sprechfunk</button><button id="qFt">JS8</button><button id="qBack">Stand vor JS8 wiederherstellen</button></div>
+        <p class="hint" id="qInfo" role="status"></p>
+        </section>
+        <section class="panel"><h2>Log (<span id="ftCount">0</span>)</h2><div id="ftLog" class="mono"></div><button id="ftAdif" style="margin-top:8px">ADIF speichern</button></section>
+      </div>
+    </div>
+  </div>
+  <div id="viewSw" hidden>
+        <section class="panel" id="swBox"><h2 id="swHead">SWR-Messreihe</h2>
+          <p id="swRig" class="msgx" hidden>FTX-1: Die SWR-Messung ist an diesem Gerät noch nicht getestet, die Werte sind nur ungefähr. Schalte vorher den eingebauten Antennentuner aus, sonst misst du ihn mit. Beobachte die ersten Punkte und stoppe, wenn etwas nicht stimmt.</p>
+          <label class="arm"><input type="checkbox" id="armS"> Senden freigeben</label>
+          <div class="swf"><label>Band<select id="swBand"></select></label><label>Von (MHz)<input type="text" inputmode="decimal" id="swA" value="28,000"></label><label>Bis (MHz)<input type="text" inputmode="decimal" id="swB" value="29,700"></label><label>Punkte<select id="swN"><option>11</option><option selected>21</option><option>41</option></select></label><label>Leistung<select id="swP"><option value="0.5">0,5 W</option><option value="1">1 W</option><option value="2">2 W</option><option value="5">5 W</option></select></label><button id="swGo">Messung starten</button></div>
+          <p class="hint">Sendet an jedem Punkt einen Ton von etwa einer Sekunde. Hör vorher kurz rein, ob der Bereich frei ist, und miss nur auf Bändern, für die deine Klasse gilt.</p><p class="hint" id="swInfo" role="status"></p>
+          <div id="swRes" hidden><div id="swPlot"></div><p class="hint">Unter der gestrichelten Linie (SWR 2) passt die Antenne gut.</p><details><summary>Werte als Tabelle</summary><table class="mono swt"><thead><tr><th>MHz</th><th>SWR</th></tr></thead><tbody id="swTab"></tbody></table></details><button id="swCsv" style="margin-top:8px">Als CSV speichern</button></div></section>
+  </div>
+  <input type="checkbox" id="arm" hidden>
+  <section class="panel" id="more" style="margin-bottom:24px"><h2>Weitere Einstellungen</h2><div class="opts"><div><label class="arm"><input type="checkbox" id="wakeOn" checked> Computer beim Empfang wach halten</label></div><div><button id="dimGo" aria-pressed="false" title="Bildschirm am Funkgerät dunkel oder wieder hell stellen" disabled>Display dunkel</button><p class="hint">Stellt nur den Bildschirm am Funkgerät auf die kleinste Helligkeit, die LEDs bleiben an. Beim Trennen kommt deine Helligkeit zurück.</p></div></div></section>
+</main>
+<footer>Johannes Osterberg, DN9ABC
+<!--@@gemeinsam/haftung.html@@-->
+<details><summary>Quellen und Lizenzen</summary><ul>
+<li><b>Entstehung:</b> Idee und Test von Johannes Osterberg, DN9ABC. Programmiert mit Claude Code (Claude Opus 5.6).</li>
+<li><b>JS8:</b> Protokoll, Kommandos, Fehlerkorrektur-Tabellen und Wörterbuch aus <a href="https://github.com/js8call/js8call" target="_blank" rel="noopener">JS8Call</a> von Jordan Sherer KN4CRD und Mitwirkenden, GPL 3. Encoder und Decoder sind danach neu in JavaScript geschrieben.</li>
+<li><b>Erkennung von FT8 und FT4:</b> Tonfolgen nach <a href="https://wsjt.sourceforge.io/FT4_FT8_QEX.pdf" target="_blank" rel="noopener">The FT4 and FT8 Communication Protocols</a> von S. Franke K9AN, B. Somerville G4WJS und J. Taylor K1JT.</li>
+<!--@@gemeinsam/lizenz.html@@-->
+<!--quelltext-->
+<!--@@gemeinsam/quelle-steuerung.html@@-->
+<li><b>SWR-Umrechnung:</b> Stützwerte aus <a href="https://github.com/Hamlib/Hamlib/blob/master/rigs/yaesu/ftx1/ftx1.h" target="_blank" rel="noopener">Hamlib</a>, Datei von Terrell Deppe KJ5HST, LGPL 2.1 oder neuer.</li>
+<li><b>Länder:</b> eigene Tabelle, abgeglichen mit <a href="https://www.country-files.com/" target="_blank" rel="noopener">cty.dat</a> von Jim Reisert AD1C.</li>
+<li>Privates Projekt ohne Verbindung zu den Herstellern oder zu JS8Call. Ohne Gewähr, Senden auf eigene Verantwortung.</li></ul></details></footer>
+<div id="tip" role="status" hidden></div>
+<script type="text/plain" id="woerter">/*@@woerter.gz@@*/</script>
+<script>
+/*@@js8core.js@@*/
+/*@@js8msg.js@@*/
+</script>
+<script>
+'use strict';
+const APP='JS8',TAKT={oft:['FA;','TX;'],selten:['AG0;','MD0;','PC;','ST;','FT;','SH0;'],senden:['TX;','RM5;','RM6;','RM4;','RI0;']};
+/*@@gemeinsam/basis.js@@*/
+/*@@gemeinsam/sprache.js@@*/
+/*@@gemeinsam/geraete.js@@*/
+/*@@gemeinsam/cat.js@@*/
+/*@@gemeinsam/wasserfall.js@@*/
+/*@@js8ui.js@@*/
+</script>
+</body>
+</html>

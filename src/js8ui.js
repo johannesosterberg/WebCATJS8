@@ -305,5 +305,5 @@ for(const[el,name,text,inText]of TIPS){const b=mk('button',{type:'button',classN
 addEventListener('click',e=>{if(!tip.contains(e.target))hideTip()});addEventListener('keydown',e=>{if(e.key==='Escape'&&tipBtn){const b=tipBtn;hideTip();b.focus()}});
 if(location.protocol==='file:')note('Bitte öffne die App unter „johannesosterberg.github.io/WebJS8“ oder starte sie mit „WebJS8 starten.command“. Nur dann merkt sich Chrome die Mikrofon-Erlaubnis, die auch für den Tonausgang nötig ist.');
 S.push(drawFt);drawLog();drawFt();draw();
-rigPlan();if(rigInfo(store('rig')))keepRig(store('rig'));
+rigPlan();if(rigInfo(store('rig')))keepRig(store('rig'));else if(store('rig')!=='FTX-1')keepRig(OFFEN);else $('rigSel').value='FTX-1';
 L10N.start();

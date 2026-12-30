@@ -72,18 +72,18 @@ let port=null;
 function status(t,c=''){$('status').textContent=t;$('status').className=c}
 function note(t){$('msg').textContent=RN(t);$('msg').hidden=!t;clearTimeout(note.t);if(t&&link)note.t=setTimeout(()=>note(''),7000)}
 function reset(){setRig(myRig);for(const k in st)delete st[k];sets.clear();na.clear();hold={};misses=0;rxBuf='';everOk=false;disarm()}
-function begin(label){everOk=true;note('');status(label,'ok');$('connect').textContent='Trennen';$('connect').classList.add('ab');$('connect').disabled=false;$('baud').disabled=true;run(link);draw()}
+function begin(label){everOk=true;note('');status(label,'ok');$('connect').textContent='Trennen';$('connect').classList.add('ab');$('connect').disabled=false;$('baud').hidden=true;run(link);draw()}
 const KEIN_WEBSERIAL='Dieser Browser unterstützt kein Web Serial. Öffne die Seite in Google Chrome oder Microsoft Edge auf dem Computer.';
 async function connect(){
   if(!('serial'in navigator)){note(KEIN_WEBSERIAL);return}
   try{port=await waehlePort()}
-  catch(e){note('Es wurde kein Anschluss gewählt.\n• Wähle im Fenster von Chrome einen Eintrag „CP2105 Dual USB to UART Bridge Controller“ und klicke auf „Verbinden“. Beide Einträge funktionieren.\n• Ist die Liste leer, ist das USB-Kabel nicht verbunden oder das FTX-1 ausgeschaltet.\n• Erscheint gar kein Fenster, öffne die Datei direkt in Google Chrome.'+(e.name==='NotFoundError'?'':'\n('+e.message+')'));return}
+  catch(e){note('Es wurde kein Anschluss gewählt.\n• '+(rigName==='FTX-1'?'Wähle im Fenster von Chrome einen Eintrag „CP2105 Dual USB to UART Bridge Controller“ und klicke auf „Verbinden“. Beide Einträge funktionieren.':rigName==='QMX'?'Wähle im Fenster von Chrome den Eintrag „QMX Transceiver“ und klicke auf „Verbinden“.':'Wähle im Fenster von Chrome den Eintrag deines Funkgeräts und klicke auf „Verbinden“. Gibt es zwei, probiere beide.')+'\n• Ist die Liste leer, ist das USB-Kabel nicht verbunden oder das FTX-1 ausgeschaltet.'+(rigInfo(rigName)?.alle?'':'\n• QMX und K4 erscheinen erst, wenn du sie oben als Funkgerät auswählst.')+'\n• Erscheint gar kein Fenster, öffne die Seite in Google Chrome oder Microsoft Edge.'+(e.name==='NotFoundError'?'':'\n('+e.message+')'));return}
   reset();$('connect').disabled=true;const fest=+$('baud').value,r=await sucheGeraet(port,fest?[fest]:BAUD,t=>status(t));
   if(r?.L){link=r.L;rxBuf='';keepRig(r.n);begin((r.n==='FTX-1'?'Verbunden, ':r.n+' verbunden, ')+r.baud+' Baud');return}
   end();
   if(r?.fehler)return note('Der Anschluss lässt sich nicht öffnen. Läuft ein anderes Programm (z. B. WSJT-X), das ihn belegt?\n'+r.fehler.message);
-  note(r?.id?'Dieses Gerät (ID '+r.id+') kennt die App nicht.':'Kein Funkgerät antwortet. Bitte prüfen:\n'+(rigName==='FTX-1'?'• Ist das Funkgerät eingeschaltet und beim FTX-1 die MAIN-Firmware mindestens 1.08?':'• Ist das Funkgerät eingeschaltet?')+(rigName.startsWith('IC')?'\n• Icom: Steht die CI-V-Adresse auf Werkseinstellung?':'')+(rigName==='FTX-1'?'\n• Hast du ein anderes Gerät? Wähle es oben zuerst aus, sonst antworten manche Kenwood-Geräte nicht.':'')+'\n• Das Gerät meldet zwei Anschlüsse. Probiere auch den anderen.')}
-function end(){link=null;port=null;pending&&pending.done('timeout');reset();status('Nicht verbunden');$('connect').textContent='Verbinden';$('connect').classList.remove('ab');$('connect').disabled=$('baud').disabled=false;draw()}
+  note(r?.id?'Dieses Gerät (ID '+r.id+') kennt die App nicht.':'Kein Funkgerät antwortet. Bitte prüfen:\n'+(rigName==='FTX-1'?'• Ist das Funkgerät eingeschaltet und beim FTX-1 die MAIN-Firmware mindestens 1.08?':'• Ist das Funkgerät eingeschaltet?')+(rigName.startsWith('IC')?'\n• Icom: Steht die CI-V-Adresse auf Werkseinstellung?':'')+(rigName==='FTX-1'?'\n• Hast du ein anderes Gerät? Wähle es oben zuerst aus, sonst antworten manche Kenwood-Geräte nicht.':'')+(rigName===OFFEN?'\n• Wähle dein Gerät oben aus, sonst antworten manche Kenwood-Geräte nicht.':'')+'\n• Zeigt das Gerät mehrere Anschlüsse? Probiere auch den anderen.')}
+function end(){link=null;port=null;pending&&pending.done('timeout');reset();status('Nicht verbunden');$('connect').textContent='Verbinden';$('connect').classList.remove('ab');$('connect').disabled=$('baud').hidden=false;draw()}
 async function disconnect(){release();const L=link;if(!L)return;await L.write('TX0;').catch(()=>{});
   if(volBack>0&&st.AG0===0)await L.write('AG0'+pad(volBack,3)+';').catch(()=>{});if(dimBack())await L.write(dimBack()).catch(()=>{})
   link=null;await L.close();end()}
@@ -115,7 +115,7 @@ const MTR={RM5:meter('Sendet',()=>''),RM6:meter('SWR',swrText),RM4:meter('ALC',a
 const S=[];
 function slider(box,name,key,min,max,set,read,show=v=>v){const out=mk('output'),i=mk('input',{type:'range',min,max});
   i.oninput=()=>put(key(),set(+i.value),read(),+i.value);
-  box.append(mk('label',{},name,out,i));S.push(()=>{const v=st[key()];i.disabled=!link||v===undefined||na.has(read());if(key()==='PC'){const amp=st.PCh==='2';i.min=amp?5:.5;i.step=amp?1:.5;i.max=amp?rigInfo(rigName)?.w||100:10}if(v!==undefined)i.value=v;out.textContent=v===undefined?'–':show(v)});return i}
+  box.append(mk('label',{},name,out,i));S.push(()=>{const v=st[key()];const fix=key()==='PC'&&rigInfo(rigName)?.fix;i.disabled=!link||v===undefined||na.has(read())||!!fix;if(key()==='PC'){const amp=st.PCh==='2';i.min=amp?5:.5;i.step=amp?1:.5;i.max=amp?rigInfo(rigName)?.w||100:10}if(v!==undefined)i.value=v;out.textContent=v===undefined?'–':fix?'fest':show(v)});return i}
 const leistung=box=>slider(box,'Sendeleistung',()=>'PC',5,10,v=>`PC${st.PCh||1}${pad(v,3)};`,()=>'PC;',v=>String(v).replace('.',',')+' W');
 let queued=false;
 function draw(){if(!queued){queued=true;setTimeout(()=>{queued=false;render()},16)}}

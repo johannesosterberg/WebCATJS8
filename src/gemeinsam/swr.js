@@ -3,7 +3,7 @@
    Nur innerhalb der deutschen Bandgrenzen. Ob die Frequenz frei ist, prüft die App nicht. */
 const SWB={'160 m':[1.81,2],'80 m':[3.5,3.8],'60 m':[5.3515,5.3665],'40 m':[7,7.2],'30 m':[10.1,10.15],'20 m':[14,14.35],'17 m':[18.068,18.168],'15 m':[21,21.45],'12 m':[24.89,24.99],'10 m':[28,29.7],'6 m':[50,52],'4 m':[70.15,70.2],'2 m':[144,146],'70 cm':[430,440]};
 const SW_TONE=1500,sw={on:false,stop:'',pts:[],band:'',was:null};
-const swSay=t=>$('swInfo').textContent=t,mhz=(f,n=3)=>(f/1e6).toFixed(n).replace('.',',');
+const swSay=t=>$('swInfo').textContent=RN(t),mhz=(f,n=3)=>(f/1e6).toFixed(n).replace('.',',');
 /* Stopp wirkt sofort: Ton aus, TX0, wartende Messbefehle verwerfen. Zur Sicherheit TX0 noch einmal, falls das Gerät weiter sendet. */
 const swStop=t=>{if(!sw.on||sw.stop)return;sw.stop=t;for(const k of[...sets.keys()])if(k[0]==='W')sets.delete(k);if(keyed==='swr')release();else send('TX0;');
   const L=link;setTimeout(()=>{if(L&&link===L&&!keyed&&st.TX!=='0')send('TX0;')},150);swSay(sw.stop+' Einstellungen werden zurückgestellt …');draw()};
@@ -39,8 +39,8 @@ async function swRun(){const L=link,num=id=>parseFloat($(id).value.replace(',','
     if(!await swSet(L,'FT','FT0;','0')||!await swSet(L,'ST','ST0;','0')||!await swSet(L,'MD0','MD0C;','C'))swStop('Das Funkgerät hat die Einstellungen für die Messung nicht übernommen.');
     if(!sw.stop&&!await swPower(L,old.PC))swStop('Das Funkgerät hat die Messleistung nicht übernommen.');
     let his=0;for(let i=0;i<N&&!sw.stop&&link===L;i++){const f=a+(b-a)*i/(N-1);
-      swSay(`Punkt ${i+1} von ${N}: ${mhz(f)} MHz mit ${String(sw.w).replace('.',',')} W`);const p=await swPoint(L,f);if(!p)break;
-      if(p.weak){swStop('Es kommt zu wenig Leistung für eine Messung an. Wähle eine Stufe mehr Leistung. Hilft das nicht, sende auf dem Band einmal normal '+APP+', damit sich der Ton einpegelt, und prüfe dort „Senden an“.');break}
+      swSay(`Punkt ${i+1} von ${N}: ${mhz(f)} MHz mit ${rigInfo(rigName)?.fix?'voller Leistung':String(sw.w).replace('.',',')+' W'}`);const p=await swPoint(L,f);if(!p)break;
+      if(p.weak){swStop(voll()?RN('Es kommt zu wenig Leistung für eine Messung an. Stelle am Computer die Lautstärke des FTX-1 auf Maximum und prüfe „Senden an“.'):'Es kommt zu wenig Leistung für eine Messung an. Wähle eine Stufe mehr Leistung. Hilft das nicht, sende auf dem Band einmal normal '+APP+', damit sich der Ton einpegelt, und prüfe dort „Senden an“.');break}
       sw.pts.push(p);swDraw();his=p.hi?his+1:0;if(his>=3)swStop('Dreimal hintereinander zu hohes SWR, Messung gestoppt. Prüfe die Antenne oder miss einen kleineren Bereich.');
       for(let i=0;i<16&&!sw.stop;i++)await sleep(15)}
   }catch(e){swStop('Messung abgebrochen: '+e.message)}
@@ -71,7 +71,7 @@ let swW=0;addEventListener('resize',()=>{const w=$('swPlot').clientWidth;if(w&&w
 S.push(()=>{if(sw.on&&!$('arm').checked)swStop('Senden ist nicht mehr freigegeben.');$('swGo').textContent=sw.on?sw.stop?'Gestoppt':'Messung stoppen':'Messung starten';$('swGo').classList.toggle('stop',sw.on&&!sw.stop);$('swGo').disabled=!link||sw.on&&!!sw.stop;
   if(sw.on!==sw.was){sw.was=sw.on;for(const i of['swBand','swA','swB','swN','swP','ftBand','ftSet','ftCq'])if($(i))$(i).disabled=sw.on}
   if(sw.on){for(const i of['qSsb','qFt','qBack'])$(i).disabled=true;$('pwF').querySelector('input').disabled=true}
-  const five=!!link&&st.PCh==='2',P=$('swP');if(five!==!!sw.five){if(five)sw.pw=P.value;sw.five=five;for(const o of P.options)o.disabled=five&&+o.value<5;P.value=five?'5':sw.pw} // weniger als 5 W können diese Geräte nicht
+  const five=!!link&&(st.PCh==='2'||!!rigInfo(rigName)?.fix),P=$('swP');if(five!==!!sw.five){if(five)sw.pw=P.value;sw.five=five;for(const o of P.options)o.disabled=five&&+o.value<5;P.value=five?'5':sw.pw} // weniger als 5 W können diese Geräte nicht
   if(!sw.on&&bandNow&&sw.def!==bandNow&&SWB[bandNow]){sw.def=bandNow;swFill(bandNow)}$('armS').checked=$('arm').checked;$('armS').disabled=!link});
 const swFill=b=>{$('swBand').value=b;[$('swA').value,$('swB').value]=SWB[b].map(x=>(x.toFixed(4).replace(/0$/,'')).replace('.',L10N.lang==='en'?'.':','))};
 $('swBand').append(...Object.keys(SWB).map(b=>mk('option',{textContent:b})));swFill('10 m');$('swBand').onchange=()=>{swFill($('swBand').value);bandDisarm()};

@@ -13,7 +13,7 @@ const L10N=(()=>{
     for(const d of[' · ','  '])if(s.includes(d))return s.split(d).map(line).join(d);
     const w=s.split(/(?<=[.!?…“]) /);if(w.length>1){const o=[];let any=false;for(let i=0;i<w.length;){let j=w.length;for(;j>i;j--){const r=hit(w.slice(i,j).join(' '));if(r!==null){o.push(r);any=true;break}}if(j===i)o.push(w[j++]);i=j}if(any)return o.join(' ')}
     if(L10N.miss&&/[a-zäöü]{2}/.test(s))L10N.miss.add(s);return s.length<40?num(s):s}
-  function tr(s){if(!/[A-Za-zÄÖÜäöü]|\d,\d/.test(s))return s;const m=/^(\s*)(.*?)(\s*)$/s.exec(s);if(!m[2])return s;const own=rigName!=='FTX-1'&&m[2].includes(rigName);let t=m[2];if(own)t=t.replaceAll(rigName,'FTX-1');t=t.split('\n').map(line).join('\n');if(own)t=t.replaceAll('FTX-1',rigName);return m[1]+t+m[3]}
+  function tr(s){if(!/[A-Za-zÄÖÜäöü]|\d,\d/.test(s))return s;const m=/^(\s*)(.*?)(\s*)$/s.exec(s);if(!m[2])return s;const own=rigName!=='FTX-1'&&m[2].includes(rigName);let t=m[2];if(own)t=tausch(t,rigName,'FTX-1');t=t.split('\n').map(line).join('\n');if(own)t=t.replaceAll('FTX-1',rigName===OFFEN?'radio':rigName);return m[1]+t+m[3]}
   const radio=s=>s.replace('(Prüfsumme falsch)','(checksum error)').replace('(Rest fehlt)','(rest missing)').replace('(abgebrochen)','(aborted)');
   const O=new WeakMap(),A=new WeakMap();
   function text(n){const p=n.parentElement;if(!p)return;const v=n.data,o=O.get(n);if(o&&o.en===v)return;const sk=p.closest(SKIP)&&!(p.tagName==='SMALL'),de=sk?v:back.get(v)??v,en=sk?p.closest('#ftRows tbody,#jsChat .b')?radio(v):v:tr(de);if(en===v&&de===v){O.delete(n);return}O.set(n,{de,en});if(en!==v)n.data=en}

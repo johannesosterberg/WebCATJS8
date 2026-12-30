@@ -28,3 +28,4 @@ Tonfolgen nach => Tone sequences from
 Quelltext: => Source code:
 WebJS8 baut auf JS8Call auf, © 2018 Jordan Sherer KN4CRD und Mitwirkende. JS8Call ist aus WSJT-X entstanden. Dafür gilt dieser Hinweis: => WebJS8 is based on JS8Call, © 2018 Jordan Sherer KN4CRD and contributors. JS8Call is derived from WSJT-X, to which this notice applies:
 von S. Franke K9AN, B. Somerville G4WJS und J. Taylor K1JT. => by S. Franke K9AN, B. Somerville G4WJS and J. Taylor K1JT.
+z. B. 5 W, DIPOL => e.g. 5 W, DIPOLE

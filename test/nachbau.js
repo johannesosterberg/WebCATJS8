@@ -30,6 +30,9 @@ function nachbau(art,o){
     const S=z.smax=k4?15:A==='024'||A==='022'?70:30,balken=()=>z.tx?z.pc/(A==='022'?200:100)*S:z.s*S;
     return q=>{let r;const reg=(re,f)=>{const x=re.exec(q);if(!x)return false;r=f(x);return true};
       if(reg(/^ID$/,()=>'ID'+A)||reg(/^FA$/,()=>'FA'+String(z.f).padStart(11,'0'))||reg(/^FA(\d{11})$/,x=>{z.f=+x[1]}))return r;
+      if(o.qmx){if(reg(/^OM$/,()=>'OMQC')||reg(/^VN$/,()=>'VN1_05_000QMX')||reg(/^TQ$/,()=>'TQ'+z.tx)||reg(/^TX$/,()=>senden(1))||reg(/^RX$/,()=>senden(0)))return r; // nach Handbuch 1_05_000
+        if(reg(/^MD$/,()=>'MD'+z.md)||reg(/^MD([1235679])$/,x=>{z.md=x[1]})||reg(/^FT$/,()=>'FT'+(z.split?1:0))||reg(/^F[RT]([012])$/,x=>{z.split=+x[1]}))return r;
+        if(reg(/^PC$/,()=>'PC'+(z.tx?z.pc:0))||reg(/^SW$/,()=>'SW'+(z.tx?z.swrRaw??140:''))||reg(/^SR$/,()=>'SR'+(z.sperre||0))||reg(/^SM$/,()=>'SM45')||reg(/^AG0?$/,()=>'AG0'+p3(z.ag)))return r;return'?'}
       if(k4){if(reg(/^OM$/,()=>'OM APXSH4--')||reg(/^TQ$/,()=>'TQ'+z.tx)||reg(/^TX$/,()=>senden(1))||reg(/^RX$/,()=>senden(0)))return r;
         if(reg(/^MD$/,()=>'MD'+z.md)||reg(/^MD([1-79])$/,x=>{z.md=x[1]})||reg(/^DT$/,()=>'69'.includes(z.md)?'DT'+z.da:'?')||reg(/^DT([0-3])$/,x=>{if(z.da!==+x[1])z.md='9';z.da=+x[1]}))return r; // Wechsel holt eine andere Seitenlage zurück
         if(reg(/^BW$/,()=>'BW'+String(z.bw).padStart(4,'0'))||reg(/^BW(\d{4})$/,x=>{z.bw=+x[1]}))return r;
@@ -84,4 +87,4 @@ const NACHBAU=(()=>{const ex991={'062':'0','070':'0','071':'1','072':'0'},neu=(.
     Y('FTDX101MP','0682',{ft2:1,ss:1,shmax:21,lang:1,w:200},neu('010404','010413','010414','010416')),Y('FT-710','0800',{ss:2,lang:1},neu('010414','010417')),
     I('IC-7300',0x94,{'0067':0}),I('IC-7300MK2',0xB6,{'0085':0,'0096':1},{lcd:1}),I('IC-705',0xA4,{'0119':0}),I('IC-7610',0x98,{'0092':0}),I('IC-7760',0xB2,{'0130':0}),I('IC-9700',0xA2,{'0116':0,'0120':1},{lcd:1,z:{pcR:128,lcd:90,nbl:120,nrl:120,ag:80,f:144200000}}),
     I('IC-7100',0x88,{},{alt:1}),I('IC-7410',0x80,{},{alt:1}),I('IC-7600',0x7A,{},{alt:1}),I('IC-9100',0x7C,{},{alt:1}),I('IC-7850/7851',0x8E,{}),I('IC-905',0xAC,{},{z:{pcR:128,lcd:90,nbl:120,nrl:120,ag:80,f:144200000}}),
-    ['TS-590S','kenwood',{id:'021',rts:1}],['TS-590SG','kenwood',{id:'023',rts:1}],['TS-890S','kenwood',{id:'024'}],['TS-990S','kenwood',{id:'022',rts:1}],['K4','kenwood',{id:'017',z:{ag:20,alc:64}}]]})();
+    ['TS-590S','kenwood',{id:'021',rts:1}],['TS-590SG','kenwood',{id:'023',rts:1}],['TS-890S','kenwood',{id:'024'}],['TS-990S','kenwood',{id:'022',rts:1}],['K4','kenwood',{id:'017',z:{ag:20,alc:64}}],['QMX','kenwood',{id:'020',qmx:1,z:{f:14060000,md:'3',pc:45,ag:91}}]]})();

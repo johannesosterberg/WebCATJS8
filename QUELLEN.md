@@ -26,6 +26,7 @@ WebJS8 wird weder von der WSJT Development Group noch von JS8Call unterstützt o
 
 - **CAT-Befehle des FTX-1:** Yaesu, „FTX-1 CAT Operation Reference Manual“ (2507-B), ergänzt um Antworten eines echten Geräts
 - **Andere Geräte:** CAT- und CI-V-Handbücher von Yaesu und Icom, Gerätedateien von [wfview](https://wfview.org/) für IC-705, IC-7610 und IC-7760
+- **QMX und QMX+:** QRP Labs, [„CAT programming manual“](https://qrp-labs.com/images/qmx/manuals/cat_1_05_000.pdf) und Bedienungsanleitung, Firmware 1_05_000
 - **Länder:** eigene Tabelle, abgeglichen mit [cty.dat](https://www.country-files.com/) von Jim Reisert AD1C
 
 Produktnamen gehören den jeweiligen Herstellern.

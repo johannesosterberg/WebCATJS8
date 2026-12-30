@@ -5,12 +5,14 @@
    rig-yaesu.js, rig-icom.js und rig-kenwood.js (Kenwood und Elecraft). Hier stehen nur die Tabellen.
    Aufgenommen sind nur Geräte mit eingebauter USB-Soundkarte. Außer dem FTX-1 ist KEINES an einem echten Gerät getestet.
    Quellen: Hamlib (newcat.c, icom.c, ic*.c, kenwood.c, ts590.c, ts890s.c, ts990s.c, k3.c), CAT-Handbücher von FT-991A, FTDX10, FTDX101, FT-710,
-   CI-V-Listen von IC-7300, IC-7300MK2, IC-9700; IC-705, IC-7610 und IC-7760 nach den Gerätedateien von wfview.
+   CI-V-Listen von IC-7300, IC-7300MK2, IC-9700; IC-705, IC-7610 und IC-7760 nach den Gerätedateien von wfview;
+   QMX und QMX+ nach dem „CAT programming manual“ 1_05_000 von QRP Labs.
 
    Felder:  n Name · w höchste Leistung in Watt (vhf, uhf falls dort weniger) · swr Umrechnung Rohwert → SWR
    ex       Menüpunkte zum Einrichten: Nummer, Sollwert, Beschreibung. Nur diese werden je verstellt. exw: Stellen der Menünummer
    sh, ssb  Kennzahl für 3000 Hz Bandbreite im DATA-Betrieb und in SSB · bw Bandbreiten je Betriebsart: Kennzahl → Hz
-   hint     was am Gerät von Hand zu prüfen ist · no: Befehle, die es bei diesem Gerät nicht gibt */
+   hint     was am Gerät von Hand zu prüfen ist · no: Befehle, die es bei diesem Gerät nicht gibt
+   alle     Chrome zeigt alle Anschlüsse · fix: Leistung nicht einstellbar · voll: braucht vollen Sendeton · dat: Name der Digital-Betriebsart */
 const SWR_NEW=[[0,1],[26,1.2],[52,1.5],[89,2],[126,3],[173,4],[236,5]],SWR_ICOM=[[0,1],[48,1.5],[80,2],[120,3],[240,6]],SWR_FTX=[[1,12],[1.35,39],[1.5,65],[2,89],[5,242],[6,255]];
 
 /* Bandbreiten: Die Stelle in der Liste ist die Kennzahl, 0 Hz heißt „Standard“ */
@@ -65,6 +67,10 @@ const KENWOOD={
     bw:Object.fromEntries(['ssb','cw','dig'].map(g=>[g,Object.fromEntries([50,100,150,200,250,300,400,500,600,800,1000,1200,1500,1800,2000,2100,2200,2300,2400,2500,2600,2700,2800,2900,3000,3200,3500,4000].map(h=>[h/50,h]))])),
     hint:'Von Hand prüfen: Im Menü des FTX-1 muss der Toneingang für DATA auf USB stehen, Senden über RTS und DTR muss aus sein.'}};
 KENWOOD['023']={...KENWOOD['021'],n:'TS-590SG'};
+/* QMX und QMX+ von QRP Labs: Kennung wie ein TS-480, erst „OM;“ oder „VN;“ verrät das Gerät. SWR kommt in Hundertsteln, Leistung in Zehntelwatt. */
+KENWOOD.QMX={n:'QMX',l:'QMX, QMX+',mk:'QRP Labs',w:5,art:'qmx',alle:1,fix:1,voll:1,dat:'DiGi',swr:[[100,1],[2500,25]],lv:{},sw:{},no:/^(SH|NA|EX|DA|NL|RL|BC|AG|RG|SQ|GT|PA|RA|PC)/,
+  hint:'Von Hand prüfen: Stelle am Computer die Lautstärke des FTX-1 auf Maximum, sonst sendet es nicht. Blinkt im Display ein E, ist der Ton noch zu leise. Schalte im Menü „Protection“ den SWR-Schutz ein. Die Sendeleistung lässt sich nicht einstellen.'};
+KENWOOD.K4.alle=1;KENWOOD.K4.mk='Elecraft';
 for(const p of Object.values(KENWOOD))Object.assign(p,{fam:'kenwood',ex:[],rl:1,nl:1,no:p.no||/^(SH|NA|EX|DA)/,hint:p.hint||HANDK});
 
 const RIGS=[...new Map([YAESU,ICOM,KENWOOD].flatMap(x=>Object.values(x)).map(p=>[p.n,p])).values()].sort((x,y)=>x.n<y.n?-1:1),rigInfo=n=>RIGS.find(p=>p.n===n);
@@ -73,21 +79,24 @@ const RIGS=[...new Map([YAESU,ICOM,KENWOOD].flatMap(x=>Object.values(x)).map(p=>
 const exKey=c=>'EX'+c.padStart(6,'0'),menuOf=p=>p?p.ex.map(([c,v,t])=>[t,exKey(c)+v+';',exKey(c)+';',()=>st[exKey(c)]===v]):[];
 const setupOf=n=>{const p=rigInfo(n);if(!p)return SETUP;
   const w=[...p.sh3?[['Schmalfilter aus (NAR)','NA00;','NA0;',()=>st.NA0==='0']]:[],...p.sh?[['Bandbreite 3000 Hz','SH00'+pad(p.sh,2)+';','SH0;',()=>st.SH0===p.sh]]:[]];
-  return[SETUP[0],...w,...menuOf(p),...SETUP.filter(x=>!/^(MD|SH|EX)/.test(x[1])&&!(p.noST&&x[2]==='ST;'))].filter(x=>!p.no?.test(x[1]))};
+  return[p.dat?['Betriebsart '+p.dat,...SETUP[0].slice(1)]:SETUP[0],...w,...menuOf(p),...SETUP.filter(x=>!/^(MD|SH|EX)/.test(x[1])&&!(p.noST&&x[2]==='ST;'))].filter(x=>!p.no?.test(x[1]))};
 const snapOf=n=>{const p=rigInfo(n);return p?[['FA','FA;'],['MD0','MD0;'],...p.sh3?[['NA0','NA0;']]:[],['SH0','SH0;'],...p.ex.map(([c])=>[exKey(c),exKey(c)+';']),['RL0','RL0;'],['NL0','NL0;'],['BC0','BC0;'],['FT','FT;'],['ST','ST;']].filter(x=>!p.no?.test(x[0])):SNAP};
 
-/* ----- Name des Geräts in allen Texten -----   Die Texte sind für das FTX-1 geschrieben, bei anderen Geräten wird der Name ersetzt. Elemente mit der Klasse fx gelten nur für das FTX-1. */
-let rigName='FTX-1';const RN=t=>String(t).replaceAll('FTX-1',rigName);
+/* ----- Name des Geräts in allen Texten -----   Die Texte sind für das FTX-1 geschrieben, bei anderen Geräten wird der Name ersetzt. Elemente mit der Klasse fx gelten nur für das FTX-1,
+   die mit np nicht für Geräte mit fester Leistung. Solange kein Gerät gewählt ist, steht dort „Funkgerät“. Das unsichtbare Trennzeichen unterscheidet den Platzhalter vom gewöhnlichen Wort. */
+const OFFEN='Funk\u00ADgerät',tausch=(t,a,b)=>{if(a===b)return t;if(a===OFFEN)t=t.replaceAll('des '+a+'s','des '+b);else if(b===OFFEN)t=t.replaceAll('des '+a,'des '+b+'s');return t.replaceAll(a,b)};
+let rigName='FTX-1';const RN=t=>tausch(String(t),'FTX-1',rigName);
 function setRig(n){if(n!==rigName)L10N.german(()=>nameRig(n))}
 function nameRig(n){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),old=rigName,x=rigInfo(n);rigName=n;
-  for(let t;t=w.nextNode();)if(!t.parentElement.closest('footer,script,#rigSel')&&t.data.includes(old))t.data=t.data.replaceAll(old,n);
-  document.title=document.title.replace(old,n);for(const i of['rigNote','swRig'])if($(i))$(i).hidden=n==='FTX-1';for(const e of document.querySelectorAll('.fx'))e.hidden=n!=='FTX-1';
-  if($('rigHint')){$('rigHint').textContent=x?.hint?x.hint.replaceAll('FTX-1',n):'';$('rigHint').hidden=!x?.hint}
-  $('rigSel').value=n;if(typeof rigPlan==='function')rigPlan()}
+  for(let t;t=w.nextNode();)if(!t.parentElement.closest('footer,script,#rigSel')&&t.data.includes(old))t.data=tausch(t.data,old,n);
+  for(const i of['rigNote','swRig'])if($(i))$(i).hidden=!x;for(const e of document.querySelectorAll('.fx'))e.hidden=n!=='FTX-1';for(const e of document.querySelectorAll('.np'))e.hidden=!!x?.fix;
+  if($('rigHint')){$('rigHint').textContent=x?.hint?tausch(x.hint,'FTX-1',n):'';$('rigHint').hidden=!x?.hint}
+  $('rigSel').value=n;if(typeof rigPlan==='function')rigPlan();if(typeof loadLvl==='function')loadLvl()}
 let myRig='FTX-1'; // im Auswahlfeld gewähltes oder zuletzt erkanntes Gerät
-function keepRig(n){myRig=n;store('rig',n);setRig(n)}
+function keepRig(n){myRig=n;store('rig',n===OFFEN?null:n);setRig(n)}
 /* Auswahlfeld „Mein Funkgerät“ füllen */
-const rigListe=()=>$('rigSel').append(...['FTX-1',...RIGS.map(p=>p.n)].map(n=>mk('option',{value:n,textContent:n==='FTX-1'?n:n+' (ungetestet)'})));
+const rigListe=()=>{const M={yaesu:'Yaesu',icom:'Icom',kenwood:'Kenwood'},A=[['Yaesu','FTX-1','FTX-1'],...RIGS.map(p=>[p.mk||M[p.fam],p.n,(p.l||p.n)+' (ungetestet)'])];
+  $('rigSel').append(mk('option',{value:OFFEN,textContent:'Funkgerät wählen'}),...[...new Set(A.map(a=>a[0]))].sort().map(m=>mk('optgroup',{label:m},...A.filter(a=>a[0]===m).map(([,n,t])=>mk('option',{value:n,textContent:t})))))};
 
 /* ----- Schutz vor schlechter Antenne für alle Geräte -----   Dreimal hintereinander SWR ab etwa 3 gilt als Hochwarnung (RI), bis der Sender aus ist. */
 function guard(conv){let n=0,hi=false;return{

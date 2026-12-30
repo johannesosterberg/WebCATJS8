@@ -2,7 +2,7 @@
 
 [English version](README.en.md)
 
-JS8 im Browser: freie Textnachrichten über Kurzwelle, auch bei sehr schwachen Signalen. WebJS8 empfängt, sendet und steuert das Funkgerät über USB. Gebaut für das **Yaesu FTX-1**, weitere Geräte sind eingebaut, aber noch nicht an echten Geräten getestet.
+JS8 im Browser: freie Textnachrichten über Kurzwelle, auch bei sehr schwachen Signalen. WebJS8 empfängt, sendet und steuert das Funkgerät über USB. Es unterstützt 25 Geräte mit eingebauter USB-Soundkarte von **Yaesu, Icom, Kenwood, Elecraft und QRP Labs (QMX)**. An einem echten Gerät benutzt wurde bisher nur das Yaesu FTX-1, für alle anderen sind Rückmeldungen willkommen.
 
 Das Protokoll stammt von [JS8Call](https://github.com/js8call/js8call), WebJS8 ist also dafür gebaut, sich mit JS8Call-Stationen zu verstehen. Es ist ein privates Projekt und gehört nicht zu JS8Call.
 
@@ -29,8 +29,8 @@ Noch nicht dabei: Postfach (MSG TO, QUERY MSGS) und Weiterleiten über andere St
 Es gibt nichts zu installieren:
 
 1. Öffne **[https://johannesosterberg.github.io/WebJS8/](https://johannesosterberg.github.io/WebJS8/)** in **Google Chrome oder Microsoft Edge** auf einem Computer. Safari und Firefox können keine seriellen Geräte ansprechen.
-2. Verbinde das Funkgerät per USB mit dem Computer und klicke auf „Verbinden“.
-3. Klicke auf „Empfang starten“ und erlaube das Mikrofon mit „Bei jedem Besuch zulassen“. Gemeint ist damit der Ton des Funkgeräts. „FTX-1 einrichten“ erklärt den Rest.
+2. Verbinde das Funkgerät per USB mit dem Computer, wähle es oben aus und klicke auf „Verbinden“.
+3. Klicke auf „Empfang starten“ und erlaube das Mikrofon mit „Bei jedem Besuch zulassen“. Gemeint ist damit der Ton des Funkgeräts. „Funkgerät einrichten“ erklärt den Rest.
 
 GitHub liefert nur die Seite aus, danach läuft alles auf deinem Computer. WebJS8 überträgt keine Daten ins Internet, Logbuch und Einstellungen liegen nur in deinem Browser. Nur wenn du dein Feld per Standort ermitteln lässt, fragt der Browser seinen Standortdienst.
 
@@ -55,11 +55,14 @@ Aufgenommen sind nur Geräte mit eingebauter USB-Soundkarte.
 
 | Hersteller | Geräte | Stand |
 |---|---|---|
-| Yaesu | **FTX-1** | am echten Gerät benutzt |
+| Yaesu | FTX-1 | am echten Gerät benutzt |
 | Yaesu | FT-710, FT-991, FT-991A, FTDX10, FTDX101D, FTDX101MP | **ungetestet** |
 | Icom | IC-705, IC-7100, IC-7300, IC-7300MK2, IC-7410, IC-7600, IC-7610, IC-7760, IC-7850/7851, IC-905, IC-9100, IC-9700 | **ungetestet** |
 | Kenwood | TS-590S, TS-590SG, TS-890S, TS-990S | **ungetestet** |
 | Elecraft | K4 | **ungetestet** |
+| QRP Labs | QMX, QMX+ | **ungetestet** |
+
+**QMX:** Stelle am Computer die Lautstärke des QMX auf Maximum. Es misst die Tonhöhe des Sendetons und sendet erst, wenn er fast voll ausgesteuert ist. Die Sendeleistung lässt sich per USB nicht einstellen.
 
 „Ungetestet“ heißt: Die Befehle stammen aus Handbüchern und aus [Hamlib](https://github.com/Hamlib/Hamlib) und wurden nur mit nachgebildeten Geräten geprüft. Beginne mit Empfang und probiere das Senden zuerst mit wenig Leistung an einer Kunstantenne.
 

@@ -1,8 +1,8 @@
 /* ---------- Anschluss und Geräteerkennung ---------- */
 /* USB-Chips der Funkgeräte: Silicon Labs CP210x (FTX-1 und die meisten), FTDI, Icom (IC-705, IC-905). Beim FTX-1 kann der dritte Anschluss „usbmodem“ kein CAT. */
 const USBCHIPS=[{usbVendorId:0x10c4},{usbVendorId:0x0403},{usbVendorId:0x0c26}],BAUD=[38400,4800,115200,9600,19200];
-/* Welcher Chip im K4 steckt, ist nicht belegt, dort zeigt Chrome deshalb alle Anschlüsse */
-const waehlePort=()=>navigator.serial.requestPort(rigName==='K4'?{}:{filters:USBCHIPS});
+/* Welcher Chip in K4 und QMX steckt, ist nicht belegt, dort zeigt Chrome deshalb alle Anschlüsse */
+const waehlePort=()=>navigator.serial.requestPort(rigInfo(rigName)?.alle?{}:{filters:USBCHIPS});
 
 async function openSerial(port,baud){
   await port.open({baudRate:baud,dataBits:8,stopBits:1,parity:'none',flowControl:'none'});
@@ -22,6 +22,7 @@ async function erkenne(L){let id=null;for(let i=0;i<2&&!id;i++)id=await frage(L,
   if(id==='0840'){L.onText=null;return{n:'FTX-1',L}}
   if(YAESU[id])return{n:YAESU[id].n,L:yaesuLink(L,YAESU[id])};
   if(id==='017')id=/4/.test(await frage(L,'OM;',/OM([^;]*);/,500)||'')?'K4':'017';
+  if(id==='020'&&(/^QC/.test(await frage(L,'OM;',/OM([^;]*);/,500)||'')||/QMX/.test(await frage(L,'VN;',/VN([^;]*);/,500)||'')))id='QMX';
   if(KENWOOD[id])return{n:KENWOOD[id].n,L:kenwoodLink(L,KENWOOD[id])};
   if(id)return{id};
   const a=await civFind(L);return a===null?null:{n:ICOM[a].n,L:icomLink(L,a)}}

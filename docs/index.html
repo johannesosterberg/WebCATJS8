@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  WebJS8: JS8 im Browser für das Yaesu FTX-1 und andere Funkgeräte
+  WebJS8: JS8 im Browser, mit Steuerung des Funkgeräts über USB
   Copyright (C) 2026 Johannes Osterberg, DN9ABC. Programmiert mit Claude Code (Claude Opus 5.6).
   Dieses Programm ist freie Software unter der GNU General Public License, Version 3 oder neuer. Ohne jede Gewähr.
   Lizenztext: LICENSE im Hauptordner oder https://www.gnu.org/licenses/gpl-3.0.html
@@ -22,13 +22,15 @@
   - Andere Funkgeräte: Befehle und Umrechnungen nach Hamlib (LGPL 2.1 oder neuer, https://github.com/Hamlib/Hamlib), Menünummern nach den
     Handbüchern der Hersteller und wfview (https://wfview.org/). An echten Geräten nicht getestet.
 
-  Privates Projekt, keine Verbindung zu Yaesu, JS8Call oder der WSJT Development Group. Senden auf eigene Verantwortung.
+  - QMX: QRP Labs, "CAT programming manual", Firmware 1_05_000. Ebenfalls nicht an einem echten Gerät getestet.
+
+  Privates Projekt, keine Verbindung zu Yaesu, QRP Labs, JS8Call oder der WSJT Development Group. Senden auf eigene Verantwortung.
 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WebJS8 für FTX-1</title>
+<title>WebJS8</title>
 <style>
 :root{color-scheme:dark;--bg:#1b1e20;--panel:#25292c;--well:#101213;--line:#3a4045;--text:#eceae4;--dim:#a3a9ab;--acc:#f0b45a;--acc-ink:#241803;--tx:#e5483b;--ok:#7cc48a}
 *{box-sizing:border-box}
@@ -75,7 +77,7 @@ summary{cursor:pointer;min-height:28px}
 button.q{min-height:0;width:22px;height:22px;padding:0;margin:0 0 0 6px;border-radius:50%;font-size:13px;line-height:1;color:var(--dim);vertical-align:middle;position:relative}button.q::after{content:"";position:absolute;inset:-6px}button.q[aria-expanded=true]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .arm #ftAuto{accent-color:var(--acc)}.row button.q{margin:0 auto 0 -4px}.btns button.q{align-self:center}
 .tabs{display:flex;gap:4px;margin:0 0 12px;border-bottom:1px solid var(--line)}.tabs button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--dim);padding:10px 16px}.tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--acc)}
-#rigSel{field-sizing:content}#haftung{max-width:720px;margin:8px auto 0;line-height:1.5}footer details{margin-top:10px}footer summary{cursor:pointer}footer ul{max-width:720px;margin:10px auto 0;padding-left:20px;text-align:left;line-height:1.5}footer li{margin-bottom:6px}footer a{color:var(--acc)}
+#rigSel{field-sizing:content;max-width:172px;text-overflow:ellipsis}#haftung{max-width:720px;margin:8px auto 0;line-height:1.5}footer details{margin-top:10px}footer summary{cursor:pointer}footer ul{max-width:720px;margin:10px auto 0;padding-left:20px;text-align:left;line-height:1.5}footer li{margin-bottom:6px}footer a{color:var(--acc)}
 #viewSw{margin:12px 0}#swGo.stop{background:var(--tx);border-color:var(--tx);color:#fff;font-weight:600}
 .swf{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.swf label{display:grid;gap:4px;font-size:14px}.swf input{width:104px}
 #swPlot{position:relative;margin:10px 0}#swPlot svg{display:block;max-width:100%;touch-action:pan-y}#swPlot text{fill:var(--dim);font-size:12px}#swPlot .best{paint-order:stroke;stroke:var(--panel);stroke-width:5px;fill:var(--text);font-weight:600}#swPlot .gr{stroke:#3a4146}#swPlot .lim{stroke:#8b949a;stroke-dasharray:4 4}#swPlot .ln{fill:none;stroke:var(--acc);stroke-width:2;stroke-linejoin:round}#swPlot .pt{fill:var(--acc);stroke:#23282b;stroke-width:2}#swPlot .cr{stroke:#8b949a}
@@ -178,7 +180,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 </head>
 <body>
 <header>
-  <h1>WebJS8 für FTX-1</h1>
+  <h1>WebJS8</h1>
   <span id="status" role="status">Nicht verbunden</span>
   <select id="rigSel" aria-label="Mein Funkgerät"></select>
   <select id="baud" aria-label="Baudrate">
@@ -216,8 +218,8 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
         <li>Hier die Einstellungen ans Funkgerät schicken:
           <div class="btns" style="margin:8px 0"><button id="ftSet">JS8-Einstellungen senden</button></div><ul id="ftCheck"></ul></li>
         <li>Unter „Senden an“ den USB-Ausgang des FTX-1 wählen, meist „USB Audio Device“.</li>
-        <li>Sendeleistung moderat einstellen, denn JS8 sendet lange Texte mit voller Leistung durch.</li>
-        <li>Beim ersten Senden pegelt die App den Ton automatisch ein.<span class="fx"> Bleibt der Balken „Sendet“ trotzdem leer, am FTX-1 unter RADIO SETTING, MODE DATA den Wert USB MOD GAIN anpassen.</span></li>
+        <li class="np">Sendeleistung moderat einstellen, denn JS8 sendet lange Texte mit voller Leistung durch.</li>
+        <li class="np">Beim ersten Senden pegelt die App den Ton automatisch ein.<span class="fx"> Bleibt der Balken „Sendet“ trotzdem leer, am FTX-1 unter RADIO SETTING, MODE DATA den Wert USB MOD GAIN anpassen.</span></li>
       </ol>
     </section>
   <div class="tabs" role="tablist"><button role="tab" id="tabFt" aria-controls="viewFt" aria-selected="true">JS8</button><button role="tab" id="tabSw" aria-controls="viewSw" aria-selected="false">SWR-Messung</button></div>
@@ -262,7 +264,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
           <p class="hint" id="gridInfo" role="status"></p>
           <label class="full" style="margin-top:10px">Geschwindigkeit<select id="jsMode"></select></label>
           <label class="arm" style="margin:8px 0 0"><input type="checkbox" id="jsAuto"> Automatisch antworten</label>
-          <label class="full">Mein Info-Text (Antwort auf INFO?)<input type="text" id="jsInfo" autocomplete="off" placeholder="z. B. FTX-1, 5 W, DIPOL"></label>
+          <label class="full">Mein Info-Text (Antwort auf INFO?)<input type="text" id="jsInfo" autocomplete="off" placeholder="z. B. 5 W, DIPOL"></label>
           <details id="jsMore"><summary>Weitere JS8-Einstellungen</summary>
             <div class="two"><label>CQ-Ruf<select id="jsCqT"><option value="CQ CQ CQ">CQ CQ CQ</option><option value="CQ DX">CQ DX (weit weg)</option><option value="CQ QRP">CQ QRP (wenig Leistung)</option></select></label><label>CQ wiederholen<select id="jsCqR"><option value="0">aus</option><option value="2">alle 2 Minuten</option><option value="5">alle 5 Minuten</option><option value="10">alle 10 Minuten</option></select></label></div>
             <label class="full">Heartbeat wiederholen<select id="jsHbR"><option value="0">aus</option><option value="10">alle 10 Minuten</option><option value="15">alle 15 Minuten</option><option value="30">alle 30 Minuten</option></select></label>
@@ -320,7 +322,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 <li><b>Erkennung von FT8 und FT4:</b> Tonfolgen nach <a href="https://wsjt.sourceforge.io/FT4_FT8_QEX.pdf" target="_blank" rel="noopener">The FT4 and FT8 Communication Protocols</a> von S. Franke K9AN, B. Somerville G4WJS und J. Taylor K1JT.</li>
 <li><b>Lizenz:</b> <a href="LICENSE.txt">GNU General Public License 3</a> oder neuer. Du darfst WebJS8 nutzen, ändern und unter derselben Lizenz weitergeben.</li>
 <li><b>Quelltext:</b> <a href="https://github.com/johannesosterberg/WebJS8" target="_blank" rel="noopener">github.com/johannesosterberg/WebJS8</a></li>
-<li><b>Steuerung:</b> CAT-Befehle nach dem „FTX-1 CAT Operation Reference Manual“ von Yaesu, abgeglichen mit einem echten Gerät. Andere Geräte von Yaesu, Icom, Kenwood und Elecraft: Befehle und Umrechnungen nach dem freien Projekt <a href="https://github.com/Hamlib/Hamlib" target="_blank" rel="noopener">Hamlib</a>, Menünummern nach den Handbüchern der Hersteller und dem freien Programm wfview, nicht an echten Geräten getestet.</li>
+<li><b>Steuerung:</b> CAT-Befehle nach dem „FTX-1 CAT Operation Reference Manual“ von Yaesu, abgeglichen mit einem echten Gerät. Andere Geräte von Yaesu, Icom, Kenwood und Elecraft: Befehle und Umrechnungen nach dem freien Projekt <a href="https://github.com/Hamlib/Hamlib" target="_blank" rel="noopener">Hamlib</a>, Menünummern nach den Handbüchern der Hersteller und dem freien Programm wfview, nicht an echten Geräten getestet.</li><li><b>QMX:</b> Befehle nach dem „CAT programming manual“ von <a href="https://qrp-labs.com/qmx" target="_blank" rel="noopener">QRP Labs</a>, nicht an einem echten Gerät getestet.</li>
 <li><b>SWR-Umrechnung:</b> Stützwerte aus <a href="https://github.com/Hamlib/Hamlib/blob/master/rigs/yaesu/ftx1/ftx1.h" target="_blank" rel="noopener">Hamlib</a>, Datei von Terrell Deppe KJ5HST, LGPL 2.1 oder neuer.</li>
 <li><b>Länder:</b> eigene Tabelle, abgeglichen mit <a href="https://www.country-files.com/" target="_blank" rel="noopener">cty.dat</a> von Jim Reisert AD1C.</li>
 <li>Privates Projekt ohne Verbindung zu den Herstellern, zu JS8Call oder zur WSJT Development Group. Ohne Gewähr, Senden auf eigene Verantwortung.</li></ul></details></footer>
@@ -596,8 +598,7 @@ const blobWorker=src=>new Worker(URL.createObjectURL(new Blob([src],{type:'text/
 /* ---------- Sprache ----------
    Die App ist auf Deutsch geschrieben. Bei Englisch übersetzt ein Beobachter jeden neuen Text anhand der Liste EN ("deutsch => englisch").
    {} steht für Eingesetztes, {r} bleibt unverändert, {k} sind Kilometer. Funktexte, Log und Eingaben werden nie übersetzt. */
-const EN=String.raw`{} für FTX-1 => {} for FTX-1
-Nicht verbunden => Not connected
+const EN=String.raw`Nicht verbunden => Not connected
 Baudrate => Baud rate
 Baudrate automatisch => Automatic baud rate
 FTX-1 einrichten => Set up FTX-1
@@ -720,14 +721,14 @@ Verbindung verloren: {} => Connection lost: {}
 Es wurde kein Anschluss gewählt. => No port was selected.
 Wähle im Fenster von Chrome einen Eintrag „CP2105 Dual USB to UART Bridge Controller“ und klicke auf „Verbinden“. Beide Einträge funktionieren. => In the Chrome window, select an entry named “CP2105 Dual USB to UART Bridge Controller” and click “Connect”. Both entries work.
 Ist die Liste leer, ist das USB-Kabel nicht verbunden oder das FTX-1 ausgeschaltet. => If the list is empty, the USB cable is not connected or the FTX-1 is switched off.
-Erscheint gar kein Fenster, öffne die Datei direkt in Google Chrome. => If no window appears at all, open the file directly in Google Chrome.
+Erscheint gar kein Fenster, öffne die Seite in Google Chrome oder Microsoft Edge. => If no window appears at all, open the page in Google Chrome or Microsoft Edge.
 Suche Funkgerät mit {} Baud … => Looking for radio at {} baud …
 Der Anschluss lässt sich nicht öffnen. Läuft ein anderes Programm (z. B. WSJT-X), das ihn belegt? => The port cannot be opened. Is another program (e.g. WSJT-X) using it?
 Verbunden, {} Baud => Connected, {} baud
 Dieses Gerät (ID {r}) kennt die App nicht. => The app does not know this radio (ID {r}).
 Ist das Funkgerät eingeschaltet und beim FTX-1 die MAIN-Firmware mindestens 1.08? => Is the radio switched on and, for the FTX-1, is the MAIN firmware at least 1.08?
 Icom: Steht die CI-V-Adresse auf Werkseinstellung? => Icom: Is the CI-V address at its factory setting?
-Das Gerät meldet zwei Anschlüsse. Probiere auch den anderen. => The radio shows up as two ports. Try the other one too.
+Zeigt das Gerät mehrere Anschlüsse? Probiere auch den anderen. => Does the radio show several ports? Try the other one too.
 Frequenz außerhalb des Bereichs 0,03 bis 470 MHz. => Frequency outside the range 0.03 to 470 MHz.
 über 5 => above 5
 Sendet => Transmitting
@@ -964,6 +965,22 @@ Hast du ein anderes Gerät? Wähle es oben zuerst aus, sonst antworten manche Ke
 Von Hand prüfen: Im Menü des FTX-1 muss der Toneingang für DATA (DATA MOD) auf USB stehen und USB SEND auf OFF. => Check by hand: in the menu of the FTX-1, the audio input for DATA (DATA MOD) must be set to USB and USB SEND to OFF.
 Von Hand prüfen: Im Menü des FTX-1 muss der Toneingang für DATA auf USB stehen, Senden über RTS und DTR muss aus sein. Stelle die Filterbreite am Gerät auf etwa 3000 Hz. => Check by hand: in the menu of the FTX-1, the audio input for DATA must be set to USB, and transmitting via RTS and DTR must be off. Set the filter width on the radio to about 3000 Hz.
 Von Hand prüfen: Im Menü des FTX-1 muss der Toneingang für DATA auf USB stehen, Senden über RTS und DTR muss aus sein. => Check by hand: in the menu of the FTX-1, the audio input for DATA must be set to USB, and transmitting via RTS and DTR must be off.
+Funkgerät wählen => Select radio
+Wähle oben dein Funkgerät, dann steht hier, was der Knopf einstellt. => Select your radio at the top to see what this button sets.
+Wähle im Fenster von Chrome den Eintrag „QMX Transceiver“ und klicke auf „Verbinden“. => In the Chrome window, select the entry “QMX Transceiver” and click “Connect”.
+Wähle im Fenster von Chrome den Eintrag deines Funkgeräts und klicke auf „Verbinden“. Gibt es zwei, probiere beide. => In the Chrome window, select the entry of your radio and click “Connect”. If there are two, try both.
+QMX und K4 erscheinen erst, wenn du sie oben als Funkgerät auswählst. => QMX and K4 only appear after you select them as your radio at the top.
+Wähle dein Gerät oben aus, sonst antworten manche Kenwood-Geräte nicht. => Select your radio at the top, otherwise some Kenwood radios do not respond.
+Betriebsart DiGi => Mode DiGi
+fest => fixed
+Das FTX-1 braucht vollen Ton, deshalb steht der Regler fest auf 100 %. => The FTX-1 needs full audio level, so the slider is fixed at 100 %.
+Es geht keine Leistung raus. Stelle am Computer die Lautstärke des FTX-1 auf Maximum und prüfe „Senden an“. => No power is going out. Set the volume of the FTX-1 to maximum on the computer and check “Transmit to”.
+Es kommt zu wenig Leistung für eine Messung an. Stelle am Computer die Lautstärke des FTX-1 auf Maximum und prüfe „Senden an“. => There is too little power for a measurement. Set the volume of the FTX-1 to maximum on the computer and check “Transmit to”.
+Punkt {} von {}: {} MHz mit voller Leistung => Point {} of {}: {} MHz at full power
+Von Hand prüfen: Stelle am Computer die Lautstärke des FTX-1 auf Maximum, sonst sendet es nicht. Blinkt im Display ein E, ist der Ton noch zu leise. Schalte im Menü „Protection“ den SWR-Schutz ein. Die Sendeleistung lässt sich nicht einstellen. => Check by hand: set the volume of the FTX-1 to maximum on the computer, otherwise it will not transmit. If an E flashes on the display, the audio is still too quiet. Switch on the SWR protection in the “Protection” menu. The transmit power cannot be adjusted.
+Befehle nach dem „CAT programming manual“ von => Commands from the “CAT programming manual” by
+, nicht an einem echten Gerät getestet. => , not tested on a real radio.
+QMX: => QMX:
 Tempo => Speed
 QSO ins Log => Log QSO
 zuletzt {} UTC => last {} UTC
@@ -993,7 +1010,8 @@ Erkennung von FT8 und FT4: => Detection of FT8 and FT4:
 Tonfolgen nach => Tone sequences from
 Quelltext: => Source code:
 WebJS8 baut auf JS8Call auf, © 2018 Jordan Sherer KN4CRD und Mitwirkende. JS8Call ist aus WSJT-X entstanden. Dafür gilt dieser Hinweis: => WebJS8 is based on JS8Call, © 2018 Jordan Sherer KN4CRD and contributors. JS8Call is derived from WSJT-X, to which this notice applies:
-von S. Franke K9AN, B. Somerville G4WJS und J. Taylor K1JT. => by S. Franke K9AN, B. Somerville G4WJS and J. Taylor K1JT.`;
+von S. Franke K9AN, B. Somerville G4WJS und J. Taylor K1JT. => by S. Franke K9AN, B. Somerville G4WJS and J. Taylor K1JT.
+z. B. 5 W, DIPOL => e.g. 5 W, DIPOLE`;
 const L10N=(()=>{
   const X=new Map(),T=[],back=new Map(),SKIP='#ftRows tbody,#jsChat .b,#ftLog,#ftSent,#jsCalls,script,style,textarea,#lang,.raw',ATT=['title','aria-label','placeholder'];
   for(const l of EN.split('\n')){const i=l.indexOf(' => ');if(i<0)continue;const d=l.slice(0,i),e=l.slice(i+4);if(/\{[rk]?\}/.test(d))T.push({n:d.replace(/\{[rk]?\}/g,'').length,k:d.match(/\{[rk]?\}/g),e:e.split(/\{[rk]?\}/),r:new RegExp('^'+d.split(/\{[rk]?\}/).map(s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&')).join('(.+?)')+'$','s')});else{X.set(d,e);if(!back.has(e))back.set(e,d)}}
@@ -1004,7 +1022,7 @@ const L10N=(()=>{
     for(const d of[' · ','  '])if(s.includes(d))return s.split(d).map(line).join(d);
     const w=s.split(/(?<=[.!?…“]) /);if(w.length>1){const o=[];let any=false;for(let i=0;i<w.length;){let j=w.length;for(;j>i;j--){const r=hit(w.slice(i,j).join(' '));if(r!==null){o.push(r);any=true;break}}if(j===i)o.push(w[j++]);i=j}if(any)return o.join(' ')}
     if(L10N.miss&&/[a-zäöü]{2}/.test(s))L10N.miss.add(s);return s.length<40?num(s):s}
-  function tr(s){if(!/[A-Za-zÄÖÜäöü]|\d,\d/.test(s))return s;const m=/^(\s*)(.*?)(\s*)$/s.exec(s);if(!m[2])return s;const own=rigName!=='FTX-1'&&m[2].includes(rigName);let t=m[2];if(own)t=t.replaceAll(rigName,'FTX-1');t=t.split('\n').map(line).join('\n');if(own)t=t.replaceAll('FTX-1',rigName);return m[1]+t+m[3]}
+  function tr(s){if(!/[A-Za-zÄÖÜäöü]|\d,\d/.test(s))return s;const m=/^(\s*)(.*?)(\s*)$/s.exec(s);if(!m[2])return s;const own=rigName!=='FTX-1'&&m[2].includes(rigName);let t=m[2];if(own)t=tausch(t,rigName,'FTX-1');t=t.split('\n').map(line).join('\n');if(own)t=t.replaceAll('FTX-1',rigName===OFFEN?'radio':rigName);return m[1]+t+m[3]}
   const radio=s=>s.replace('(Prüfsumme falsch)','(checksum error)').replace('(Rest fehlt)','(rest missing)').replace('(abgebrochen)','(aborted)');
   const O=new WeakMap(),A=new WeakMap();
   function text(n){const p=n.parentElement;if(!p)return;const v=n.data,o=O.get(n);if(o&&o.en===v)return;const sk=p.closest(SKIP)&&!(p.tagName==='SMALL'),de=sk?v:back.get(v)??v,en=sk?p.closest('#ftRows tbody,#jsChat .b')?radio(v):v:tr(de);if(en===v&&de===v){O.delete(n);return}O.set(n,{de,en});if(en!==v)n.data=en}
@@ -1028,12 +1046,14 @@ const L10N=(()=>{
    rig-yaesu.js, rig-icom.js und rig-kenwood.js (Kenwood und Elecraft). Hier stehen nur die Tabellen.
    Aufgenommen sind nur Geräte mit eingebauter USB-Soundkarte. Außer dem FTX-1 ist KEINES an einem echten Gerät getestet.
    Quellen: Hamlib (newcat.c, icom.c, ic*.c, kenwood.c, ts590.c, ts890s.c, ts990s.c, k3.c), CAT-Handbücher von FT-991A, FTDX10, FTDX101, FT-710,
-   CI-V-Listen von IC-7300, IC-7300MK2, IC-9700; IC-705, IC-7610 und IC-7760 nach den Gerätedateien von wfview.
+   CI-V-Listen von IC-7300, IC-7300MK2, IC-9700; IC-705, IC-7610 und IC-7760 nach den Gerätedateien von wfview;
+   QMX und QMX+ nach dem „CAT programming manual“ 1_05_000 von QRP Labs.
 
    Felder:  n Name · w höchste Leistung in Watt (vhf, uhf falls dort weniger) · swr Umrechnung Rohwert → SWR
    ex       Menüpunkte zum Einrichten: Nummer, Sollwert, Beschreibung. Nur diese werden je verstellt. exw: Stellen der Menünummer
    sh, ssb  Kennzahl für 3000 Hz Bandbreite im DATA-Betrieb und in SSB · bw Bandbreiten je Betriebsart: Kennzahl → Hz
-   hint     was am Gerät von Hand zu prüfen ist · no: Befehle, die es bei diesem Gerät nicht gibt */
+   hint     was am Gerät von Hand zu prüfen ist · no: Befehle, die es bei diesem Gerät nicht gibt
+   alle     Chrome zeigt alle Anschlüsse · fix: Leistung nicht einstellbar · voll: braucht vollen Sendeton · dat: Name der Digital-Betriebsart */
 const SWR_NEW=[[0,1],[26,1.2],[52,1.5],[89,2],[126,3],[173,4],[236,5]],SWR_ICOM=[[0,1],[48,1.5],[80,2],[120,3],[240,6]],SWR_FTX=[[1,12],[1.35,39],[1.5,65],[2,89],[5,242],[6,255]];
 
 /* Bandbreiten: Die Stelle in der Liste ist die Kennzahl, 0 Hz heißt „Standard“ */
@@ -1088,6 +1108,10 @@ const KENWOOD={
     bw:Object.fromEntries(['ssb','cw','dig'].map(g=>[g,Object.fromEntries([50,100,150,200,250,300,400,500,600,800,1000,1200,1500,1800,2000,2100,2200,2300,2400,2500,2600,2700,2800,2900,3000,3200,3500,4000].map(h=>[h/50,h]))])),
     hint:'Von Hand prüfen: Im Menü des FTX-1 muss der Toneingang für DATA auf USB stehen, Senden über RTS und DTR muss aus sein.'}};
 KENWOOD['023']={...KENWOOD['021'],n:'TS-590SG'};
+/* QMX und QMX+ von QRP Labs: Kennung wie ein TS-480, erst „OM;“ oder „VN;“ verrät das Gerät. SWR kommt in Hundertsteln, Leistung in Zehntelwatt. */
+KENWOOD.QMX={n:'QMX',l:'QMX, QMX+',mk:'QRP Labs',w:5,art:'qmx',alle:1,fix:1,voll:1,dat:'DiGi',swr:[[100,1],[2500,25]],lv:{},sw:{},no:/^(SH|NA|EX|DA|NL|RL|BC|AG|RG|SQ|GT|PA|RA|PC)/,
+  hint:'Von Hand prüfen: Stelle am Computer die Lautstärke des FTX-1 auf Maximum, sonst sendet es nicht. Blinkt im Display ein E, ist der Ton noch zu leise. Schalte im Menü „Protection“ den SWR-Schutz ein. Die Sendeleistung lässt sich nicht einstellen.'};
+KENWOOD.K4.alle=1;KENWOOD.K4.mk='Elecraft';
 for(const p of Object.values(KENWOOD))Object.assign(p,{fam:'kenwood',ex:[],rl:1,nl:1,no:p.no||/^(SH|NA|EX|DA)/,hint:p.hint||HANDK});
 
 const RIGS=[...new Map([YAESU,ICOM,KENWOOD].flatMap(x=>Object.values(x)).map(p=>[p.n,p])).values()].sort((x,y)=>x.n<y.n?-1:1),rigInfo=n=>RIGS.find(p=>p.n===n);
@@ -1096,21 +1120,24 @@ const RIGS=[...new Map([YAESU,ICOM,KENWOOD].flatMap(x=>Object.values(x)).map(p=>
 const exKey=c=>'EX'+c.padStart(6,'0'),menuOf=p=>p?p.ex.map(([c,v,t])=>[t,exKey(c)+v+';',exKey(c)+';',()=>st[exKey(c)]===v]):[];
 const setupOf=n=>{const p=rigInfo(n);if(!p)return SETUP;
   const w=[...p.sh3?[['Schmalfilter aus (NAR)','NA00;','NA0;',()=>st.NA0==='0']]:[],...p.sh?[['Bandbreite 3000 Hz','SH00'+pad(p.sh,2)+';','SH0;',()=>st.SH0===p.sh]]:[]];
-  return[SETUP[0],...w,...menuOf(p),...SETUP.filter(x=>!/^(MD|SH|EX)/.test(x[1])&&!(p.noST&&x[2]==='ST;'))].filter(x=>!p.no?.test(x[1]))};
+  return[p.dat?['Betriebsart '+p.dat,...SETUP[0].slice(1)]:SETUP[0],...w,...menuOf(p),...SETUP.filter(x=>!/^(MD|SH|EX)/.test(x[1])&&!(p.noST&&x[2]==='ST;'))].filter(x=>!p.no?.test(x[1]))};
 const snapOf=n=>{const p=rigInfo(n);return p?[['FA','FA;'],['MD0','MD0;'],...p.sh3?[['NA0','NA0;']]:[],['SH0','SH0;'],...p.ex.map(([c])=>[exKey(c),exKey(c)+';']),['RL0','RL0;'],['NL0','NL0;'],['BC0','BC0;'],['FT','FT;'],['ST','ST;']].filter(x=>!p.no?.test(x[0])):SNAP};
 
-/* ----- Name des Geräts in allen Texten -----   Die Texte sind für das FTX-1 geschrieben, bei anderen Geräten wird der Name ersetzt. Elemente mit der Klasse fx gelten nur für das FTX-1. */
-let rigName='FTX-1';const RN=t=>String(t).replaceAll('FTX-1',rigName);
+/* ----- Name des Geräts in allen Texten -----   Die Texte sind für das FTX-1 geschrieben, bei anderen Geräten wird der Name ersetzt. Elemente mit der Klasse fx gelten nur für das FTX-1,
+   die mit np nicht für Geräte mit fester Leistung. Solange kein Gerät gewählt ist, steht dort „Funkgerät“. Das unsichtbare Trennzeichen unterscheidet den Platzhalter vom gewöhnlichen Wort. */
+const OFFEN='Funk\u00ADgerät',tausch=(t,a,b)=>{if(a===b)return t;if(a===OFFEN)t=t.replaceAll('des '+a+'s','des '+b);else if(b===OFFEN)t=t.replaceAll('des '+a,'des '+b+'s');return t.replaceAll(a,b)};
+let rigName='FTX-1';const RN=t=>tausch(String(t),'FTX-1',rigName);
 function setRig(n){if(n!==rigName)L10N.german(()=>nameRig(n))}
 function nameRig(n){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),old=rigName,x=rigInfo(n);rigName=n;
-  for(let t;t=w.nextNode();)if(!t.parentElement.closest('footer,script,#rigSel')&&t.data.includes(old))t.data=t.data.replaceAll(old,n);
-  document.title=document.title.replace(old,n);for(const i of['rigNote','swRig'])if($(i))$(i).hidden=n==='FTX-1';for(const e of document.querySelectorAll('.fx'))e.hidden=n!=='FTX-1';
-  if($('rigHint')){$('rigHint').textContent=x?.hint?x.hint.replaceAll('FTX-1',n):'';$('rigHint').hidden=!x?.hint}
-  $('rigSel').value=n;if(typeof rigPlan==='function')rigPlan()}
+  for(let t;t=w.nextNode();)if(!t.parentElement.closest('footer,script,#rigSel')&&t.data.includes(old))t.data=tausch(t.data,old,n);
+  for(const i of['rigNote','swRig'])if($(i))$(i).hidden=!x;for(const e of document.querySelectorAll('.fx'))e.hidden=n!=='FTX-1';for(const e of document.querySelectorAll('.np'))e.hidden=!!x?.fix;
+  if($('rigHint')){$('rigHint').textContent=x?.hint?tausch(x.hint,'FTX-1',n):'';$('rigHint').hidden=!x?.hint}
+  $('rigSel').value=n;if(typeof rigPlan==='function')rigPlan();if(typeof loadLvl==='function')loadLvl()}
 let myRig='FTX-1'; // im Auswahlfeld gewähltes oder zuletzt erkanntes Gerät
-function keepRig(n){myRig=n;store('rig',n);setRig(n)}
+function keepRig(n){myRig=n;store('rig',n===OFFEN?null:n);setRig(n)}
 /* Auswahlfeld „Mein Funkgerät“ füllen */
-const rigListe=()=>$('rigSel').append(...['FTX-1',...RIGS.map(p=>p.n)].map(n=>mk('option',{value:n,textContent:n==='FTX-1'?n:n+' (ungetestet)'})));
+const rigListe=()=>{const M={yaesu:'Yaesu',icom:'Icom',kenwood:'Kenwood'},A=[['Yaesu','FTX-1','FTX-1'],...RIGS.map(p=>[p.mk||M[p.fam],p.n,(p.l||p.n)+' (ungetestet)'])];
+  $('rigSel').append(mk('option',{value:OFFEN,textContent:'Funkgerät wählen'}),...[...new Set(A.map(a=>a[0]))].sort().map(m=>mk('optgroup',{label:m},...A.filter(a=>a[0]===m).map(([,n,t])=>mk('option',{value:n,textContent:t})))))};
 
 /* ----- Schutz vor schlechter Antenne für alle Geräte -----   Dreimal hintereinander SWR ab etwa 3 gilt als Hochwarnung (RI), bis der Sender aus ist. */
 function guard(conv){let n=0,hi=false;return{
@@ -1215,11 +1242,11 @@ function icomLink(L,addr){
   return L}
 /* Copyright (C) 2026 Johannes Osterberg, DN9ABC. Befehle und Umrechnungen nach Hamlib (https://github.com/Hamlib/Hamlib, LGPL 2.1 oder neuer),
    Copyright (C) der dort genannten Autoren, Namen in QUELLEN.md. SPDX-License-Identifier: GPL-3.0-or-later */
-/* ---------- Kenwood und Elecraft K4 ----------
-   ACHTUNG: „TX;“ ist hier keine Abfrage, sondern schaltet den Sender ein. Ob gesendet wird, sagt bei Kenwood „IF;“ und beim K4 „TQ;“.
+/* ---------- Kenwood, Elecraft K4 und QRP Labs QMX ----------
+   ACHTUNG: „TX;“ ist hier keine Abfrage, sondern schaltet den Sender ein. Ob gesendet wird, sagt bei Kenwood „IF;“, beim K4 und beim QMX „TQ;“.
    Setzbefehle bleiben unbeantwortet. Deshalb hängt an jedem ein „ID;“: Kommt vorher ein „?“, wurde er abgelehnt. */
 function kenwoodLink(L,p){
-  const G=guard(p.swr),emit=t=>onData(t+';'),wr=L.write,Q=[],k4=p.art==='k4';let buf='',wait=null,busy=false,meter=false;
+  const G=guard(p.swr),emit=t=>onData(t+';'),wr=L.write,Q=[],k4=p.art==='k4',qmx=p.art==='qmx';let buf='',wait=null,busy=false,meter=false;
   const talk=(cmd,pre,set)=>new Promise(res=>{const w={pre,set,err:false,done:r=>{clearTimeout(t);if(wait===w)wait=null;res(r)}},t=setTimeout(()=>w.done(undefined),400);wait=w;wr(cmd).catch(()=>w.done(undefined))});
   // Antwort: Text hinter dem Befehl, null abgelehnt, undefined keine Antwort
   const get=(c,pre=c)=>talk(c+';',pre,false),set=async(...C)=>{for(const c of C)if(await talk(c+';ID;','ID',true)===null)return emit('?')};
@@ -1230,12 +1257,14 @@ function kenwoodLink(L,p){
   // Betriebsarten der neueren Kenwood (OM/SF) → FTX-1 und zurück
   const OM={1:'1',2:'2',3:'3',4:'4',5:'5',6:'6',7:'7',9:'9',A:'E',B:'E',C:'8',D:'C',E:'A',F:'A'},MO={1:'1',2:'2',3:'3',7:'7',4:'4',B:'4',5:'5',D:'5',6:'6',9:'9',8:'C',C:'D',A:'E'};
   async function modeGet(){let r;
+    if(qmx)return zeig(await get('MD'),x=>'MD0'+({6:'C',9:'8',8:'0'}[x[0]]||x[0])); // 6 ist DiGi, 8 der SWR-Abgleich
     if(p.art===990)return zeig(await get('OM0'),x=>'MD0'+(OM[x[0]]||'0'));
     if(p.art===890)return zeig(await get('SF0'),x=>'MD0'+(OM[x[11]]||'0'));
     r=await get('MD');if(!r)return zeig(r);const m=r[0];
     if(k4){if(!'69'.includes(m))return emit('MD0'+m);const d=await get('DT');return emit('MD0'+(d?.[0]==='0'?m==='6'?'C':'8':m))}
     const d=await get('DA');return emit('MD0'+(d?.[0]==='1'?{1:'8',2:'C',4:'A'}[m]||m:m))}
   async function modeSet(c){
+    if(qmx){const m={C:'6',8:'9'}[c]||c;return'1235679'.includes(m)&&!(m===c&&'69'.includes(c))?set('MD'+m):emit('?')}
     if(p.art===990)return MO[c]?set('OM0'+MO[c]):emit('?');
     if(p.art===890){const r=await get('SF0');if(!r||!MO[c])return emit('?');return set('SF0'+r.slice(0,11)+MO[c]+r.slice(12))}
     // K4: Ein Wechsel mit DT kann die gemerkte Seitenlage zurückholen, deshalb MD danach noch einmal
@@ -1244,6 +1273,7 @@ function kenwoodLink(L,p){
     return data?set('MD'+data,'DA1'):/^[1-79]$/.test(b)?set('MD'+b,...'1245'.includes(b)?['DA0']:[]):emit('?')}
   /* Anzeigen beim Senden. 590 und K4 liefern alle auf einmal, 890 und 990 müssen dafür erst eingeschaltet werden (1 = ALC, 2 = SWR). */
   async function meterGet(q){
+    if(qmx)return q==='RM5'?zeig(await get('PC'),x=>'RM5'+pad(Math.min(255,Math.round((+x||0)/p.w/10*255)),3)+'000'):q==='RM6'?zeig(await get('SW'),x=>'RM6'+pad(Math.min(255,+x?G.swr(+x):0),3)+'000'):emit('?');
     if(k4){const r=await get('TM');if(!r||!/^\d{12}/.test(r))return zeig(r,()=>'?');const[alc,,fwd,swr]=r.match(/\d{3}/g).map(Number);
       return emit(q+pad(Math.min(255,q==='RM6'?G.swr(swr):q==='RM4'?Math.max(0,alc-4)*8:Math.round(fwd/p.w*255)),3)+'000')}
     if(q==='RM5')return zeig(await get(p.art===890?'SM':'SM0'),x=>'RM5'+pad(Math.min(255,Math.round(+x/p.s*255)),3)+'000');
@@ -1253,11 +1283,12 @@ function kenwoodLink(L,p){
   async function one(q){let m;const k=q.slice(0,3),v=q.slice(3);
     if(q==='FA')return zeig(await get('FA'),x=>'FA'+x.slice(-9));if(m=/^FA(\d{9})$/.exec(q))return set('FA'+pad(m[1],11));
     if(q==='MD0')return modeGet();if(m=/^MD0(.)$/.exec(q))return modeSet(m[1]);
-    if(q==='TX')return zeig(await get(k4?'TQ':'IF'),x=>'TX'+((k4?x[0]:x[26])==='1'?1:0));
+    if(q==='TX')return zeig(await get(k4||qmx?'TQ':'IF'),x=>'TX'+((k4||qmx?x[0]:x[26])==='1'?1:0));
     // Split ist auch an, wenn das Gerät gar nicht auf VFO A hört
-    if(q==='ST')return k4?zeig(await get('FT'),x=>'ST'+(x[0]==='1'?1:0)):zeig(await get('IF'),x=>'ST'+(x[30]==='1'||x[28]!=='0'?1:0));
-    if(q==='ST0')return k4||p.art===590?set('FR0','FT0'):set('TB0','FR0');if(q==='ST1')return emit('?');
+    if(q==='ST')return k4||qmx?zeig(await get('FT'),x=>'ST'+(x[0]==='1'?1:0)):zeig(await get('IF'),x=>'ST'+(x[30]==='1'||x[28]!=='0'?1:0));
+    if(q==='ST0')return k4||qmx||p.art===590?set('FR0','FT0'):set('TB0','FR0');if(q==='ST1')return emit('?');
     if(q==='FT')return emit('FT0');if(/^FT\d$/.test(q))return;
+    if(qmx){if(q==='PC')return emit('PC1'+pad(p.w,3));if(k==='PC1'||q==='RM0')return emit('?');if(q==='RI0')return zeig(await get('SR'),x=>'RI0'+(x[0]==='1'||G.hi?1:0)+'000000')}
     if(q==='PC')return zeig(await get(k4?'PCX':'PC','PC'),x=>'PC2'+pad(x[3]==='L'?Math.round(x.slice(0,3)/10):+x.slice(0,3),3));
     if(m=/^PC\d([\d.]{3,})$/.exec(q)){const w=Math.min(p.w,+m[1]);return set(k4?w<=10?'PC'+pad(Math.max(1,Math.round(w*10)),3)+'L':'PC'+pad(Math.round(w),3)+'H':'PC'+pad(Math.max(5,Math.round(w)),3))}
     if(p.lv[k]){const[c,x]=p.lv[k],t=x/(k==='SQ0'?100:255);return v?set(c+pad(Math.round(v*t),3)):zeig(await get(c),r=>k+pad(Math.min(255,Math.round(+r.slice(0,3)/t)),3))}
@@ -1271,14 +1302,14 @@ function kenwoodLink(L,p){
     if(/^RM[456]$/.test(q))return meterGet(q);if(q==='RI0')return emit('RI0'+(G.hi?1:0)+'000000');
     emit('?')}
   async function pump(){if(busy)return;busy=true;while(Q.length){const j=Q.shift();try{await one(j.q)}catch{}j.res()}busy=false}
-  // Senden ein und aus wartet nie auf andere Befehle. TX1 nimmt bei Kenwood den Ton vom DATA-Eingang, beim K4 gibt es nur TX.
-  L.write=t=>Promise.all(t.split(';').filter(Boolean).map(q=>{if(q==='TX1')return wr(k4?'TX;':'TX1;');if(q==='TX0'){G.off();return wr('RX;')}return new Promise(res=>{Q.push({q,res});pump()})}));
+  // Senden ein und aus wartet nie auf andere Befehle. TX1 nimmt bei Kenwood den Ton vom DATA-Eingang, beim K4 und beim QMX gibt es nur TX.
+  L.write=t=>Promise.all(t.split(';').filter(Boolean).map(q=>{if(q==='TX1')return wr(k4||qmx?'TX;':'TX1;');if(q==='TX0'){G.off();return wr('RX;')}return new Promise(res=>{Q.push({q,res});pump()})}));
   return L}
 /* ---------- Anschluss und Geräteerkennung ---------- */
 /* USB-Chips der Funkgeräte: Silicon Labs CP210x (FTX-1 und die meisten), FTDI, Icom (IC-705, IC-905). Beim FTX-1 kann der dritte Anschluss „usbmodem“ kein CAT. */
 const USBCHIPS=[{usbVendorId:0x10c4},{usbVendorId:0x0403},{usbVendorId:0x0c26}],BAUD=[38400,4800,115200,9600,19200];
-/* Welcher Chip im K4 steckt, ist nicht belegt, dort zeigt Chrome deshalb alle Anschlüsse */
-const waehlePort=()=>navigator.serial.requestPort(rigName==='K4'?{}:{filters:USBCHIPS});
+/* Welcher Chip in K4 und QMX steckt, ist nicht belegt, dort zeigt Chrome deshalb alle Anschlüsse */
+const waehlePort=()=>navigator.serial.requestPort(rigInfo(rigName)?.alle?{}:{filters:USBCHIPS});
 
 async function openSerial(port,baud){
   await port.open({baudRate:baud,dataBits:8,stopBits:1,parity:'none',flowControl:'none'});
@@ -1298,6 +1329,7 @@ async function erkenne(L){let id=null;for(let i=0;i<2&&!id;i++)id=await frage(L,
   if(id==='0840'){L.onText=null;return{n:'FTX-1',L}}
   if(YAESU[id])return{n:YAESU[id].n,L:yaesuLink(L,YAESU[id])};
   if(id==='017')id=/4/.test(await frage(L,'OM;',/OM([^;]*);/,500)||'')?'K4':'017';
+  if(id==='020'&&(/^QC/.test(await frage(L,'OM;',/OM([^;]*);/,500)||'')||/QMX/.test(await frage(L,'VN;',/VN([^;]*);/,500)||'')))id='QMX';
   if(KENWOOD[id])return{n:KENWOOD[id].n,L:kenwoodLink(L,KENWOOD[id])};
   if(id)return{id};
   const a=await civFind(L);return a===null?null:{n:ICOM[a].n,L:icomLink(L,a)}}
@@ -1380,18 +1412,18 @@ let port=null;
 function status(t,c=''){$('status').textContent=t;$('status').className=c}
 function note(t){$('msg').textContent=RN(t);$('msg').hidden=!t;clearTimeout(note.t);if(t&&link)note.t=setTimeout(()=>note(''),7000)}
 function reset(){setRig(myRig);for(const k in st)delete st[k];sets.clear();na.clear();hold={};misses=0;rxBuf='';everOk=false;disarm()}
-function begin(label){everOk=true;note('');status(label,'ok');$('connect').textContent='Trennen';$('connect').classList.add('ab');$('connect').disabled=false;$('baud').disabled=true;run(link);draw()}
+function begin(label){everOk=true;note('');status(label,'ok');$('connect').textContent='Trennen';$('connect').classList.add('ab');$('connect').disabled=false;$('baud').hidden=true;run(link);draw()}
 const KEIN_WEBSERIAL='Dieser Browser unterstützt kein Web Serial. Öffne die Seite in Google Chrome oder Microsoft Edge auf dem Computer.';
 async function connect(){
   if(!('serial'in navigator)){note(KEIN_WEBSERIAL);return}
   try{port=await waehlePort()}
-  catch(e){note('Es wurde kein Anschluss gewählt.\n• Wähle im Fenster von Chrome einen Eintrag „CP2105 Dual USB to UART Bridge Controller“ und klicke auf „Verbinden“. Beide Einträge funktionieren.\n• Ist die Liste leer, ist das USB-Kabel nicht verbunden oder das FTX-1 ausgeschaltet.\n• Erscheint gar kein Fenster, öffne die Datei direkt in Google Chrome.'+(e.name==='NotFoundError'?'':'\n('+e.message+')'));return}
+  catch(e){note('Es wurde kein Anschluss gewählt.\n• '+(rigName==='FTX-1'?'Wähle im Fenster von Chrome einen Eintrag „CP2105 Dual USB to UART Bridge Controller“ und klicke auf „Verbinden“. Beide Einträge funktionieren.':rigName==='QMX'?'Wähle im Fenster von Chrome den Eintrag „QMX Transceiver“ und klicke auf „Verbinden“.':'Wähle im Fenster von Chrome den Eintrag deines Funkgeräts und klicke auf „Verbinden“. Gibt es zwei, probiere beide.')+'\n• Ist die Liste leer, ist das USB-Kabel nicht verbunden oder das FTX-1 ausgeschaltet.'+(rigInfo(rigName)?.alle?'':'\n• QMX und K4 erscheinen erst, wenn du sie oben als Funkgerät auswählst.')+'\n• Erscheint gar kein Fenster, öffne die Seite in Google Chrome oder Microsoft Edge.'+(e.name==='NotFoundError'?'':'\n('+e.message+')'));return}
   reset();$('connect').disabled=true;const fest=+$('baud').value,r=await sucheGeraet(port,fest?[fest]:BAUD,t=>status(t));
   if(r?.L){link=r.L;rxBuf='';keepRig(r.n);begin((r.n==='FTX-1'?'Verbunden, ':r.n+' verbunden, ')+r.baud+' Baud');return}
   end();
   if(r?.fehler)return note('Der Anschluss lässt sich nicht öffnen. Läuft ein anderes Programm (z. B. WSJT-X), das ihn belegt?\n'+r.fehler.message);
-  note(r?.id?'Dieses Gerät (ID '+r.id+') kennt die App nicht.':'Kein Funkgerät antwortet. Bitte prüfen:\n'+(rigName==='FTX-1'?'• Ist das Funkgerät eingeschaltet und beim FTX-1 die MAIN-Firmware mindestens 1.08?':'• Ist das Funkgerät eingeschaltet?')+(rigName.startsWith('IC')?'\n• Icom: Steht die CI-V-Adresse auf Werkseinstellung?':'')+(rigName==='FTX-1'?'\n• Hast du ein anderes Gerät? Wähle es oben zuerst aus, sonst antworten manche Kenwood-Geräte nicht.':'')+'\n• Das Gerät meldet zwei Anschlüsse. Probiere auch den anderen.')}
-function end(){link=null;port=null;pending&&pending.done('timeout');reset();status('Nicht verbunden');$('connect').textContent='Verbinden';$('connect').classList.remove('ab');$('connect').disabled=$('baud').disabled=false;draw()}
+  note(r?.id?'Dieses Gerät (ID '+r.id+') kennt die App nicht.':'Kein Funkgerät antwortet. Bitte prüfen:\n'+(rigName==='FTX-1'?'• Ist das Funkgerät eingeschaltet und beim FTX-1 die MAIN-Firmware mindestens 1.08?':'• Ist das Funkgerät eingeschaltet?')+(rigName.startsWith('IC')?'\n• Icom: Steht die CI-V-Adresse auf Werkseinstellung?':'')+(rigName==='FTX-1'?'\n• Hast du ein anderes Gerät? Wähle es oben zuerst aus, sonst antworten manche Kenwood-Geräte nicht.':'')+(rigName===OFFEN?'\n• Wähle dein Gerät oben aus, sonst antworten manche Kenwood-Geräte nicht.':'')+'\n• Zeigt das Gerät mehrere Anschlüsse? Probiere auch den anderen.')}
+function end(){link=null;port=null;pending&&pending.done('timeout');reset();status('Nicht verbunden');$('connect').textContent='Verbinden';$('connect').classList.remove('ab');$('connect').disabled=$('baud').hidden=false;draw()}
 async function disconnect(){release();const L=link;if(!L)return;await L.write('TX0;').catch(()=>{});
   if(volBack>0&&st.AG0===0)await L.write('AG0'+pad(volBack,3)+';').catch(()=>{});if(dimBack())await L.write(dimBack()).catch(()=>{})
   link=null;await L.close();end()}
@@ -1423,7 +1455,7 @@ const MTR={RM5:meter('Sendet',()=>''),RM6:meter('SWR',swrText),RM4:meter('ALC',a
 const S=[];
 function slider(box,name,key,min,max,set,read,show=v=>v){const out=mk('output'),i=mk('input',{type:'range',min,max});
   i.oninput=()=>put(key(),set(+i.value),read(),+i.value);
-  box.append(mk('label',{},name,out,i));S.push(()=>{const v=st[key()];i.disabled=!link||v===undefined||na.has(read());if(key()==='PC'){const amp=st.PCh==='2';i.min=amp?5:.5;i.step=amp?1:.5;i.max=amp?rigInfo(rigName)?.w||100:10}if(v!==undefined)i.value=v;out.textContent=v===undefined?'–':show(v)});return i}
+  box.append(mk('label',{},name,out,i));S.push(()=>{const v=st[key()];const fix=key()==='PC'&&rigInfo(rigName)?.fix;i.disabled=!link||v===undefined||na.has(read())||!!fix;if(key()==='PC'){const amp=st.PCh==='2';i.min=amp?5:.5;i.step=amp?1:.5;i.max=amp?rigInfo(rigName)?.w||100:10}if(v!==undefined)i.value=v;out.textContent=v===undefined?'–':fix?'fest':show(v)});return i}
 const leistung=box=>slider(box,'Sendeleistung',()=>'PC',5,10,v=>`PC${st.PCh||1}${pad(v,3)};`,()=>'PC;',v=>String(v).replace('.',',')+' W');
 let queued=false;
 function draw(){if(!queued){queued=true;setTimeout(()=>{queued=false;render()},16)}}
@@ -1711,9 +1743,9 @@ $('ftSet').onclick=async()=>{if(!link){$('ftCheck').replaceChildren(mk('li',{cla
   for(let i=0;i<120&&link===L&&(sets.size||pending&&pending.set);i++)await sleep(100);await sleep(300);$('ftSet').disabled=false;if(link!==L)return $('ftCheck').replaceChildren();
   $('ftCheck').replaceChildren(...SET.map(([n,,,ok])=>mk('li',{className:ok()?'good':'bad',textContent:(ok()?'✓ ':'✗ ')+n+(ok()?'':': bitte am Gerät einstellen')})))};
 /* Geräteauswahl: zeigt schon vor dem Verbinden, was eingestellt wird. Beim Verbinden erkennt die App das Gerät selbst. */
-function rigPlan(){$('ftCheck').replaceChildren(mk('li',{className:'plan',textContent:'Diese Punkte stellt der Knopf ein:'}),...setupOf(rigName).map(x=>mk('li',{textContent:'• '+x[0]})))}
+function rigPlan(){if(rigName===OFFEN)return $('ftCheck').replaceChildren(mk('li',{className:'plan',textContent:'Wähle oben dein Funkgerät, dann steht hier, was der Knopf einstellt.'}));$('ftCheck').replaceChildren(mk('li',{className:'plan',textContent:'Diese Punkte stellt der Knopf ein:'}),...setupOf(rigName).map(x=>mk('li',{textContent:'• '+x[0]})))}
 rigListe();
-$('rigSel').onchange=()=>{keepRig($('rigSel').value);if($('ftHelp').hidden)
+$('rigSel').onchange=()=>{note('');keepRig($('rigSel').value);if($('ftHelp').hidden)
 $('ftHelpGo').onclick()};S.push(()=>{$('rigSel').disabled=!!link||$('connect').disabled});
 $('ftHelpGo').onclick=()=>{const h=$('ftHelp').hidden=!$('ftHelp').hidden;$('ftHelpGo').setAttribute('aria-expanded',!h);$('ftHelpGo').classList.toggle('on',!h)};
 for(const[id,k]of[['myCall','call'],['myGrid','grid']]){$(id).value=me[k];$(id).oninput=()=>{me[k]=$(id).value.trim().toUpperCase().slice(0,k==='grid'?4:11);store('ft8me',me);estimate();if(ft.on||rep)stopFt('Eigene Daten geändert, Senden gestoppt.')};$(id).onchange=()=>$(id).value=me[k]}
@@ -1730,15 +1762,18 @@ $('wfFall').onclick=e=>{const r=$('wfFall').getBoundingClientRect();if(keyed)ret
    Regelt nur während ohnehin laufender Sendungen: Ton erhöhen, solange PO noch steigt und ALC ruhig bleibt,
    bei ALC-Ausschlag zurücknehmen. Rohwerte 0-255. Der gefundene Pegel wird je Band gemerkt. */
 const ALC_OK=8,ALC_MAX=20,al={t:0,done:false,cap:0,p:null,v:0,dead:0};
-const lvls=store('ft8lvls')||{};
+const lvls=store('ft8lvls')||{},voll=()=>!!rigInfo(rigName)?.voll; // voll: Das QMX misst die Tonhöhe und sendet erst ab 80 % Aussteuerung
+const VOLL='Das FTX-1 braucht vollen Ton, deshalb steht der Regler fest auf 100 %.';
 const autoSay=t=>$('ftAutoInfo').textContent=RN(t);
 const lvlOut=()=>$('ftLvlOut').textContent=String(+$('ftLvl').value).replace('.',',')+' %';
 function applyLvl(v){$('ftLvl').value=Math.max(.5,Math.min(100,Math.round(v*2)/2));lvlOut();if(txGain&&txSrc)txGain.gain.setTargetAtTime($('ftLvl').value/100,outCtx.currentTime,.03)}
-function autoReset(){Object.assign(al,{done:false,cap:0,p:null,dead:0});autoSay($('ftAuto').checked?'Pegelt sich bei der nächsten Sendung ein.':'Von Hand: so hoch, dass „Sendet“ ausschlägt, aber ALC kaum.')}
+function autoReset(){Object.assign(al,{done:false,cap:0,p:null,dead:0});autoSay(voll()?VOLL:$('ftAuto').checked?'Pegelt sich bei der nächsten Sendung ein.':'Von Hand: so hoch, dass „Sendet“ ausschlägt, aber ALC kaum.')}
 const lvlKey=()=>(rigName==='FTX-1'?'':rigName+' ')+bandNow;
-function keepLvl(){if(bandNow){lvls[lvlKey()]=+$('ftLvl').value;store('ft8lvls',lvls)}}
-function loadLvl(){applyLvl(lvls[lvlKey()]||20);autoReset()}
-function autoLevel(now){if(!$('ftAuto').checked||now<al.t)return;const a=st.RM4,p=st.RM5,v=+$('ftLvl').value;if(a===undefined||p===undefined)return;al.t=now+800;
+function keepLvl(){if(bandNow&&!voll()){lvls[lvlKey()]=+$('ftLvl').value;store('ft8lvls',lvls)}}
+function loadLvl(){applyLvl(voll()?100:lvls[lvlKey()]||20);autoReset();$('ftLvl').disabled=$('ftAuto').disabled=voll()}
+function autoLevel(now){if(now<al.t)return;
+  if(voll()){if(st.RM5===undefined)return;al.t=now+800;al.dead=st.RM5<=3?al.dead+1:0;return autoSay(al.dead>2?'Es geht keine Leistung raus. Stelle am Computer die Lautstärke des FTX-1 auf Maximum und prüfe „Senden an“.':VOLL)}
+  if(!$('ftAuto').checked)return;const a=st.RM4,p=st.RM5,v=+$('ftLvl').value;if(a===undefined||p===undefined)return;al.t=now+800;
   const fin=t=>{al.done=true;keepLvl();autoSay(t||'Eingepegelt.')};
   if(a>ALC_MAX){al.cap=v;al.done=false;al.p=null;if(v<=.5)return autoSay('ALC bleibt hoch, obwohl der Ton ganz leise ist. Am FTX-1 USB MOD GAIN senken.');applyLvl(Math.min(v-.5,v*(a>120?.6:.8)));return autoSay('ALC zu hoch, Ton wird leiser.')}
   if(al.done)return;if(a>ALC_OK)return fin();
@@ -1824,7 +1859,7 @@ S.push(()=>{$('qSsb').disabled=$('qFt').disabled=!link;$('qBack').disabled=!link
    Nur innerhalb der deutschen Bandgrenzen. Ob die Frequenz frei ist, prüft die App nicht. */
 const SWB={'160 m':[1.81,2],'80 m':[3.5,3.8],'60 m':[5.3515,5.3665],'40 m':[7,7.2],'30 m':[10.1,10.15],'20 m':[14,14.35],'17 m':[18.068,18.168],'15 m':[21,21.45],'12 m':[24.89,24.99],'10 m':[28,29.7],'6 m':[50,52],'4 m':[70.15,70.2],'2 m':[144,146],'70 cm':[430,440]};
 const SW_TONE=1500,sw={on:false,stop:'',pts:[],band:'',was:null};
-const swSay=t=>$('swInfo').textContent=t,mhz=(f,n=3)=>(f/1e6).toFixed(n).replace('.',',');
+const swSay=t=>$('swInfo').textContent=RN(t),mhz=(f,n=3)=>(f/1e6).toFixed(n).replace('.',',');
 /* Stopp wirkt sofort: Ton aus, TX0, wartende Messbefehle verwerfen. Zur Sicherheit TX0 noch einmal, falls das Gerät weiter sendet. */
 const swStop=t=>{if(!sw.on||sw.stop)return;sw.stop=t;for(const k of[...sets.keys()])if(k[0]==='W')sets.delete(k);if(keyed==='swr')release();else send('TX0;');
   const L=link;setTimeout(()=>{if(L&&link===L&&!keyed&&st.TX!=='0')send('TX0;')},150);swSay(sw.stop+' Einstellungen werden zurückgestellt …');draw()};
@@ -1860,8 +1895,8 @@ async function swRun(){const L=link,num=id=>parseFloat($(id).value.replace(',','
     if(!await swSet(L,'FT','FT0;','0')||!await swSet(L,'ST','ST0;','0')||!await swSet(L,'MD0','MD0C;','C'))swStop('Das Funkgerät hat die Einstellungen für die Messung nicht übernommen.');
     if(!sw.stop&&!await swPower(L,old.PC))swStop('Das Funkgerät hat die Messleistung nicht übernommen.');
     let his=0;for(let i=0;i<N&&!sw.stop&&link===L;i++){const f=a+(b-a)*i/(N-1);
-      swSay(`Punkt ${i+1} von ${N}: ${mhz(f)} MHz mit ${String(sw.w).replace('.',',')} W`);const p=await swPoint(L,f);if(!p)break;
-      if(p.weak){swStop('Es kommt zu wenig Leistung für eine Messung an. Wähle eine Stufe mehr Leistung. Hilft das nicht, sende auf dem Band einmal normal '+APP+', damit sich der Ton einpegelt, und prüfe dort „Senden an“.');break}
+      swSay(`Punkt ${i+1} von ${N}: ${mhz(f)} MHz mit ${rigInfo(rigName)?.fix?'voller Leistung':String(sw.w).replace('.',',')+' W'}`);const p=await swPoint(L,f);if(!p)break;
+      if(p.weak){swStop(voll()?RN('Es kommt zu wenig Leistung für eine Messung an. Stelle am Computer die Lautstärke des FTX-1 auf Maximum und prüfe „Senden an“.'):'Es kommt zu wenig Leistung für eine Messung an. Wähle eine Stufe mehr Leistung. Hilft das nicht, sende auf dem Band einmal normal '+APP+', damit sich der Ton einpegelt, und prüfe dort „Senden an“.');break}
       sw.pts.push(p);swDraw();his=p.hi?his+1:0;if(his>=3)swStop('Dreimal hintereinander zu hohes SWR, Messung gestoppt. Prüfe die Antenne oder miss einen kleineren Bereich.');
       for(let i=0;i<16&&!sw.stop;i++)await sleep(15)}
   }catch(e){swStop('Messung abgebrochen: '+e.message)}
@@ -1892,7 +1927,7 @@ let swW=0;addEventListener('resize',()=>{const w=$('swPlot').clientWidth;if(w&&w
 S.push(()=>{if(sw.on&&!$('arm').checked)swStop('Senden ist nicht mehr freigegeben.');$('swGo').textContent=sw.on?sw.stop?'Gestoppt':'Messung stoppen':'Messung starten';$('swGo').classList.toggle('stop',sw.on&&!sw.stop);$('swGo').disabled=!link||sw.on&&!!sw.stop;
   if(sw.on!==sw.was){sw.was=sw.on;for(const i of['swBand','swA','swB','swN','swP','ftBand','ftSet','ftCq'])if($(i))$(i).disabled=sw.on}
   if(sw.on){for(const i of['qSsb','qFt','qBack'])$(i).disabled=true;$('pwF').querySelector('input').disabled=true}
-  const five=!!link&&st.PCh==='2',P=$('swP');if(five!==!!sw.five){if(five)sw.pw=P.value;sw.five=five;for(const o of P.options)o.disabled=five&&+o.value<5;P.value=five?'5':sw.pw} // weniger als 5 W können diese Geräte nicht
+  const five=!!link&&(st.PCh==='2'||!!rigInfo(rigName)?.fix),P=$('swP');if(five!==!!sw.five){if(five)sw.pw=P.value;sw.five=five;for(const o of P.options)o.disabled=five&&+o.value<5;P.value=five?'5':sw.pw} // weniger als 5 W können diese Geräte nicht
   if(!sw.on&&bandNow&&sw.def!==bandNow&&SWB[bandNow]){sw.def=bandNow;swFill(bandNow)}$('armS').checked=$('arm').checked;$('armS').disabled=!link});
 const swFill=b=>{$('swBand').value=b;[$('swA').value,$('swB').value]=SWB[b].map(x=>(x.toFixed(4).replace(/0$/,'')).replace('.',L10N.lang==='en'?'.':','))};
 $('swBand').append(...Object.keys(SWB).map(b=>mk('option',{textContent:b})));swFill('10 m');$('swBand').onchange=()=>{swFill($('swBand').value);bandDisarm()};
@@ -1936,7 +1971,7 @@ for(const[el,name,text,inText]of TIPS){const b=mk('button',{type:'button',classN
 addEventListener('click',e=>{if(!tip.contains(e.target))hideTip()});addEventListener('keydown',e=>{if(e.key==='Escape'&&tipBtn){const b=tipBtn;hideTip();b.focus()}});
 if(location.protocol==='file:')note('Bitte öffne die App unter „johannesosterberg.github.io/WebJS8“ oder starte sie mit „WebJS8 starten.command“. Nur dann merkt sich Chrome die Mikrofon-Erlaubnis, die auch für den Tonausgang nötig ist.');
 S.push(drawFt);drawLog();drawFt();draw();
-rigPlan();if(rigInfo(store('rig')))keepRig(store('rig'));
+rigPlan();if(rigInfo(store('rig')))keepRig(store('rig'));else if(store('rig')!=='FTX-1')keepRig(OFFEN);else $('rigSel').value='FTX-1';
 L10N.start();
 </script>
 </body>

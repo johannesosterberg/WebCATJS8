@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  WebJS8: JS8 im Browser für das Yaesu FTX-1 und andere Funkgeräte
+  WebJS8: JS8 im Browser, mit Steuerung des Funkgeräts über USB
   Copyright (C) 2026 Johannes Osterberg, DN9ABC. Programmiert mit Claude Code (Claude Opus 5.6).
   Dieses Programm ist freie Software unter der GNU General Public License, Version 3 oder neuer. Ohne jede Gewähr.
   Lizenztext: LICENSE im Hauptordner oder https://www.gnu.org/licenses/gpl-3.0.html
@@ -22,13 +22,15 @@
   - Andere Funkgeräte: Befehle und Umrechnungen nach Hamlib (LGPL 2.1 oder neuer, https://github.com/Hamlib/Hamlib), Menünummern nach den
     Handbüchern der Hersteller und wfview (https://wfview.org/). An echten Geräten nicht getestet.
 
-  Privates Projekt, keine Verbindung zu Yaesu, JS8Call oder der WSJT Development Group. Senden auf eigene Verantwortung.
+  - QMX: QRP Labs, "CAT programming manual", Firmware 1_05_000. Ebenfalls nicht an einem echten Gerät getestet.
+
+  Privates Projekt, keine Verbindung zu Yaesu, QRP Labs, JS8Call oder der WSJT Development Group. Senden auf eigene Verantwortung.
 -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WebJS8 für FTX-1</title>
+<title>WebJS8</title>
 <style>
 /*@@gemeinsam/digital.css@@*/
 main,header{max-width:1400px;margin:auto;padding-left:16px;padding-right:16px}body{--breite:1400px}
@@ -59,7 +61,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 </head>
 <body>
 <header>
-  <h1>WebJS8 für FTX-1</h1>
+  <h1>WebJS8</h1>
 <!--@@gemeinsam/kopf-geraet.html@@-->
   <button id="guideGo" aria-expanded="false" aria-controls="jsGuide">So geht JS8</button>
   <button id="ftHelpGo" aria-expanded="false" aria-controls="ftHelp">FTX-1 einrichten</button>
@@ -91,8 +93,8 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
         <li>Hier die Einstellungen ans Funkgerät schicken:
           <div class="btns" style="margin:8px 0"><button id="ftSet">JS8-Einstellungen senden</button></div><ul id="ftCheck"></ul></li>
         <li>Unter „Senden an“ den USB-Ausgang des FTX-1 wählen, meist „USB Audio Device“.</li>
-        <li>Sendeleistung moderat einstellen, denn JS8 sendet lange Texte mit voller Leistung durch.</li>
-        <li>Beim ersten Senden pegelt die App den Ton automatisch ein.<span class="fx"> Bleibt der Balken „Sendet“ trotzdem leer, am FTX-1 unter RADIO SETTING, MODE DATA den Wert USB MOD GAIN anpassen.</span></li>
+        <li class="np">Sendeleistung moderat einstellen, denn JS8 sendet lange Texte mit voller Leistung durch.</li>
+        <li class="np">Beim ersten Senden pegelt die App den Ton automatisch ein.<span class="fx"> Bleibt der Balken „Sendet“ trotzdem leer, am FTX-1 unter RADIO SETTING, MODE DATA den Wert USB MOD GAIN anpassen.</span></li>
       </ol>
     </section>
   <div class="tabs" role="tablist"><button role="tab" id="tabFt" aria-controls="viewFt" aria-selected="true">JS8</button><button role="tab" id="tabSw" aria-controls="viewSw" aria-selected="false">SWR-Messung</button></div>
@@ -137,7 +139,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
           <p class="hint" id="gridInfo" role="status"></p>
           <label class="full" style="margin-top:10px">Geschwindigkeit<select id="jsMode"></select></label>
           <label class="arm" style="margin:8px 0 0"><input type="checkbox" id="jsAuto"> Automatisch antworten</label>
-          <label class="full">Mein Info-Text (Antwort auf INFO?)<input type="text" id="jsInfo" autocomplete="off" placeholder="z. B. FTX-1, 5 W, DIPOL"></label>
+          <label class="full">Mein Info-Text (Antwort auf INFO?)<input type="text" id="jsInfo" autocomplete="off" placeholder="z. B. 5 W, DIPOL"></label>
           <details id="jsMore"><summary>Weitere JS8-Einstellungen</summary>
             <div class="two"><label>CQ-Ruf<select id="jsCqT"><option value="CQ CQ CQ">CQ CQ CQ</option><option value="CQ DX">CQ DX (weit weg)</option><option value="CQ QRP">CQ QRP (wenig Leistung)</option></select></label><label>CQ wiederholen<select id="jsCqR"><option value="0">aus</option><option value="2">alle 2 Minuten</option><option value="5">alle 5 Minuten</option><option value="10">alle 10 Minuten</option></select></label></div>
             <label class="full">Heartbeat wiederholen<select id="jsHbR"><option value="0">aus</option><option value="10">alle 10 Minuten</option><option value="15">alle 15 Minuten</option><option value="30">alle 30 Minuten</option></select></label>

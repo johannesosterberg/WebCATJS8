@@ -2,7 +2,7 @@
 
 [Deutsche Fassung](README.md)
 
-JS8 in your browser: free text messages over shortwave, even with very weak signals. WebJS8 receives, transmits and controls the radio over USB. Built for the **Yaesu FTX-1**. Other radios are included but have not been tested on real hardware yet. The user interface is available in German and English.
+JS8 in your browser: free text messages over shortwave, even with very weak signals. WebJS8 receives, transmits and controls the radio over USB. It supports 25 radios with a built-in USB sound card from **Yaesu, Icom, Kenwood, Elecraft and QRP Labs (QMX)**. So far only the Yaesu FTX-1 has been used as real hardware, and feedback on all the others is welcome. The user interface is available in German and English.
 
 The protocol comes from [JS8Call](https://github.com/js8call/js8call), so WebJS8 is built to work with stations running JS8Call. It is a private project and not part of JS8Call.
 
@@ -29,7 +29,7 @@ Not included yet: message inbox (MSG TO, QUERY MSGS) and relaying through other 
 There is nothing to install:
 
 1. Open **[https://johannesosterberg.github.io/WebJS8/](https://johannesosterberg.github.io/WebJS8/)** in **Google Chrome or Microsoft Edge** on a computer. Safari and Firefox cannot talk to serial devices.
-2. Connect the radio to the computer over USB and click “Connect”.
+2. Connect the radio to the computer over USB, select it at the top and click “Connect”.
 3. Click “Start receiving” and allow the microphone on every visit. This is how the browser gets the audio from the radio.
 
 GitHub only delivers the page, everything else runs on your computer. WebJS8 does not send any data to the internet, and logbook and settings stay in your browser. Only if you let it find your grid square by location does the browser ask its location service.
@@ -55,11 +55,14 @@ Only radios with a built-in USB sound card are included.
 
 | Manufacturer | Radios | Status |
 |---|---|---|
-| Yaesu | **FTX-1** | used with a real radio |
+| Yaesu | FTX-1 | used with a real radio |
 | Yaesu | FT-710, FT-991, FT-991A, FTDX10, FTDX101D, FTDX101MP | **untested** |
 | Icom | IC-705, IC-7100, IC-7300, IC-7300MK2, IC-7410, IC-7600, IC-7610, IC-7760, IC-7850/7851, IC-905, IC-9100, IC-9700 | **untested** |
 | Kenwood | TS-590S, TS-590SG, TS-890S, TS-990S | **untested** |
 | Elecraft | K4 | **untested** |
+| QRP Labs | QMX, QMX+ | **untested** |
+
+**QMX:** set the volume of the QMX to maximum on the computer. It measures the pitch of the transmit audio and only transmits when the level is close to full. The transmit power cannot be set over USB.
 
 “Untested” means: the commands come from manuals and from [Hamlib](https://github.com/Hamlib/Hamlib) and were only checked against simulated radios. Start with receiving, and first try transmitting at low power into a dummy load.
 

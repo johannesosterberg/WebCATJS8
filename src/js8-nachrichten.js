@@ -2,7 +2,7 @@
    Copyright (C) 2026 Johannes Osterberg, DN9ABC (JavaScript-Fassung)
    Copyright (C) 2018 Jordan Sherer KN4CRD und Mitwirkende (JS8Call, https://github.com/js8call/js8call)
    Copyright (C) 2001-2026 Joseph Taylor K1JT und die WSJT Development Group (WSJT-X, Grundlage von JS8Call), voller Hinweis in QUELLEN.md
-   Geändert: im Dezember 2026 in JavaScript neu geschrieben. Das Wörterbuch liegt unverändert in woerter.gz.
+   Geändert: im Dezember 2026 in JavaScript neu geschrieben. Das Wörterbuch liegt unverändert in js8-woerterbuch.gz.
    Dieses Programm ist freie Software: Du darfst es unter den Bedingungen der GNU General Public License, Version 3 oder (nach deiner Wahl)
    jeder späteren Version, weitergeben und ändern. Es kommt OHNE JEDE GEWÄHR. Lizenztext: LICENSE oder https://www.gnu.org/licenses/.
    SPDX-License-Identifier: GPL-3.0-or-later */

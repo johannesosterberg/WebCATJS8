@@ -32,7 +32,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WebJS8</title>
 <style>
-/*@@gemeinsam/digital.css@@*/
+/*@@gemeinsam/aussehen.css@@*/
 main,header{max-width:1400px;margin:auto;padding-left:16px;padding-right:16px}body{--breite:1400px}
 .btns{display:flex;flex-wrap:wrap;gap:6px}
 .rows td{font-size:14px;color:var(--dim);vertical-align:top}.rows td:not(:last-child){padding-top:6px}.rows .slot td{text-align:left!important;font-size:12px;padding-top:8px}
@@ -62,12 +62,12 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 <body>
 <header>
   <h1>WebJS8</h1>
-<!--@@gemeinsam/kopf-geraet.html@@-->
+<!--@@gemeinsam/kopf-funkgeraet.html@@-->
   <button id="guideGo" aria-expanded="false" aria-controls="jsGuide">So geht JS8</button>
   <button id="ftHelpGo" aria-expanded="false" aria-controls="ftHelp">FTX-1 einrichten</button>
-<!--@@gemeinsam/kopf-rechts.html@@-->
+<!--@@gemeinsam/kopf-sprache-lautstaerke.html@@-->
 </header>
-<!--@@gemeinsam/ungetestet.html@@-->
+<!--@@gemeinsam/hinweis-ungetestet.html@@-->
 <main>
   <div id="msg" role="alert" hidden></div>
     <section class="panel" id="jsGuide" hidden>
@@ -189,33 +189,33 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
   <section class="panel" id="more" style="margin-bottom:24px"><h2>Weitere Einstellungen</h2><div class="opts"><div><label class="arm"><input type="checkbox" id="wakeOn" checked> Computer beim Empfang wach halten</label></div><div><button id="dimGo" aria-pressed="false" title="Bildschirm am Funkgerät dunkel oder wieder hell stellen" disabled>Display dunkel</button><p class="hint">Stellt nur den Bildschirm am Funkgerät auf die kleinste Helligkeit, die LEDs bleiben an. Beim Trennen kommt deine Helligkeit zurück.</p></div></div></section>
 </main>
 <footer>© 2026 Johannes Osterberg, DN9ABC
-<!--@@gemeinsam/haftung.html@@-->
+<!--@@gemeinsam/hinweis-haftung.html@@-->
 <!--@@hinweis-wsjtx.html@@-->
 <details><summary>Quellen und Lizenzen</summary><ul>
 <li><b>Entstehung:</b> Idee und Test von Johannes Osterberg, DN9ABC. Programmiert mit Claude Code (Claude Opus 5.6).</li>
 <li><b>JS8:</b> Protokoll, Kommandos, Fehlerkorrektur-Tabellen und Wörterbuch aus <a href="https://github.com/js8call/js8call" target="_blank" rel="noopener">JS8Call</a> von Jordan Sherer KN4CRD und Mitwirkenden, GPL 3. Encoder und Decoder sind danach neu in JavaScript geschrieben.</li>
 <li><b>Erkennung von FT8 und FT4:</b> Tonfolgen nach <a href="https://wsjt.sourceforge.io/FT4_FT8_QEX.pdf" target="_blank" rel="noopener">The FT4 and FT8 Communication Protocols</a> von S. Franke K9AN, B. Somerville G4WJS und J. Taylor K1JT.</li>
-<!--@@gemeinsam/lizenz.html@@-->
+<!--@@gemeinsam/hinweis-lizenz.html@@-->
 <!--quelltext-->
-<!--@@gemeinsam/quelle-steuerung.html@@-->
+<!--@@gemeinsam/hinweis-quelle-steuerung.html@@-->
 <li><b>SWR-Umrechnung:</b> Stützwerte aus <a href="https://github.com/Hamlib/Hamlib/blob/master/rigs/yaesu/ftx1/ftx1.h" target="_blank" rel="noopener">Hamlib</a>, Datei von Terrell Deppe KJ5HST, LGPL 2.1 oder neuer.</li>
 <li><b>Länder:</b> eigene Tabelle, abgeglichen mit <a href="https://www.country-files.com/" target="_blank" rel="noopener">cty.dat</a> von Jim Reisert AD1C.</li>
 <li>Privates Projekt ohne Verbindung zu den Herstellern, zu JS8Call oder zur WSJT Development Group. Ohne Gewähr, Senden auf eigene Verantwortung.</li></ul></details></footer>
 <div id="tip" role="status" hidden></div>
-<script type="text/plain" id="woerter">/*@@woerter.gz@@*/</script>
+<script type="text/plain" id="woerter">/*@@js8-woerterbuch.gz@@*/</script>
 <script>
-/*@@js8core.js@@*/
-/*@@js8msg.js@@*/
+/*@@js8-decoder.js@@*/
+/*@@js8-nachrichten.js@@*/
 </script>
 <script>
 'use strict';
 const APP='JS8',TAKT={oft:['FA;','TX;'],selten:['AG0;','MD0;','PC;','ST;','FT;','SH0;'],senden:['TX;','RM5;','RM6;','RM4;','RI0;']};
-/*@@gemeinsam/basis.js@@*/
+/*@@gemeinsam/helfer.js@@*/
 /*@@gemeinsam/sprache.js@@*/
-/*@@gemeinsam/geraete.js@@*/
-/*@@gemeinsam/cat.js@@*/
+/*@@gemeinsam/funkgeraete.js@@*/
+/*@@gemeinsam/cat-befehle.js@@*/
 /*@@gemeinsam/wasserfall.js@@*/
-/*@@js8ui.js@@*/
+/*@@js8-oberflaeche.js@@*/
 </script>
 </body>
 </html>

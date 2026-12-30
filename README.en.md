@@ -86,7 +86,7 @@ Only radios with a built-in USB sound card are included.
 
 ## For developers
 
-No framework, no packages. `python3 build.py` builds a single HTML file in `docs/`. Sources are in `src/`; radios, connection and waterfall are in `src/gemeinsam/`. Open `test/geraete.html` in Chrome to check the command translation for all radios except the FTX-1 against simulated radios. Code comments are in German.
+No framework, no packages. `python3 build.py` builds a single HTML file in `docs/`. Sources are in `src/`; radios, connection and waterfall are in `src/gemeinsam/`. Open `test/geraetetest.html` in Chrome to check the command translation for all radios except the FTX-1 against simulated radios. Code comments are in German.
 
 ## License and liability
 

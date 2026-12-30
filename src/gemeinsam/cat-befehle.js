@@ -1,5 +1,5 @@
 /* ---------- CAT-Verkehr ----------
-   Die App spricht immer die Befehle des FTX-1, für andere Geräte übersetzt rigs.js.
+   Die App spricht immer die Befehle des FTX-1, für andere Geräte übersetzt geraete-tabelle.js.
    Jede App legt vorher TAKT fest: oft, selten und beim Senden abgefragte Werte. */
 /* Uhr der App: Computeruhr plus Korrektur in ms (nach den empfangenen Stationen ausgeglichen) */
 let clkOff=0;const clk=()=>Date.now()+clkOff;

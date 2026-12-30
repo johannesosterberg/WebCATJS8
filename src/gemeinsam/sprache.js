@@ -1,8 +1,8 @@
 /* ---------- Sprache ----------
    Die App ist auf Deutsch geschrieben. Bei Englisch übersetzt ein Beobachter jeden neuen Text anhand der Liste EN ("deutsch => englisch").
    {} steht für Eingesetztes, {r} bleibt unverändert, {k} sind Kilometer. Funktexte, Log und Eingaben werden nie übersetzt. */
-const EN=String.raw`/*@@gemeinsam/en.txt@@*/
-/*@@en.txt@@*/`;
+const EN=String.raw`/*@@gemeinsam/englisch.txt@@*/
+/*@@englisch.txt@@*/`;
 const L10N=(()=>{
   const X=new Map(),T=[],back=new Map(),SKIP='#ftRows tbody,#jsChat .b,#ftLog,#ftSent,#jsCalls,script,style,textarea,#lang,.raw',ATT=['title','aria-label','placeholder'];
   for(const l of EN.split('\n')){const i=l.indexOf(' => ');if(i<0)continue;const d=l.slice(0,i),e=l.slice(i+4);if(/\{[rk]?\}/.test(d))T.push({n:d.replace(/\{[rk]?\}/g,'').length,k:d.match(/\{[rk]?\}/g),e:e.split(/\{[rk]?\}/),r:new RegExp('^'+d.split(/\{[rk]?\}/).map(s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&')).join('(.+?)')+'$','s')});else{X.set(d,e);if(!back.has(e))back.set(e,d)}}

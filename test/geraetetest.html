@@ -6,7 +6,7 @@
 <!-- Platzhalter für die Teile der Apps, die hier nicht gebraucht werden -->
 <script>const L10N={german:f=>f()},st={},SETUP=[['DATA-U','MD0C;','MD0;',()=>st.MD0==='C'],['Senden auf MAIN','FT0;','FT;',()=>st.FT==='0'],['Split aus','ST0;','ST;',()=>st.ST==='0']],SNAP=[];let link=null,antwort=()=>{};function lost(){}
 let rbuf='';function onData(t){rbuf+=t;let i;while((i=rbuf.indexOf(';'))>=0){antwort(rbuf.slice(0,i));rbuf=rbuf.slice(i+1)}}</script>
-<script src="../src/gemeinsam/basis.js"></script><script src="../src/gemeinsam/rigs.js"></script><script src="../src/gemeinsam/rig-yaesu.js"></script><script src="../src/gemeinsam/rig-icom.js"></script><script src="../src/gemeinsam/rig-kenwood.js"></script><script src="../src/gemeinsam/verbindung.js"></script><script src="nachbau.js"></script>
+<script src="../src/gemeinsam/helfer.js"></script><script src="../src/gemeinsam/geraete-tabelle.js"></script><script src="../src/gemeinsam/geraet-yaesu.js"></script><script src="../src/gemeinsam/geraet-icom.js"></script><script src="../src/gemeinsam/geraet-kenwood.js"></script><script src="../src/gemeinsam/verbindung.js"></script><script src="nachgebildete-geraete.js"></script>
 <script>
 let gut=0,fehler=[];
 /* Fragt ein Gerät in der Sprache des FTX-1. Ergebnis: alles, was zurückkam */

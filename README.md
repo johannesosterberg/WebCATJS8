@@ -89,18 +89,21 @@ Aufgenommen sind nur Geräte mit eingebauter USB-Soundkarte.
 Kein Framework, keine Pakete. `python3 build.py` setzt alles zu einer einzigen HTML-Datei zusammen.
 
 ```
-src/js8core.js   Kodieren und Dekodieren, läuft auch im Worker
-src/js8msg.js    Rahmen und Text, Kommandos, Wörterbuch
-src/js8ui.js     Ablauf und Oberfläche, app.html ist die Seite dazu
-src/gemeinsam/   Geräte, Verbindung, Wasserfall, SWR-Messung, Sprache
-docs/            fertige Seite, von build.py erzeugt, nicht von Hand ändern
-test/            Gerätetest mit nachgebildeten Funkgeräten
-server.py        liefert docs/ auf diesem Computer aus
+src/app.html             die Seite selbst, bindet alles andere ein
+src/js8-oberflaeche.js   Ablauf und Bedienung
+src/js8-decoder.js       Kodieren und Dekodieren, läuft auch im Worker
+src/js8-nachrichten.js   Rahmen und Text, Kommandos
+src/js8-woerterbuch.gz   Wörterbuch von JS8Call für kürzere Texte
+src/englisch.txt         englische Texte
+src/gemeinsam/           Funkgeräte, Verbindung, Wasserfall, SWR-Messung, Zeitabgleich, Sprache
+docs/                    fertige Seite, von build.py erzeugt, nicht von Hand ändern
+test/                    Gerätetest mit nachgebildeten Funkgeräten
+server.py                liefert docs/ auf diesem Computer aus
 ```
 
-- **Testen:** `test/geraete.html` in Chrome öffnen. Die Seite prüft alle Geräte außer dem FTX-1 und sendet nichts.
-- **Neues Gerät:** Tabelle in `src/gemeinsam/rigs.js` ergänzen, Nachbau in `test/nachbau.js` dazu. Innen spricht die App die CAT-Sprache des FTX-1, die Dateien `rig-yaesu.js`, `rig-icom.js` und `rig-kenwood.js` übersetzen.
-- **Sprache:** Die Oberfläche ist deutsch geschrieben. Die englischen Texte stehen in den `en.txt`, je Zeile `deutsch => englisch`.
+- **Testen:** `test/geraetetest.html` in Chrome öffnen. Die Seite prüft alle Geräte außer dem FTX-1 und sendet nichts.
+- **Neues Gerät:** Tabelle in `src/gemeinsam/geraete-tabelle.js` ergänzen, Nachbau in `test/nachgebildete-geraete.js` dazu. Innen spricht die App die CAT-Sprache des FTX-1, die Dateien `geraet-yaesu.js`, `geraet-icom.js` und `geraet-kenwood.js` übersetzen.
+- **Sprache:** Die Oberfläche ist deutsch geschrieben. Die englischen Texte stehen in den Dateien `englisch.txt`, je Zeile `deutsch => englisch`.
 - **Online-Fassung:** GitHub Pages liefert den Ordner `docs/` aus dem Branch `main` aus. In einer eigenen Kopie des Projekts schaltest du das unter Settings → Pages ein.
 
 ## Lizenz und Haftung

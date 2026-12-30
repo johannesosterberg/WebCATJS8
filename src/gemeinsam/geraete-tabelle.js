@@ -2,7 +2,7 @@
    Copyright (C) der dort genannten Autoren, Namen in QUELLEN.md. SPDX-License-Identifier: GPL-3.0-or-later */
 /* ---------- Funkgeräte ----------
    Alle Apps sprechen innen die CAT-Sprache des FTX-1. Für andere Geräte übersetzt ein Zwischenstück am Anschluss:
-   rig-yaesu.js, rig-icom.js und rig-kenwood.js (Kenwood und Elecraft). Hier stehen nur die Tabellen.
+   geraet-yaesu.js, geraet-icom.js und geraet-kenwood.js (Kenwood und Elecraft). Hier stehen nur die Tabellen.
    Aufgenommen sind nur Geräte mit eingebauter USB-Soundkarte. Außer dem FTX-1 ist KEINES an einem echten Gerät getestet.
    Quellen: Hamlib (newcat.c, icom.c, ic*.c, kenwood.c, ts590.c, ts890s.c, ts990s.c, k3.c), CAT-Handbücher von FT-991A, FTDX10, FTDX101, FT-710,
    CI-V-Listen von IC-7300, IC-7300MK2, IC-9700; IC-705, IC-7610 und IC-7760 nach den Gerätedateien von wfview;

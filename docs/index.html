@@ -504,7 +504,7 @@ return{FS,MODES,tonesOf,wave,decode,survey,crc12}}
    Copyright (C) 2026 Johannes Osterberg, DN9ABC (JavaScript-Fassung)
    Copyright (C) 2018 Jordan Sherer KN4CRD und Mitwirkende (JS8Call, https://github.com/js8call/js8call)
    Copyright (C) 2001-2026 Joseph Taylor K1JT und die WSJT Development Group (WSJT-X, Grundlage von JS8Call), voller Hinweis in QUELLEN.md
-   Geändert: im Dezember 2026 in JavaScript neu geschrieben. Das Wörterbuch liegt unverändert in woerter.gz.
+   Geändert: im Dezember 2026 in JavaScript neu geschrieben. Das Wörterbuch liegt unverändert in js8-woerterbuch.gz.
    Dieses Programm ist freie Software: Du darfst es unter den Bedingungen der GNU General Public License, Version 3 oder (nach deiner Wahl)
    jeder späteren Version, weitergeben und ändern. Es kommt OHNE JEDE GEWÄHR. Lizenztext: LICENSE oder https://www.gnu.org/licenses/.
    SPDX-License-Identifier: GPL-3.0-or-later */
@@ -1052,7 +1052,7 @@ const L10N=(()=>{
    Copyright (C) der dort genannten Autoren, Namen in QUELLEN.md. SPDX-License-Identifier: GPL-3.0-or-later */
 /* ---------- Funkgeräte ----------
    Alle Apps sprechen innen die CAT-Sprache des FTX-1. Für andere Geräte übersetzt ein Zwischenstück am Anschluss:
-   rig-yaesu.js, rig-icom.js und rig-kenwood.js (Kenwood und Elecraft). Hier stehen nur die Tabellen.
+   geraet-yaesu.js, geraet-icom.js und geraet-kenwood.js (Kenwood und Elecraft). Hier stehen nur die Tabellen.
    Aufgenommen sind nur Geräte mit eingebauter USB-Soundkarte. Außer dem FTX-1 ist KEINES an einem echten Gerät getestet.
    Quellen: Hamlib (newcat.c, icom.c, ic*.c, kenwood.c, ts590.c, ts890s.c, ts990s.c, k3.c), CAT-Handbücher von FT-991A, FTDX10, FTDX101, FT-710,
    CI-V-Listen von IC-7300, IC-7300MK2, IC-9700; IC-705, IC-7610 und IC-7760 nach den Gerätedateien von wfview;
@@ -1348,7 +1348,7 @@ async function sucheGeraet(port,bauds,sag){
     const r=await erkenne(L);if(r?.L)return{...r,baud};await L.close();if(r)return r}
   return null}
 /* ---------- CAT-Verkehr ----------
-   Die App spricht immer die Befehle des FTX-1, für andere Geräte übersetzt rigs.js.
+   Die App spricht immer die Befehle des FTX-1, für andere Geräte übersetzt geraete-tabelle.js.
    Jede App legt vorher TAKT fest: oft, selten und beim Senden abgefragte Werte. */
 /* Uhr der App: Computeruhr plus Korrektur in ms (nach den empfangenen Stationen ausgeglichen) */
 let clkOff=0;const clk=()=>Date.now()+clkOff;
@@ -1696,7 +1696,7 @@ setInterval(keepAwake,1000);
 /* --- Zeitabgleich --- */
 function zeitNeu(d){bandT+=d;txSpan=txSpan.map(t=>t+d);rig.t+=d;if(rep){rep.at+=d;rep.end+=d}for(const m of msgs)m.t+=Math.round(d/per(m.mode))*per(m.mode);for(const h of heard.values())h.t+=d;for(const c of conv.values())c.t0+=d;for(const[k,t]of answered)answered.set(k,t+d);dts.clear();view=null;clkWarn(null)}
 /* ---------- Zeitabgleich ----------
-   FT8 und JS8 brauchen eine Uhr, die auf etwa eine halbe Sekunde stimmt. Stellen kann ein Browser die Computeruhr nicht, die App rechnet den Fehler aber heraus (clkOff in cat.js).
+   FT8 und JS8 brauchen eine Uhr, die auf etwa eine halbe Sekunde stimmt. Stellen kann ein Browser die Computeruhr nicht, die App rechnet den Fehler aber heraus (clkOff in cat-befehle.js).
    - Nach UTC: Ein Browser darf kein NTP, aber jeder Webserver schickt seine Uhrzeit mit (Antwortkopf „Date“), auf ganze Sekunden. Die App fragt deshalb genau um den erwarteten
      Sekundenwechsel herum und halbiert so mit jeder Anfrage den Spielraum. Nach etwa sechs Anfragen bleiben wenige Hundertstel.
      Online fragt sie beim Empfang von selbst nur die eigene Seite. Vom eigenen Computer gestartet hätte die dieselbe Uhr, dort geht es nur auf Knopfdruck, über time.akamai.com.

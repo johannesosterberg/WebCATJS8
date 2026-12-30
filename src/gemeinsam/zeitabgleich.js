@@ -1,5 +1,5 @@
 /* ---------- Zeitabgleich ----------
-   FT8 und JS8 brauchen eine Uhr, die auf etwa eine halbe Sekunde stimmt. Stellen kann ein Browser die Computeruhr nicht, die App rechnet den Fehler aber heraus (clkOff in cat.js).
+   FT8 und JS8 brauchen eine Uhr, die auf etwa eine halbe Sekunde stimmt. Stellen kann ein Browser die Computeruhr nicht, die App rechnet den Fehler aber heraus (clkOff in cat-befehle.js).
    - Nach UTC: Ein Browser darf kein NTP, aber jeder Webserver schickt seine Uhrzeit mit (Antwortkopf „Date“), auf ganze Sekunden. Die App fragt deshalb genau um den erwarteten
      Sekundenwechsel herum und halbiert so mit jeder Anfrage den Spielraum. Nach etwa sechs Anfragen bleiben wenige Hundertstel.
      Online fragt sie beim Empfang von selbst nur die eigene Seite. Vom eigenen Computer gestartet hätte die dieselbe Uhr, dort geht es nur auf Knopfdruck, über time.akamai.com.

@@ -181,7 +181,7 @@ setInterval(keepAwake,1000);
 
 /* --- Zeitabgleich --- */
 function zeitNeu(d){bandT+=d;txSpan=txSpan.map(t=>t+d);rig.t+=d;if(rep){rep.at+=d;rep.end+=d}for(const m of msgs)m.t+=Math.round(d/per(m.mode))*per(m.mode);for(const h of heard.values())h.t+=d;for(const c of conv.values())c.t0+=d;for(const[k,t]of answered)answered.set(k,t+d);dts.clear();view=null;clkWarn(null)}
-/*@@gemeinsam/zeit.js@@*/
+/*@@gemeinsam/zeitabgleich.js@@*/
 
 /* --- Anzeige --- */
 function setTo(c){$('jsTo').value=c;pick(c);estimate();drawFt()}
@@ -238,7 +238,7 @@ const setTxf=v=>{v=Math.round(v);if(v>=200&&v<=2800){ft.txf=v;drawFt()}};
 $('ftTxf').onchange=()=>{setTxf(+$('ftTxf').value);$('ftTxf').value=ft.txf};
 $('wfFall').onclick=e=>{const r=$('wfFall').getBoundingClientRect();if(keyed)return;setTxf(toneAt((e.clientX-r.left)/r.width)-bw(ft.mode)/2)};
 
-/*@@gemeinsam/pegel.js@@*/
+/*@@gemeinsam/pegelautomatik.js@@*/
 $('armF').onchange=()=>{$('arm').checked=$('armF').checked;if(!$('arm').checked)swStop('Messung gestoppt, Senden ist nicht mehr freigegeben.');$('arm').onchange();ft.info='';drawFt()};
 function hbSend(text,o){ // Heartbeats liegen nach Absprache zwischen 500 und 1000 Hz: dort eine freie Stelle suchen
   const b=bw(ft.mode),busy=msgs.filter(m=>clk()-m.t<90000).map(m=>m.f),free=[];for(let f=520;f+b<=980;f+=10)if(busy.every(x=>x>f+b+10||x+50<f-10))free.push(f);
@@ -263,9 +263,9 @@ $('jsInfo').value=store('js8info')||'';$('jsInfo').onchange=()=>store('js8info',
 $('guideGo').onclick=()=>{const h=$('jsGuide').hidden=!$('jsGuide').hidden;$('guideGo').setAttribute('aria-expanded',!h);$('guideGo').classList.toggle('on',!h)};$('ftStop').onclick=()=>stopFt();
 $('ftRows').classList.toggle('nohb',$('jsNoHb').checked);drawHeard();drawChat();$('ftOnlyCq').onchange=()=>$('ftRows').classList.toggle('only',$('ftOnlyCq').checked);
 leistung($('pwF'));$('mAlc').append(MTR.RM4.el);$('mPo').append(MTR.RM5.el,MTR.RM6.el);
-/*@@gemeinsam/ausgang.js@@*/
-/*@@gemeinsam/stand.js@@*/
-/*@@gemeinsam/swr.js@@*/
+/*@@gemeinsam/tonausgang.js@@*/
+/*@@gemeinsam/schnellwahl.js@@*/
+/*@@gemeinsam/swr-messung.js@@*/
 /* --- Erklärungen zum Anklicken --- */
 const TIPS=[
  [$('wakeOn').parentElement,'Wach halten','Bildschirm und Computer gehen nicht in den Ruhezustand, solange der Empfang läuft und diese Seite sichtbar ist.'],

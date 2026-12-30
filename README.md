@@ -32,7 +32,17 @@ Es gibt nichts zu installieren:
 2. Verbinde das Funkgerät per USB mit dem Computer, wähle es oben aus und klicke auf „Verbinden“.
 3. Klicke auf „Empfang starten“ und erlaube das Mikrofon mit „Bei jedem Besuch zulassen“. Gemeint ist damit der Ton des Funkgeräts. „Funkgerät einrichten“ erklärt den Rest.
 
-GitHub liefert nur die Seite aus, danach läuft alles auf deinem Computer. WebJS8 überträgt keine Daten ins Internet, Logbuch und Einstellungen liegen nur in deinem Browser. Nur wenn du dein Feld per Standort ermitteln lässt, fragt der Browser seinen Standortdienst.
+GitHub liefert nur die Seite aus, danach läuft alles auf deinem Computer. Logbuch, Einstellungen und Empfangenes bleiben in deinem Browser. Ins Internet geht die App nur in zwei Fällen: für die Uhrzeit (nächster Abschnitt) und wenn du dein Feld per Standort ermitteln lässt, dann fragt der Browser seinen Standortdienst.
+
+### Die Uhr muss stimmen
+
+JS8 sendet und empfängt in einem festen Takt nach UTC. Geht die Uhr des Computers mehr als etwa eine Sekunde falsch, wird schlechter oder gar nicht dekodiert. Stellen kann ein Browser die Computeruhr nicht, WebJS8 rechnet den Fehler aber beim Empfangen und Senden heraus:
+
+- **Online-Fassung:** Während des Empfangs vergleicht die App die Uhr alle 30 Minuten von selbst mit der Uhrzeit des Webservers von GitHub. Dafür ruft sie nur ihre eigene Seite ein paarmal ab. Mit „UTC abgleichen“ geht es auch sofort.
+- **Vom eigenen Computer gestartet:** Die App fragt nur, wenn du auf „UTC abgleichen“ klickst, und zwar bei `time.akamai.com`. Akamai sieht dabei wie jeder Webserver deine IP-Adresse.
+- **Ohne Internet:** Weichen die empfangenen Stationen im Mittel mehr als 0,7 Sekunden ab, erscheint „Uhr ausgleichen“. Dann richtet sich die App nach ihnen.
+
+Der Ausgleich gilt nur in der App und nur bis zum Neuladen der Seite. Die Uhr des Computers bleibt, wie sie ist.
 
 ### Ohne Internet: vom eigenen Computer starten
 

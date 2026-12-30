@@ -381,3 +381,12 @@ Von Hand prüfen: Stelle am Computer die Lautstärke des FTX-1 auf Maximum, sons
 Befehle nach dem „CAT programming manual“ von => Commands from the “CAT programming manual” by
 , nicht an einem echten Gerät getestet. => , not tested on a real radio.
 QMX: => QMX:
+UTC abgleichen => Sync to UTC
+UTC wird geprüft … => Checking UTC …
+Uhr nach UTC ausgeglichen ({}) => Clock corrected to UTC ({})
+Uhr stimmt mit UTC => Clock matches UTC
+Geprüft um {} UTC, genau auf etwa {} s => Checked at {} UTC, accurate to about {} s
+UTC nicht erreichbar => UTC not available
+Ohne Internet vergleicht die App die Uhr mit den empfangenen Stationen. => Without internet, the app compares the clock with the stations it receives.
+Fragt die genaue Uhrzeit bei time.akamai.com ab und gleicht die Uhr der App aus. => Asks time.akamai.com for the exact time and corrects the app's clock.
+Vergleicht die Uhr dieses Computers mit der Uhrzeit des Webservers und gleicht die Uhr der App aus. => Compares this computer's clock with the time of the web server and corrects the app's clock.

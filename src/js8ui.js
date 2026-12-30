@@ -179,13 +179,9 @@ async function keepAwake(){const want=!!wf&&$('wakeOn').checked&&!document.hidde
   try{if(want){const w=await navigator.wakeLock.request('screen');w.onrelease=()=>{if(wake===w)wake=null};wake=w}else{const w=wake;wake=null;await w.release()}wakeT=0}catch{}}
 setInterval(keepAwake,1000);
 
-/* --- Zeitabgleich --- Ein Browser darf kein NTP. Die App vergleicht deshalb mit den empfangenen Stationen, deren Uhren meist stimmen. */
-let clkWant=null,dtNow=0;const sek=ms=>(ms<0?'−':'+')+(Math.abs(ms)/1000).toFixed(1).replace('.',',')+' s';
-function setClk(ms){if(ft.on||keyed||sw.on){clkWant=ms;return}clkWant=null;const d=ms-clkOff;clkOff=ms;if(base!==null)base+=d}
-/* md: mittlerer Zeitversatz der empfangenen Stationen in s, oder null. Positiv heißt: Diese Uhr geht vor. */
-function clkWarn(md){dtNow=md||0;$('clkFix').hidden=md===null;$('ftClock').textContent=md===null?'':`Die Uhr dieses Computers geht gegenüber den Stationen etwa ${Math.abs(md).toFixed(1).replace('.',',')} s ${md>0?'vor':'nach'}.`}
-$('clkFix').onclick=()=>{setClk(Math.round(clkOff-dtNow*1000));dts.clear();clkWarn(null);$('clkInfo').textContent='Uhr ausgeglichen ('+sek(clkWant??clkOff)+')';$('clkInfo').title='Gilt bis zum Neuladen der Seite'};
-setInterval(()=>{if(clkWant!==null)setClk(clkWant)},1000);
+/* --- Zeitabgleich --- */
+function zeitNeu(d){bandT+=d;txSpan=txSpan.map(t=>t+d);rig.t+=d;if(rep){rep.at+=d;rep.end+=d}for(const m of msgs)m.t+=Math.round(d/per(m.mode))*per(m.mode);for(const h of heard.values())h.t+=d;for(const c of conv.values())c.t0+=d;for(const[k,t]of answered)answered.set(k,t+d);dts.clear();view=null;clkWarn(null)}
+/*@@gemeinsam/zeit.js@@*/
 
 /* --- Anzeige --- */
 function setTo(c){$('jsTo').value=c;pick(c);estimate();drawFt()}

@@ -150,7 +150,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 --s-dunkel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4' width='19' height='13.5' rx='2'/%3E%3Cpath d='M8.5 21h7'/%3E%3Cpath d='M15 12.200A3.7 3.7 0 0 1 10.600 7.200 3.7 3.7 0 1 0 15 12.200z' fill='%23000' stroke='none'/%3E%3C/svg%3E");
 --s-hell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4' width='19' height='13.5' rx='2'/%3E%3Ccircle cx='12' cy='10.75' r='1.9' fill='%23000' stroke='none'/%3E%3Cpath d='M8.5 21h7'/%3E%3Cpath d='M12 6.800v.3M12 14.400v.3M8 10.750h.3M15.7 10.750h.3' stroke-width='1.6'/%3E%3C/svg%3E");
 --s-antwort:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l-5.5 5.5L9 16M3.5 10.5H14a6.5 6.5 0 0 1 6.5 6.5v2'/%3E%3C/svg%3E");}
-:is(#earGo,#dimGo,#connect,#swGo,#svManGo,#wfGo,#ftStop,#jsSend,#txGo,#ftCq,#jsHb,#ftHelpGo,#ftSet,#guideGo,#ftAdif,#swCsv,#edSave,.sy-laden,#ftOutGo,#qBack,#qSsb,#qTalk,#qFt,#tabFt,#tabSw,#qSstv,#edOpen,#clkFix,#jsLog,#logGo,#edClear,#edNoIn,.sy-weg,.sy-back,.sy-sun,.sy-cw,.sy-antwort)::before{content:"";display:inline-block;width:18px;height:18px;margin:-3px 8px -3px 0;vertical-align:-1px;background:currentColor;-webkit-mask:var(--s) center/contain no-repeat;mask:var(--s) center/contain no-repeat}
+:is(#earGo,#dimGo,#connect,#swGo,#svManGo,#wfGo,#ftStop,#jsSend,#txGo,#ftCq,#jsHb,#ftHelpGo,#ftSet,#guideGo,#ftAdif,#swCsv,#edSave,.sy-laden,#ftOutGo,#qBack,#qSsb,#qTalk,#qFt,#tabFt,#tabSw,#qSstv,#edOpen,#clkFix,#utcGo,#jsLog,#logGo,#edClear,#edNoIn,.sy-weg,.sy-back,.sy-sun,.sy-cw,.sy-antwort)::before{content:"";display:inline-block;width:18px;height:18px;margin:-3px 8px -3px 0;vertical-align:-1px;background:currentColor;-webkit-mask:var(--s) center/contain no-repeat;mask:var(--s) center/contain no-repeat}
 #earGo{--s:var(--s-stumm)}
 #earGo[aria-pressed=true]{--s:var(--s-ton)}
 #dimGo{--s:var(--s-dunkel)}
@@ -169,7 +169,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 :is(#qFt,#tabFt){--s:var(--s-daten)}
 #tabSw{--s:var(--s-kurve)}
 :is(#qSstv,#edOpen){--s:var(--s-bild)}
-#clkFix{--s:var(--s-uhr)}
+#clkFix,#utcGo{--s:var(--s-uhr)}
 :is(#jsLog,#logGo){--s:var(--s-log)}
 :is(#edClear,#edNoIn,.sy-weg){--s:var(--s-weg)}
 .sy-antwort{--s:var(--s-antwort)}
@@ -232,7 +232,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
   </section>
   <div id="viewFt">
     <section class="panel ftbar">
-      <strong id="ftUtc" aria-label="UTC-Zeit"></strong><div class="prog" aria-hidden="true"><b id="ftProg"></b></div>
+      <strong id="ftUtc" aria-label="UTC-Zeit"></strong><div class="prog" aria-hidden="true"><b id="ftProg"></b></div><button id="utcGo">UTC abgleichen</button>
       <label>Band <select id="ftBand"></select></label>
       <span id="ftRig"></span><span id="ftStat"></span><span id="clkInfo"></span><span id="ftClock" role="status"></span><button id="clkFix" hidden>Uhr ausgleichen</button>
     </section>
@@ -981,6 +981,15 @@ Von Hand prüfen: Stelle am Computer die Lautstärke des FTX-1 auf Maximum, sons
 Befehle nach dem „CAT programming manual“ von => Commands from the “CAT programming manual” by
 , nicht an einem echten Gerät getestet. => , not tested on a real radio.
 QMX: => QMX:
+UTC abgleichen => Sync to UTC
+UTC wird geprüft … => Checking UTC …
+Uhr nach UTC ausgeglichen ({}) => Clock corrected to UTC ({})
+Uhr stimmt mit UTC => Clock matches UTC
+Geprüft um {} UTC, genau auf etwa {} s => Checked at {} UTC, accurate to about {} s
+UTC nicht erreichbar => UTC not available
+Ohne Internet vergleicht die App die Uhr mit den empfangenen Stationen. => Without internet, the app compares the clock with the stations it receives.
+Fragt die genaue Uhrzeit bei time.akamai.com ab und gleicht die Uhr der App aus. => Asks time.akamai.com for the exact time and corrects the app's clock.
+Vergleicht die Uhr dieses Computers mit der Uhrzeit des Webservers und gleicht die Uhr der App aus. => Compares this computer's clock with the time of the web server and corrects the app's clock.
 Tempo => Speed
 QSO ins Log => Log QSO
 zuletzt {} UTC => last {} UTC
@@ -1684,13 +1693,36 @@ async function keepAwake(){const want=!!wf&&$('wakeOn').checked&&!document.hidde
   try{if(want){const w=await navigator.wakeLock.request('screen');w.onrelease=()=>{if(wake===w)wake=null};wake=w}else{const w=wake;wake=null;await w.release()}wakeT=0}catch{}}
 setInterval(keepAwake,1000);
 
-/* --- Zeitabgleich --- Ein Browser darf kein NTP. Die App vergleicht deshalb mit den empfangenen Stationen, deren Uhren meist stimmen. */
-let clkWant=null,dtNow=0;const sek=ms=>(ms<0?'−':'+')+(Math.abs(ms)/1000).toFixed(1).replace('.',',')+' s';
-function setClk(ms){if(ft.on||keyed||sw.on){clkWant=ms;return}clkWant=null;const d=ms-clkOff;clkOff=ms;if(base!==null)base+=d}
+/* --- Zeitabgleich --- */
+function zeitNeu(d){bandT+=d;txSpan=txSpan.map(t=>t+d);rig.t+=d;if(rep){rep.at+=d;rep.end+=d}for(const m of msgs)m.t+=Math.round(d/per(m.mode))*per(m.mode);for(const h of heard.values())h.t+=d;for(const c of conv.values())c.t0+=d;for(const[k,t]of answered)answered.set(k,t+d);dts.clear();view=null;clkWarn(null)}
+/* ---------- Zeitabgleich ----------
+   FT8 und JS8 brauchen eine Uhr, die auf etwa eine halbe Sekunde stimmt. Stellen kann ein Browser die Computeruhr nicht, die App rechnet den Fehler aber heraus (clkOff in cat.js).
+   - Nach UTC: Ein Browser darf kein NTP, aber jeder Webserver schickt seine Uhrzeit mit (Antwortkopf „Date“), auf ganze Sekunden. Die App fragt deshalb genau um den erwarteten
+     Sekundenwechsel herum und halbiert so mit jeder Anfrage den Spielraum. Nach etwa sechs Anfragen bleiben wenige Hundertstel.
+     Online fragt sie beim Empfang von selbst nur die eigene Seite. Vom eigenen Computer gestartet hätte die dieselbe Uhr, dort geht es nur auf Knopfdruck, über time.akamai.com.
+   - Nach den Stationen: Ohne Internet vergleicht sie mit den empfangenen Stationen, deren Uhren meist stimmen.
+   Jede App liefert zeitNeu(d): eigene Zeitmarken um d ms verschieben und alte Messwerte vergessen. */
+const LOKAL=/^(localhost|127\.\d+\.\d+\.\d+|\[::1\]|)$/.test(location.hostname),UTCQ=LOKAL?'https://time.akamai.com/':'./';
+let clkWant=null,dtNow=0,nachSt=false,utcJob=false,utcNext=0;const sek=ms=>(ms<0?'−':'+')+(Math.abs(ms)/1000).toFixed(1).replace('.',',')+' s';
+function setClk(ms){if(ft.on||keyed||sw.on){clkWant=ms;return}clkWant=null;const d=ms-clkOff;if(!d)return;clkOff=ms;
+  if(base!==null)base+=d;if(wf)wf.since+=d;releasedAt+=d;al.t+=d;for(const k in hold)hold[k]+=d;zeitNeu(d)}
+/* Ergebnis: off = UTC minus Computeruhr in ms, um = Unsicherheit in ms */
+async function utcMess(){let lo=-1e15,hi=1e15,rt=1e9,falsch=0;const P=()=>performance.now();
+  for(let i=0;i<14&&hi-lo>Math.max(60,rt*1.5);i++){
+    if(i){const m=(lo+hi)/2,t=Math.ceil((P()+5+rt/2+m)/1000)*1000-m-rt/2;await sleep(t-P())}
+    const a=P(),r=await fetch(UTCQ,{method:'HEAD',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(5000)}),b=P(),d=Date.parse(r.headers.get('date'));if(!(d>0))throw new Error('ohne Uhrzeit');
+    rt=Math.min(rt,b-a);const l=d-b,h=d+1000-a;if(l>=hi||h<=lo){if(++falsch>2)throw new Error('Uhrzeiten passen nicht zusammen');lo=l;hi=h}else{lo=Math.max(lo,l);hi=Math.min(hi,h)}}
+  if(hi-lo>500)throw new Error('zu ungenau');return{off:(lo+hi)/2+P()-Date.now(),um:(hi-lo)/2}}
+async function utcSync(auto){if(utcJob)return;utcJob=true;const I=$('clkInfo'),B=$('utcGo'),alt=I.textContent;B.disabled=true;if(!auto)I.textContent='UTC wird geprüft …';
+  try{const r=await utcMess(),T=Math.max(100,2*r.um),ms=Math.abs(r.off)<T?0:Math.abs(r.off-clkOff)<T?clkOff:Math.round(r.off);if(auto&&nachSt)return;nachSt=false;utcNext=performance.now()+18e5;setClk(ms);
+    I.textContent=ms?'Uhr nach UTC ausgeglichen ('+sek(ms)+')':'Uhr stimmt mit UTC';I.title=`Geprüft um ${utc(Date.now()+ms)} UTC, genau auf etwa ${Math.max(.01,r.um/1000).toFixed(2).replace('.',',')} s`}
+  catch(e){utcNext=performance.now()+12e4;console.info('Zeitabgleich:',e.message);if(auto)I.textContent=alt;else{I.textContent='UTC nicht erreichbar';I.title='Ohne Internet vergleicht die App die Uhr mit den empfangenen Stationen.'}}
+  finally{utcJob=false;B.disabled=false}}
+$('utcGo').onclick=()=>utcSync(false);$('utcGo').title=LOKAL?'Fragt die genaue Uhrzeit bei time.akamai.com ab und gleicht die Uhr der App aus.':'Vergleicht die Uhr dieses Computers mit der Uhrzeit des Webservers und gleicht die Uhr der App aus.';
 /* md: mittlerer Zeitversatz der empfangenen Stationen in s, oder null. Positiv heißt: Diese Uhr geht vor. */
 function clkWarn(md){dtNow=md||0;$('clkFix').hidden=md===null;$('ftClock').textContent=md===null?'':`Die Uhr dieses Computers geht gegenüber den Stationen etwa ${Math.abs(md).toFixed(1).replace('.',',')} s ${md>0?'vor':'nach'}.`}
-$('clkFix').onclick=()=>{setClk(Math.round(clkOff-dtNow*1000));dts.clear();clkWarn(null);$('clkInfo').textContent='Uhr ausgeglichen ('+sek(clkWant??clkOff)+')';$('clkInfo').title='Gilt bis zum Neuladen der Seite'};
-setInterval(()=>{if(clkWant!==null)setClk(clkWant)},1000);
+$('clkFix').onclick=()=>{nachSt=true;setClk(Math.round(clkOff-dtNow*1000));clkWarn(null);$('clkInfo').textContent='Uhr ausgeglichen ('+sek(clkWant??clkOff)+')';$('clkInfo').title='Gilt bis zum Neuladen der Seite'};
+setInterval(()=>{if(clkWant!==null)setClk(clkWant);else if(!LOKAL&&wf&&!nachSt&&!ft.on&&!keyed&&performance.now()>utcNext)utcSync(true)},1000);
 
 /* --- Anzeige --- */
 function setTo(c){$('jsTo').value=c;pick(c);estimate();drawFt()}

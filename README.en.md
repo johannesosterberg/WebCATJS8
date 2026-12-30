@@ -32,7 +32,17 @@ There is nothing to install:
 2. Connect the radio to the computer over USB, select it at the top and click “Connect”.
 3. Click “Start receiving” and allow the microphone on every visit. This is how the browser gets the audio from the radio.
 
-GitHub only delivers the page, everything else runs on your computer. WebJS8 does not send any data to the internet, and logbook and settings stay in your browser. Only if you let it find your grid square by location does the browser ask its location service.
+GitHub only delivers the page, everything else runs on your computer. Logbook, settings and everything you receive stay in your browser. The app goes online in only two cases: for the time (next section), and if you let it find your grid square by location, when the browser asks its location service.
+
+### The clock has to be right
+
+JS8 transmits and receives in a fixed rhythm based on UTC. If the computer's clock is off by more than about a second, decoding gets worse or fails completely. A browser cannot set the computer's clock, but WebJS8 removes the error when receiving and transmitting:
+
+- **Online version:** While receiving, the app compares the clock with the time of GitHub's web server every 30 minutes. It only requests its own page a few times to do so. “Sync to UTC” does it right away.
+- **Started from your own computer:** The app only asks when you click “Sync to UTC”, and it asks `time.akamai.com`. Like any web server, Akamai sees your IP address when you do.
+- **Without internet:** If the received stations are off by more than 0.7 seconds on average, “Correct clock” appears. The app then follows the stations.
+
+The correction only applies inside the app and only until you reload the page. The computer's clock stays as it is.
 
 ### Without internet: start it from your own computer
 

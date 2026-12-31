@@ -10,7 +10,7 @@ The protocol comes from [JS8Call](https://github.com/js8call/js8call), so WebCAT
 
 ![WebCATJS8 with waterfall, conversation and stations, sample data](bilder/js8.png)
 
-The picture shows sample data with a simulated radio.
+<sub>The picture shows sample data with a simulated radio.</sub>
 
 ## What it does
 

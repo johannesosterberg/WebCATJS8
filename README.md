@@ -10,7 +10,7 @@ Das Protokoll stammt von [JS8Call](https://github.com/js8call/js8call), WebCATJS
 
 ![WebCATJS8 mit Wasserfall, Gespräch und Stationen, Beispieldaten](bilder/js8.png)
 
-Das Bild zeigt Beispieldaten mit einem nachgebildeten Funkgerät.
+<sub>Das Bild zeigt Beispieldaten mit einem nachgebildeten Funkgerät.</sub>
 
 ## Was es kann
 

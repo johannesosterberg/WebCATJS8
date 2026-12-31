@@ -1,4 +1,6 @@
-:root{color-scheme:dark;--bg:#1b1e20;--panel:#25292c;--well:#101213;--line:#3a4045;--text:#eceae4;--dim:#a3a9ab;--acc:#f0b45a;--acc-ink:#241803;--tx:#e5483b;--ok:#7cc48a}
+:root{color-scheme:dark;--bg:#1b1e20;--panel:#25292c;--well:#101213;--line:#3a4045;--text:#eceae4;--dim:#a3a9ab;--acc:#f0b45a;--acc-ink:#241803;--tx:#e5483b;--ok:#7cc48a;--fall:150px}
+/* Niedriges Fenster: flacher Wasserfall, damit Meldungen und Knöpfe ohne Scrollen zu sehen sind */
+@media(min-height:1000px){:root{--fall:200px}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,sans-serif}
 header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:14px;padding-bottom:12px}
@@ -30,7 +32,6 @@ button:disabled,input:disabled,select:disabled{opacity:.4;cursor:not-allowed}
 summary{cursor:pointer;min-height:28px}
 .hint{font-size:13px;color:var(--dim);margin:8px 0 0}
 .ear{display:inline-flex;gap:8px;align-items:center}.ear input{width:110px;accent-color:var(--acc)}
-.ftbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;font-size:14px;color:var(--dim)}
 #ftUtc{font-size:22px;color:var(--text);font-variant-numeric:tabular-nums;min-width:92px}#ftClock{color:#ff9c91}
 .prog{width:140px;height:8px;background:var(--well);border-radius:2px;overflow:hidden}.prog b{display:block;height:100%;background:var(--ok)}.prog b.tx{background:var(--tx)}
 .ftgrid{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin:12px 0 24px;align-items:start}.ftgrid>*{min-width:0}
@@ -53,7 +54,7 @@ button.q{min-height:0;width:22px;height:22px;padding:0;margin:0 0 0 6px;border-r
 #ftDx{font-size:20px;font-weight:650;margin-top:14px}#ftNext{min-height:22px;color:var(--acc)}#ftNext.live{color:#ff9c91;font-weight:600}#ftInfo{min-height:22px;font-size:14px}
 .mono{font:13px/1.6 ui-monospace,Menlo,monospace;max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
 #wfTx{position:absolute;top:0;height:70px;background:rgba(229,72,59,.45);border-left:2px solid var(--tx);pointer-events:none}#wfFall{cursor:crosshair}
-@media(max-width:800px){.ftgrid{grid-template-columns:1fr}.rows{height:360px}}
+@media(max-width:800px){.ftgrid{grid-template-columns:minmax(0,1fr)}.rows{height:360px}.ftgrid>div{display:contents}.ftgrid .panel{margin-top:0}.cFunk{order:-2}.cMeld{order:-1}}
 @media(max-width:480px){.sl{grid-template-columns:1fr}}
 #wf{margin-top:12px}
 .wfbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
@@ -62,11 +63,17 @@ button.q{min-height:0;width:22px;height:22px;padding:0;margin:0 0 0 6px;border-r
 #wfRead{margin-left:auto;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
 #wfBox{margin-top:10px;position:relative}#wfBox[hidden]{display:none}
 #wfBox canvas{display:block;width:100%;background:var(--well)}
-#wfSpec{height:70px}#wfFall{height:200px}
+#wfSpec{height:70px}#wfFall{height:var(--fall)}
 #wfAxis{position:relative;height:20px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
 #wfAxis span{position:absolute;transform:translateX(-50%);white-space:nowrap}#wfAxis span:first-child{transform:none}#wfAxis span:last-child{transform:translateX(-100%)}
-#wfLine{position:absolute;top:0;height:270px;width:1px;background:var(--text);pointer-events:none}
+#wfLine{position:absolute;top:0;height:calc(70px + var(--fall));width:1px;background:var(--text);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.bar b{transition:none}}
 .feld{color:#9d97ff;text-decoration:underline;text-underline-offset:2px}.feld:hover{color:#c5c1ff}
-/* Alles zur Uhr steht zusammen. Der Platz ist fest, damit sich das Band daneben nicht verschiebt, wenn der Text wechselt. */
-.uhr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.uhr .prog{width:110px}.uhrinfo{display:flex;align-items:center;gap:8px;width:375px;min-height:36px;line-height:18px}@media(max-width:560px){.uhrinfo{width:100%}}
+/* Reiter links, Uhr rechts daneben. Die Uhrzeit steht ganz außen, der wechselnde Text wächst nach links: So bleiben Uhrzeit und „UTC abgleichen“ an ihrem Platz. */
+.kopfz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;border-bottom:1px solid var(--line);margin-bottom:12px}.kopfz .tabs{margin:0 0 -1px;border:0}
+.uhr{display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px;line-height:18px;color:var(--dim)}.uhr .prog{width:110px}.uhr button{min-height:32px;padding-top:4px;padding-bottom:4px}.uhrinfo{display:flex;align-items:center;gap:8px;min-height:32px}
+@media(max-width:1080px){.kopfz{border:0}.kopfz .tabs{flex:1 0 100%;margin:0;border-bottom:1px solid var(--line)}.uhr{flex-direction:row;padding-top:8px}}@media(max-width:900px){.uhrinfo{flex:1 0 100%}}
+/* Band mit der Anzeige, worauf das Funkgerät gerade steht. Eine feste Zeile, damit darunter nichts rutscht. */
+.bandw{font-size:15px}.bandw select{min-width:0;flex:0 1 auto}#ftRig{height:18px;margin:5px 0 8px;font-size:13px;line-height:18px;color:var(--dim);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+/* Unter dem Wasserfall: links der Stand des Empfangs, rechts die Erklärung */
+.wfs{display:flex;justify-content:space-between;align-items:center;gap:4px 16px;min-height:24px;margin-top:6px;font-size:13px;color:var(--dim)}#wfTip{white-space:nowrap}#wfBox[hidden]+.wfs{display:none}

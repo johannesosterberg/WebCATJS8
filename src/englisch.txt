@@ -38,3 +38,4 @@ JS8 ist wie Chatten über Funk, nur langsam. Ein Text wird in Stücke zerlegt, j
 Das JS8-Wörterbuch lässt sich nicht laden, Texte bleiben unlesbar. Nimm eine aktuelle Version von Chrome. => The JS8 dictionary cannot be loaded, so texts stay unreadable. Use a current version of Chrome.
 JS8-Gespräche => JS8 conversations
 Zeichen „{r}“ kann JS8 nicht senden. => JS8 cannot send the character “{r}”.
+Nachrichten => Messages

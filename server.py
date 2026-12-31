@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Startet WebJS8 auf diesem Computer: liefert den Ordner docs/ unter http://localhost:8736/ aus und öffnet Chrome oder Edge.
+"""Startet WebCATJS8 auf diesem Computer: liefert den Ordner docs/ unter http://localhost:8736/ aus und öffnet Chrome oder Edge.
 Von anderen Computern ist die Seite nicht erreichbar. Mit --still öffnet sich kein Browser."""
 import os, pathlib, shutil, subprocess, sys, urllib.request, webbrowser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -10,7 +10,7 @@ DOCS = pathlib.Path(__file__).resolve().parent / 'docs'
 
 
 class Seite(SimpleHTTPRequestHandler):
-    server_version = 'WebJS8'
+    server_version = 'WebCATJS8'
     sys_version = ''
 
     def __init__(self, *a, **k):
@@ -50,14 +50,14 @@ def oeffne():
             if shutil.which(app):
                 subprocess.Popen([app, URL], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 return
-    print('Chrome oder Edge nicht gefunden. WebJS8 braucht einen dieser Browser. Adresse: ' + URL)
+    print('Chrome oder Edge nicht gefunden. WebCATJS8 braucht einen dieser Browser. Adresse: ' + URL)
     webbrowser.open(URL)
 
 
 def laeuft_schon():
     try:
         with urllib.request.urlopen(URL, timeout=2) as r:
-            return r.headers.get('Server', '').startswith('WebJS8')
+            return r.headers.get('Server', '').startswith('WebCATJS8')
     except OSError:
         return False
 
@@ -71,11 +71,11 @@ if __name__ == '__main__':
         s = ThreadingHTTPServer(('127.0.0.1', PORT), Seite)
     except OSError:
         if laeuft_schon():
-            print('WebJS8 läuft schon, ich öffne nur die Seite.')
+            print('WebCATJS8 läuft schon, ich öffne nur die Seite.')
             oeffne()
             sys.exit()
-        sys.exit(f'Der Port {PORT} ist belegt. Schließe das Programm, das ihn benutzt, und starte WebJS8 noch einmal.')
-    print(f'WebJS8 läuft unter {URL}\nDieses Fenster offen lassen. Zum Beenden Fenster schließen.', flush=True)
+        sys.exit(f'Der Port {PORT} ist belegt. Schließe das Programm, das ihn benutzt, und starte WebCATJS8 noch einmal.')
+    print(f'WebCATJS8 läuft unter {URL}\nDieses Fenster offen lassen. Zum Beenden Fenster schließen.', flush=True)
     oeffne()
     try:
         s.serve_forever()

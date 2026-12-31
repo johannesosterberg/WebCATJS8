@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Setzt WebJS8 zu einer einzigen HTML-Datei zusammen: src/app.html -> docs/index.html (GitHub Pages und server.py liefern den Ordner aus).
+"""Setzt WebCATJS8 zu einer einzigen HTML-Datei zusammen: src/app.html -> docs/index.html (GitHub Pages und server.py liefern den Ordner aus).
 
 Marken im Quelltext:  /*@@datei@@*/ in CSS und JavaScript, <!--@@datei@@--> in HTML. Der Pfad gilt ab src/. Dateien dürfen wieder Marken enthalten.
 """
@@ -8,7 +8,7 @@ import base64, pathlib, re, shutil, sys
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC, DOCS = ROOT / 'src', ROOT / 'docs'
 # Adresse des Quelltexts für die Fußzeile. Leer: kein Link.
-REPO = 'https://github.com/johannesosterberg/WebJS8'
+REPO = 'https://github.com/johannesosterberg/WebCATJS8'
 MARKE = re.compile(r'/\*@@([\w./-]+)@@\*/|<!--@@([\w./-]+)@@-->')
 
 

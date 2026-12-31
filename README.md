@@ -1,14 +1,14 @@
-# WebJS8
+# WebCATJS8
 
 [English version](README.en.md)
 
-JS8 im Browser: freie Textnachrichten über Kurzwelle, auch bei sehr schwachen Signalen. WebJS8 empfängt, sendet und steuert das Funkgerät über USB. Es unterstützt 25 Geräte mit eingebauter USB-Soundkarte von **Yaesu, Icom, Kenwood, Elecraft und QRP Labs (QMX)**. An einem echten Gerät benutzt wurde bisher nur das Yaesu FTX-1, für alle anderen sind Rückmeldungen willkommen.
+JS8 im Browser: freie Textnachrichten über Kurzwelle, auch bei sehr schwachen Signalen. WebCATJS8 empfängt, sendet und steuert das Funkgerät über USB. Es unterstützt 25 Geräte mit eingebauter USB-Soundkarte von **Yaesu, Icom, Kenwood, Elecraft und QRP Labs (QMX)**. An einem echten Gerät benutzt wurde bisher nur das Yaesu FTX-1, für alle anderen sind Rückmeldungen willkommen.
 
-Das Protokoll stammt von [JS8Call](https://github.com/js8call/js8call), WebJS8 ist also dafür gebaut, sich mit JS8Call-Stationen zu verstehen. Es ist ein privates Projekt und gehört nicht zu JS8Call.
+Das Protokoll stammt von [JS8Call](https://github.com/js8call/js8call), WebCATJS8 ist also dafür gebaut, sich mit JS8Call-Stationen zu verstehen. Es ist ein privates Projekt und gehört nicht zu JS8Call.
 
-**[WebJS8 im Browser öffnen](https://johannesosterberg.github.io/WebJS8/)** (Google Chrome oder Microsoft Edge auf einem Computer)
+**[WebCATJS8 im Browser öffnen](https://johannesosterberg.github.io/WebCATJS8/)** (Google Chrome oder Microsoft Edge auf einem Computer)
 
-![WebJS8 mit Wasserfall, Gespräch und Stationen, Beispieldaten](bilder/js8.png)
+![WebCATJS8 mit Wasserfall, Gespräch und Stationen, Beispieldaten](bilder/js8.png)
 
 Das Bild zeigt Beispieldaten mit einem nachgebildeten Funkgerät.
 
@@ -28,7 +28,7 @@ Noch nicht dabei: Postfach (MSG TO, QUERY MSGS) und Weiterleiten über andere St
 
 Es gibt nichts zu installieren:
 
-1. Öffne **[https://johannesosterberg.github.io/WebJS8/](https://johannesosterberg.github.io/WebJS8/)** in **Google Chrome oder Microsoft Edge** auf einem Computer. Safari und Firefox können keine seriellen Geräte ansprechen.
+1. Öffne **[https://johannesosterberg.github.io/WebCATJS8/](https://johannesosterberg.github.io/WebCATJS8/)** in **Google Chrome oder Microsoft Edge** auf einem Computer. Safari und Firefox können keine seriellen Geräte ansprechen.
 2. Verbinde das Funkgerät per USB mit dem Computer, wähle es oben aus und klicke auf „Verbinden“.
 3. Klicke auf „Empfang starten“ und erlaube das Mikrofon mit „Bei jedem Besuch zulassen“. Gemeint ist damit der Ton des Funkgeräts. „Funkgerät einrichten“ erklärt den Rest.
 
@@ -36,7 +36,7 @@ GitHub liefert nur die Seite aus, danach läuft alles auf deinem Computer. Logbu
 
 ### Die Uhr muss stimmen
 
-JS8 sendet und empfängt in einem festen Takt nach UTC. Geht die Uhr des Computers mehr als etwa eine Sekunde falsch, wird schlechter oder gar nicht dekodiert. Stellen kann ein Browser die Computeruhr nicht, WebJS8 rechnet den Fehler aber beim Empfangen und Senden heraus:
+JS8 sendet und empfängt in einem festen Takt nach UTC. Geht die Uhr des Computers mehr als etwa eine Sekunde falsch, wird schlechter oder gar nicht dekodiert. Stellen kann ein Browser die Computeruhr nicht, WebCATJS8 rechnet den Fehler aber beim Empfangen und Senden heraus:
 
 - **Online-Fassung:** Während des Empfangs vergleicht die App die Uhr alle 30 Minuten von selbst mit der Uhrzeit des Webservers von GitHub. Dafür ruft sie nur ihre eigene Seite ein paarmal ab. Mit „UTC abgleichen“ geht es auch sofort.
 - **Vom eigenen Computer gestartet:** Die App fragt nur, wenn du auf „UTC abgleichen“ klickst, und zwar bei `time.akamai.com`. Akamai sieht dabei wie jeder Webserver deine IP-Adresse.
@@ -50,12 +50,12 @@ Praktisch zum Beispiel für den Betrieb unterwegs. Dafür brauchst du zusätzlic
 
 1. Lade das Projekt herunter (grüner Knopf „Code“, dann „Download ZIP“) und entpacke es.
 2. Starte es:
-   - **Mac:** Doppelklick auf `WebJS8 starten.command`. Beim ersten Mal blockiert macOS die Datei, weil sie aus dem Internet stammt. Gib sie unter Systemeinstellungen → Datenschutz & Sicherheit frei.
-   - **Windows:** Doppelklick auf `WebJS8 starten.bat` (nicht getestet).
+   - **Mac:** Doppelklick auf `WebCATJS8 starten.command`. Beim ersten Mal blockiert macOS die Datei, weil sie aus dem Internet stammt. Gib sie unter Systemeinstellungen → Datenschutz & Sicherheit frei.
+   - **Windows:** Doppelklick auf `WebCATJS8 starten.bat` (nicht getestet).
    - **Linux oder von Hand:** `python3 server.py` (unter Linux nicht getestet).
 3. Der Browser öffnet `http://localhost:8736/`.
 
-**Warum braucht es dafür einen Server?** Ein Doppelklick auf die HTML-Datei reicht nicht. Bei Dateien von der Festplatte (`file://`) merkt sich Chrome die Mikrofon-Erlaubnis nicht und gibt deshalb auch die Tonausgänge nicht frei. Ohne Tonausgang kann WebJS8 nicht senden. Eine Webseite bekommt dauerhaft Zugriff auf Ton und USB, aber nur unter einer sicheren Adresse: `https://` wie bei der Online-Fassung oder `http://localhost` auf dem eigenen Computer. Genau dafür ist `server.py` da. Es liefert nur diese Seite aus und ist von anderen Computern nicht erreichbar.
+**Warum braucht es dafür einen Server?** Ein Doppelklick auf die HTML-Datei reicht nicht. Bei Dateien von der Festplatte (`file://`) merkt sich Chrome die Mikrofon-Erlaubnis nicht und gibt deshalb auch die Tonausgänge nicht frei. Ohne Tonausgang kann WebCATJS8 nicht senden. Eine Webseite bekommt dauerhaft Zugriff auf Ton und USB, aber nur unter einer sicheren Adresse: `https://` wie bei der Online-Fassung oder `http://localhost` auf dem eigenen Computer. Genau dafür ist `server.py` da. Es liefert nur diese Seite aus und ist von anderen Computern nicht erreichbar.
 
 Der Browser speichert Logbuch und Einstellungen getrennt für jede Adresse. Die Online-Fassung und die Fassung auf deinem Computer haben also jeweils ein eigenes Logbuch.
 
@@ -110,7 +110,7 @@ server.py                liefert docs/ auf diesem Computer aus
 
 [GNU General Public License 3](LICENSE) oder neuer. © 2026 Johannes Osterberg, DN9ABC. Alle Quellen und fremden Bestandteile stehen in [QUELLEN.md](QUELLEN.md).
 
-WebJS8 baut auf [JS8Call](https://github.com/js8call/js8call) auf, © 2018 Jordan Sherer KN4CRD und Mitwirkende. JS8Call ist aus [WSJT-X](https://wsjt.sourceforge.io/wsjtx.html) entstanden. Dafür gilt dieser Hinweis:
+WebCATJS8 baut auf [JS8Call](https://github.com/js8call/js8call) auf, © 2018 Jordan Sherer KN4CRD und Mitwirkende. JS8Call ist aus [WSJT-X](https://wsjt.sourceforge.io/wsjtx.html) entstanden. Dafür gilt dieser Hinweis:
 
 > The algorithms, source code, look-and-feel of WSJT-X and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, JT4, JT6M, JT9, JT44, JT65, JTMS, Q65, QRA64, ISCAT, and MSK144 are Copyright © 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Uwe Risse, DG2YCB; Brian Moran, N9ADG; John Nelson, G4KLA; Charles Suckling, DL3WDG; Roger Rehr, W3SZ; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; and other members of the WSJT Development Group.
 

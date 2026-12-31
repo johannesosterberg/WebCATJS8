@@ -299,7 +299,7 @@ for(const[el,name,text,inText]of TIPS){const b=mk('button',{type:'button',classN
     const q=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,x=Math.max(12,Math.min(document.documentElement.clientWidth-w-12,q.left-20)),below=q.bottom+8+h<innerHeight||q.top<h+16;tip.style.left=x+scrollX+'px';tip.style.top=(below?q.bottom+8:q.top-h-8)+scrollY+'px'};
   if(inText)[...el.childNodes].find(n=>n.nodeType===3&&n.data.trim()).after(b);else el.append(b)}
 addEventListener('click',e=>{if(!tip.contains(e.target))hideTip()});addEventListener('keydown',e=>{if(e.key==='Escape'&&tipBtn){const b=tipBtn;hideTip();b.focus()}});
-if(location.protocol==='file:')note('Bitte öffne die App unter „johannesosterberg.github.io/WebJS8“ oder starte sie mit „WebJS8 starten.command“. Nur dann merkt sich Chrome die Mikrofon-Erlaubnis, die auch für den Tonausgang nötig ist.');
+if(location.protocol==='file:')note('Bitte öffne die App unter „johannesosterberg.github.io/WebCATJS8“ oder starte sie mit „WebCATJS8 starten.command“. Nur dann merkt sich Chrome die Mikrofon-Erlaubnis, die auch für den Tonausgang nötig ist.');
 S.push(drawFt);drawLog();drawFt();draw();
 rigPlan();if(rigInfo(store('rig')))keepRig(store('rig'));else if(store('rig')!=='FTX-1')keepRig(OFFEN);else $('rigSel').value='FTX-1';
 L10N.start();

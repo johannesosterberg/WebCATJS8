@@ -1,6 +1,6 @@
 # Quellen und fremde Bestandteile
 
-WebJS8 steht unter der [GNU General Public License 3](LICENSE) oder neuer. Programmiert hat es eine KI (Claude Code mit Claude Opus 5.6) nach Ideen und Tests von Johannes Osterberg, DN9ABC.
+WebCATJS8 steht unter der [GNU General Public License 3](LICENSE) oder neuer. Programmiert hat es eine KI (Claude Code mit Claude Opus 5.6) nach Ideen und Tests von Johannes Osterberg, DN9ABC.
 
 ## Enthaltene fremde Daten und Tabellen
 
@@ -16,11 +16,11 @@ Geändert gegenüber den Vorlagen: Im Dezember 2026 wurde alles in JavaScript ne
 
 ## Hinweis der WSJT Development Group
 
-JS8Call ist aus WSJT-X entstanden, und WebJS8 baut auf JS8Call auf. Die Autoren von WSJT-X verlangen dafür diesen Hinweis im Wortlaut:
+JS8Call ist aus WSJT-X entstanden, und WebCATJS8 baut auf JS8Call auf. Die Autoren von WSJT-X verlangen dafür diesen Hinweis im Wortlaut:
 
 > The algorithms, source code, look-and-feel of WSJT-X and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, JT4, JT6M, JT9, JT44, JT65, JTMS, Q65, QRA64, ISCAT, and MSK144 are Copyright © 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Uwe Risse, DG2YCB; Brian Moran, N9ADG; John Nelson, G4KLA; Charles Suckling, DL3WDG; Roger Rehr, W3SZ; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; and other members of the WSJT Development Group.
 
-WebJS8 wird weder von der WSJT Development Group noch von JS8Call unterstützt oder empfohlen.
+WebCATJS8 wird weder von der WSJT Development Group noch von JS8Call unterstützt oder empfohlen.
 
 ## Nachgeschlagen
 

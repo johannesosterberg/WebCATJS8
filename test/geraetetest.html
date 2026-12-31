@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><title>Gerätetest von WebJS8</title>
+<html lang="de"><head><meta charset="utf-8"><title>Gerätetest von WebCATJS8</title>
 <style>body{font:15px/1.5 system-ui,sans-serif;margin:24px;max-width:1000px}table{border-collapse:collapse}td,th{text-align:left;padding:3px 12px 3px 0;vertical-align:top}.gut{color:#1a7f37}.schlecht{color:#c0261b;font-weight:600}</style></head>
-<body><h1>Gerätetest von WebJS8</h1><p>Prüft die Übersetzung der Befehle mit nachgebildeten Funkgeräten. Es wird nichts gesendet und kein echtes Gerät angesprochen.</p><p id="fazit">Läuft …</p><table id="tab"></table>
+<body><h1>Gerätetest von WebCATJS8</h1><p>Prüft die Übersetzung der Befehle mit nachgebildeten Funkgeräten. Es wird nichts gesendet und kein echtes Gerät angesprochen.</p><p id="fazit">Läuft …</p><table id="tab"></table>
 <select id="rigSel" hidden></select>
 <!-- Platzhalter für die Teile der Apps, die hier nicht gebraucht werden -->
 <script>const L10N={german:f=>f()},st={},SETUP=[['DATA-U','MD0C;','MD0;',()=>st.MD0==='C'],['Senden auf MAIN','FT0;','FT;',()=>st.FT==='0'],['Split aus','ST0;','ST;',()=>st.ST==='0']],SNAP=[];let link=null,antwort=()=>{};function lost(){}

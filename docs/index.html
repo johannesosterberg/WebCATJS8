@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  WebJS8: JS8 im Browser, mit Steuerung des Funkgeräts über USB
+  WebCATJS8: JS8 im Browser, mit Steuerung des Funkgeräts über USB
   Copyright (C) 2026 Johannes Osterberg, DN9ABC. Programmiert mit Claude Code (Claude Opus 5.6).
   Dieses Programm ist freie Software unter der GNU General Public License, Version 3 oder neuer. Ohne jede Gewähr.
   Lizenztext: LICENSE im Hauptordner oder https://www.gnu.org/licenses/gpl-3.0.html
@@ -30,7 +30,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WebJS8</title>
+<title>WebCATJS8</title>
 <style>
 :root{color-scheme:dark;--bg:#1b1e20;--panel:#25292c;--well:#101213;--line:#3a4045;--text:#eceae4;--dim:#a3a9ab;--acc:#f0b45a;--acc-ink:#241803;--tx:#e5483b;--ok:#7cc48a}
 *{box-sizing:border-box}
@@ -180,7 +180,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 </head>
 <body>
 <header>
-  <h1>WebJS8</h1>
+  <h1>WebCATJS8</h1>
   <span id="status" role="status">Nicht verbunden</span>
   <select id="rigSel" aria-label="Mein Funkgerät"></select>
   <select id="baud" aria-label="Baudrate">
@@ -315,13 +315,13 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 </main>
 <footer>© 2026 Johannes Osterberg, DN9ABC
 <p id="haftung">Nutzung auf eigene Gefahr. Ich hafte nicht für Schäden, die durch die Nutzung dieser App entstehen, zum Beispiel an Funkgerät, Endstufe, Antenne oder Computer. Das gilt nicht bei Vorsatz oder grober Fahrlässigkeit und nicht, soweit das Gesetz eine Haftung zwingend vorschreibt.</p>
-<p class="hinweis"><span>WebJS8 baut auf JS8Call auf, © 2018 Jordan Sherer KN4CRD und Mitwirkende. JS8Call ist aus WSJT-X entstanden. Dafür gilt dieser Hinweis:</span> <span class="raw" lang="en">The algorithms, source code, look-and-feel of WSJT-X and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, JT4, JT6M, JT9, JT44, JT65, JTMS, Q65, QRA64, ISCAT, and MSK144 are Copyright © 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Uwe Risse, DG2YCB; Brian Moran, N9ADG; John Nelson, G4KLA; Charles Suckling, DL3WDG; Roger Rehr, W3SZ; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; and other members of the WSJT Development Group.</span></p>
+<p class="hinweis"><span>WebCATJS8 baut auf JS8Call auf, © 2018 Jordan Sherer KN4CRD und Mitwirkende. JS8Call ist aus WSJT-X entstanden. Dafür gilt dieser Hinweis:</span> <span class="raw" lang="en">The algorithms, source code, look-and-feel of WSJT-X and related programs, and protocol specifications for the modes FSK441, FST4, FST4W, FT4, FT8, JT4, JT6M, JT9, JT44, JT65, JTMS, Q65, QRA64, ISCAT, and MSK144 are Copyright © 2001-2026 by one or more of the following authors: Joseph Taylor, K1JT; Bill Somerville, G4WJS; Steven Franke, K9AN; Nico Palermo, IV3NWV; Uwe Risse, DG2YCB; Brian Moran, N9ADG; John Nelson, G4KLA; Charles Suckling, DL3WDG; Roger Rehr, W3SZ; Greg Beam, KI7MT; Michael Black, W9MDB; Edson Pereira, PY2SDR; Philip Karn, KA9Q; and other members of the WSJT Development Group.</span></p>
 <details><summary>Quellen und Lizenzen</summary><ul>
 <li><b>Entstehung:</b> Idee und Test von Johannes Osterberg, DN9ABC. Programmiert mit Claude Code (Claude Opus 5.6).</li>
 <li><b>JS8:</b> Protokoll, Kommandos, Fehlerkorrektur-Tabellen und Wörterbuch aus <a href="https://github.com/js8call/js8call" target="_blank" rel="noopener">JS8Call</a> von Jordan Sherer KN4CRD und Mitwirkenden, GPL 3. Encoder und Decoder sind danach neu in JavaScript geschrieben.</li>
 <li><b>Erkennung von FT8 und FT4:</b> Tonfolgen nach <a href="https://wsjt.sourceforge.io/FT4_FT8_QEX.pdf" target="_blank" rel="noopener">The FT4 and FT8 Communication Protocols</a> von S. Franke K9AN, B. Somerville G4WJS und J. Taylor K1JT.</li>
-<li><b>Lizenz:</b> <a href="LICENSE.txt">GNU General Public License 3</a> oder neuer. Du darfst WebJS8 nutzen, ändern und unter derselben Lizenz weitergeben.</li>
-<li><b>Quelltext:</b> <a href="https://github.com/johannesosterberg/WebJS8" target="_blank" rel="noopener">github.com/johannesosterberg/WebJS8</a></li>
+<li><b>Lizenz:</b> <a href="LICENSE.txt">GNU General Public License 3</a> oder neuer. Du darfst WebCATJS8 nutzen, ändern und unter derselben Lizenz weitergeben.</li>
+<li><b>Quelltext:</b> <a href="https://github.com/johannesosterberg/WebCATJS8" target="_blank" rel="noopener">github.com/johannesosterberg/WebCATJS8</a></li>
 <li><b>Steuerung:</b> CAT-Befehle nach dem „FTX-1 CAT Operation Reference Manual“ von Yaesu, abgeglichen mit einem echten Gerät. Andere Geräte von Yaesu, Icom, Kenwood und Elecraft: Befehle und Umrechnungen nach dem freien Projekt <a href="https://github.com/Hamlib/Hamlib" target="_blank" rel="noopener">Hamlib</a>, Menünummern nach den Handbüchern der Hersteller und dem freien Programm wfview, nicht an echten Geräten getestet.</li><li><b>QMX:</b> Befehle nach dem „CAT programming manual“ von <a href="https://qrp-labs.com/qmx" target="_blank" rel="noopener">QRP Labs</a>, nicht an einem echten Gerät getestet.</li>
 <li><b>SWR-Umrechnung:</b> Stützwerte aus <a href="https://github.com/Hamlib/Hamlib/blob/master/rigs/yaesu/ftx1/ftx1.h" target="_blank" rel="noopener">Hamlib</a>, Datei von Terrell Deppe KJ5HST, LGPL 2.1 oder neuer.</li>
 <li><b>Länder:</b> eigene Tabelle, abgeglichen mit <a href="https://www.country-files.com/" target="_blank" rel="noopener">cty.dat</a> von Jim Reisert AD1C.</li>
@@ -957,7 +957,7 @@ Betriebsart => Mode
 Stufe 1 => Level 1
 Lizenz: => License:
 GNU General Public License 3 => GNU General Public License 3
-oder neuer. Du darfst WebJS8 nutzen, ändern und unter derselben Lizenz weitergeben. => or later. You may use, change and share WebJS8 under the same license.
+oder neuer. Du darfst WebCATJS8 nutzen, ändern und unter derselben Lizenz weitergeben. => or later. You may use, change and share WebCATJS8 under the same license.
 CAT-Befehle nach dem „FTX-1 CAT Operation Reference Manual“ von Yaesu, abgeglichen mit einem echten Gerät. Andere Geräte von Yaesu, Icom, Kenwood und Elecraft: Befehle und Umrechnungen nach dem freien Projekt => CAT commands from Yaesu's “FTX-1 CAT Operation Reference Manual”, checked against a real radio. Other radios by Yaesu, Icom, Kenwood and Elecraft: commands and conversions from the free project
 , Menünummern nach den Handbüchern der Hersteller und dem freien Programm wfview, nicht an echten Geräten getestet. => , menu numbers from the manufacturers' manuals and the free program wfview, not tested on real radios.
 Dieser Browser unterstützt kein Web Serial. Öffne die Seite in Google Chrome oder Microsoft Edge auf dem Computer. => This browser does not support Web Serial. Open the page in Google Chrome or Microsoft Edge on a computer.
@@ -1018,7 +1018,7 @@ Gerade ist kein JS8 zu erkennen. => No JS8 to be seen right now.
 Erkennung von FT8 und FT4: => Detection of FT8 and FT4:
 Tonfolgen nach => Tone sequences from
 Quelltext: => Source code:
-WebJS8 baut auf JS8Call auf, © 2018 Jordan Sherer KN4CRD und Mitwirkende. JS8Call ist aus WSJT-X entstanden. Dafür gilt dieser Hinweis: => WebJS8 is based on JS8Call, © 2018 Jordan Sherer KN4CRD and contributors. JS8Call is derived from WSJT-X, to which this notice applies:
+WebCATJS8 baut auf JS8Call auf, © 2018 Jordan Sherer KN4CRD und Mitwirkende. JS8Call ist aus WSJT-X entstanden. Dafür gilt dieser Hinweis: => WebCATJS8 is based on JS8Call, © 2018 Jordan Sherer KN4CRD and contributors. JS8Call is derived from WSJT-X, to which this notice applies:
 von S. Franke K9AN, B. Somerville G4WJS und J. Taylor K1JT. => by S. Franke K9AN, B. Somerville G4WJS and J. Taylor K1JT.
 z. B. 5 W, DIPOL => e.g. 5 W, DIPOLE`;
 const L10N=(()=>{
@@ -1844,7 +1844,7 @@ async function listOut(){const info=t=>$('ftOutInfo').textContent=RN(t);let d=[]
   const old=$('ftOut').value,saved=store('ft8out'),u=d.find(x=>x.label&&x.label===saved)||d.find(x=>/usb.*(audio|codec)|codec|c-media/i.test(x.label)),sig=JSON.stringify(d.map(x=>[x.deviceId,x.label]));
   if(sig!==listOut.sig){listOut.sig=sig;$('ftOut').replaceChildren(mk('option',{value:'',textContent:d.length?'Bitte wählen':'Kein Ausgang gefunden'}),...d.map(x=>mk('option',{value:x.deviceId,textContent:x.label||'Ausgang ohne Namen'})),mk('option',{value:'default',textContent:'Standardausgang des Mac'}));$('ftOut').value=old==='default'||d.some(x=>x.deviceId===old)?old:u?u.deviceId:''}
   else if(!$('ftOut').value&&u)$('ftOut').value=u.deviceId;
-  info($('ftOut').value==='default'?$('ftOutInfo').textContent:$('ftOut').value?'':d.length?'Wähle den Eintrag des FTX-1, meist „USB Audio Device“.':location.protocol==='file:'?'Chrome gibt die Tonausgänge nicht frei. Öffne die App unter „johannesosterberg.github.io/WebJS8“ oder starte sie mit „WebJS8 starten.command“.':'Chrome gibt die Ausgänge erst frei, wenn das Mikrofon erlaubt ist. Klicke auf „Empfang starten“ und wähle „Bei jedem Besuch zulassen“.')}
+  info($('ftOut').value==='default'?$('ftOutInfo').textContent:$('ftOut').value?'':d.length?'Wähle den Eintrag des FTX-1, meist „USB Audio Device“.':location.protocol==='file:'?'Chrome gibt die Tonausgänge nicht frei. Öffne die App unter „johannesosterberg.github.io/WebCATJS8“ oder starte sie mit „WebCATJS8 starten.command“.':'Chrome gibt die Ausgänge erst frei, wenn das Mikrofon erlaubt ist. Klicke auf „Empfang starten“ und wähle „Bei jedem Besuch zulassen“.')}
 $('ftOutGo').onclick=async()=>{let s;$('ftOutGo').disabled=true;listOut.sig='';try{if(!wf)s=await askAudio();await listOut()}catch(e){$('ftOutInfo').textContent='Mikrofonzugriff fehlt, deshalb zeigt Chrome keine Ausgänge ('+e.name+').'}s&&s.getTracks().forEach(t=>t.stop());$('ftOutGo').disabled=false};
 $('ftOut').onchange=()=>{const o=$('ftOut').selectedOptions[0];store('ft8out',$('ftOut').value?o.textContent:'');$('ftOutInfo').textContent=$('ftOut').value==='default'?'Stelle in den macOS-Einstellungen unter „Ton“ die Ausgabe auf „USB Audio Device“, sonst kommt der Ton aus den Lautsprechern.':'';if(ft.on)stopFt('Tonausgang gewechselt, Senden gestoppt.')};
 if(navigator.mediaDevices)navigator.mediaDevices.addEventListener('devicechange',()=>{if(wf)listOut()});
@@ -2001,7 +2001,7 @@ for(const[el,name,text,inText]of TIPS){const b=mk('button',{type:'button',classN
     const q=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,x=Math.max(12,Math.min(document.documentElement.clientWidth-w-12,q.left-20)),below=q.bottom+8+h<innerHeight||q.top<h+16;tip.style.left=x+scrollX+'px';tip.style.top=(below?q.bottom+8:q.top-h-8)+scrollY+'px'};
   if(inText)[...el.childNodes].find(n=>n.nodeType===3&&n.data.trim()).after(b);else el.append(b)}
 addEventListener('click',e=>{if(!tip.contains(e.target))hideTip()});addEventListener('keydown',e=>{if(e.key==='Escape'&&tipBtn){const b=tipBtn;hideTip();b.focus()}});
-if(location.protocol==='file:')note('Bitte öffne die App unter „johannesosterberg.github.io/WebJS8“ oder starte sie mit „WebJS8 starten.command“. Nur dann merkt sich Chrome die Mikrofon-Erlaubnis, die auch für den Tonausgang nötig ist.');
+if(location.protocol==='file:')note('Bitte öffne die App unter „johannesosterberg.github.io/WebCATJS8“ oder starte sie mit „WebCATJS8 starten.command“. Nur dann merkt sich Chrome die Mikrofon-Erlaubnis, die auch für den Tonausgang nötig ist.');
 S.push(drawFt);drawLog();drawFt();draw();
 rigPlan();if(rigInfo(store('rig')))keepRig(store('rig'));else if(store('rig')!=='FTX-1')keepRig(OFFEN);else $('rigSel').value='FTX-1';
 L10N.start();

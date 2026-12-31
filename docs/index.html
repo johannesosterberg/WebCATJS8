@@ -66,7 +66,7 @@ button:disabled,input:disabled,select:disabled{opacity:.4;cursor:not-allowed}
 summary{cursor:pointer;min-height:28px}
 .hint{font-size:13px;color:var(--dim);margin:8px 0 0}
 .ear{display:inline-flex;gap:8px;align-items:center}.ear input{width:110px;accent-color:var(--acc)}
-#ftUtc{font-size:22px;color:var(--text);font-variant-numeric:tabular-nums;min-width:92px}#ftClock{color:#ff9c91}
+#ftUtc{font-size:22px;color:var(--text);font-variant-numeric:tabular-nums;min-width:100px}#ftClock{color:#ff9c91}
 .prog{width:140px;height:8px;background:var(--well);border-radius:2px;overflow:hidden}.prog b{display:block;height:100%;background:var(--ok)}.prog b.tx{background:var(--tx)}
 .ftgrid{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin:12px 0 24px;align-items:start}.ftgrid>*{min-width:0}
 .rows{height:560px;overflow:auto;background:var(--well);border-radius:6px;margin-top:10px;font-variant-numeric:tabular-nums}
@@ -107,8 +107,9 @@ button.q{min-height:0;width:22px;height:22px;padding:0;margin:0 0 0 6px;border-r
 .kopfz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;border-bottom:1px solid var(--line);margin-bottom:12px}.kopfz .tabs{margin:0 0 -1px;border:0}
 .uhr{display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px;line-height:18px;color:var(--dim)}.uhr .prog{width:110px}.uhr button{min-height:32px;padding-top:4px;padding-bottom:4px}.uhrinfo{display:flex;align-items:center;gap:8px;min-height:32px}
 @media(max-width:1080px){.kopfz{border:0}.kopfz .tabs{flex:1 0 100%;margin:0;border-bottom:1px solid var(--line)}.uhr{flex-direction:row;padding-top:8px}}@media(max-width:900px){.uhrinfo{flex:1 0 100%}}
-/* Band mit der Anzeige, worauf das Funkgerät gerade steht. Eine feste Zeile, damit darunter nichts rutscht. */
-.bandw{font-size:15px}.bandw select{min-width:0;flex:0 1 auto}#ftRig{height:18px;margin:5px 0 8px;font-size:13px;line-height:18px;color:var(--dim);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+/* Funkgerät: links Band und worauf es gerade steht, rechts Leistung, Sendet und SWR. Für den Text sind zwei Zeilen fest eingeplant, damit darunter nichts rutscht. */
+.geraet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:4px 24px;margin-bottom:8px}.geraet>*{min-width:0}.geraet .meter{grid-template-columns:78px minmax(0,1fr) 52px;margin-top:4px;white-space:nowrap}
+#ftRig{height:36px;margin:5px 0 0;font-size:13px;line-height:18px;color:var(--dim);overflow:hidden;font-variant-numeric:tabular-nums}
 /* Unter dem Wasserfall: links der Stand des Empfangs, rechts die Erklärung */
 .wfs{display:flex;justify-content:space-between;align-items:center;gap:4px 16px;min-height:24px;margin-top:6px;font-size:13px;color:var(--dim)}#wfTip{white-space:nowrap}#wfBox[hidden]+.wfs{display:none}
 main,header{max-width:1400px;margin:auto;padding-left:16px;padding-right:16px}body{--breite:1400px}
@@ -257,7 +258,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
   <div id="viewFt">
     <div class="tri">
       <section class="panel col cBand">
-        <label class="row bandw">Band<select id="ftBand"></select></label><p id="ftRig"></p>
+        <div class="geraet"><div><label class="full">Band<select id="ftBand"></select></label><p id="ftRig"></p></div><div><div class="sl" id="pwF" style="grid-template-columns:1fr"></div><div class="txm" id="mPo"></div></div></div>
         <h2>Nachrichten <span id="ftRowsBand"></span></h2>
         <div class="flt"><label><input type="checkbox" id="ftOnlyCq"> nur CQ und an mich</label><label><input type="checkbox" id="jsNoHb"> ohne Heartbeats</label></div>
         <div class="rows"><table id="ftRows"><thead hidden><tr><th>UTC</th><th>dB</th><th>Hz</th><th>Land</th><th>Feld</th><th>Tempo</th><th>Nachricht</th></tr></thead><tbody></tbody></table></div>
@@ -322,8 +323,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
           <div class="step"><label class="row">Tonhöhe im Wasserfall (Hz)<input type="text" inputmode="numeric" id="ftTxf"></label></div>
           <div class="step"><label class="full">Tonpegel zum Funkgerät <output id="ftLvlOut"></output><input type="range" id="ftLvl" min="0.5" step="0.5" max="100" value="20"></label>
             <label class="arm" style="margin:4px 0 0"><input type="checkbox" id="ftAuto"> Automatisch einpegeln</label><div class="txm" id="mAlc"></div><p class="hint" id="ftAutoInfo" role="status"></p></div>
-          <div class="step"><div class="sl" id="pwF" style="grid-template-columns:1fr"></div><div class="txm" id="mPo"></div></div>
-          <p class="hint">Diese Anzeigen sind nur während des Sendens aktiv. Bleib dabei am Gerät.</p><div id="txmF" hidden></div>
+          <p class="hint">Die Anzeige ist nur während des Sendens aktiv. Bleib dabei am Gerät.</p><div id="txmF" hidden></div>
         </section>
       </div>
       <div>
@@ -676,7 +676,7 @@ Sendesignal => Transmit signal
 Tonhöhe im Wasserfall (Hz) => Tone position in waterfall (Hz)
 Tonpegel zum Funkgerät => Audio level to radio
 Automatisch einpegeln => Set level automatically
-Diese Anzeigen sind nur während des Sendens aktiv. Bleib dabei am Gerät. => These meters are only active while transmitting. Stay at the radio.
+Die Anzeige ist nur während des Sendens aktiv. Bleib dabei am Gerät. => The meter is only active while transmitting. Stay at the radio.
 Audiogeräte => Audio devices
 Empfang von => Receive from
 Senden an => Transmit to
@@ -767,7 +767,7 @@ Icom: Steht die CI-V-Adresse auf Werkseinstellung? => Icom: Is the CI-V address 
 Zeigt das Gerät mehrere Anschlüsse? Probiere auch den anderen. => Does the radio show several ports? Try the other one too.
 Frequenz außerhalb des Bereichs 0,03 bis 470 MHz. => Frequency outside the range 0.03 to 470 MHz.
 über 5 => above 5
-Sendet => Transmitting
+Sendet => Output
 Sendeleistung => Transmit power
 {} MHz, Ton {} Hz => {} MHz, tone {} Hz
 Audioeingang nicht verfügbar => Audio input not available
@@ -803,7 +803,7 @@ Senden ist nicht mehr freigegeben. => Transmitting is no longer enabled.
 Uhr ausgeglichen ({}) => Clock corrected ({})
 Gilt bis zum Neuladen der Seite => Applies until the page is reloaded
 Hier senden auch {}-Stationen, diese App kann sie nicht lesen => {} stations also transmit here, this app cannot read them
-{}, sendet auf {} DATA-U => {}, transmits on {} DATA-U
+{}, sendet auf {} DATA-U => {}, TX on {} DATA-U
 Farben und Klicks => Colours and clicks
 Wasserfall => Waterfall
 Steht das Gerät woanders, stellt die App es vor dem Senden darauf zurück. => If the radio is set elsewhere, the app returns it there before transmitting.
@@ -828,7 +828,7 @@ Dein Feld ist {r}. => Your grid is {r}.
 Der Standort ist nicht freigegeben. Erlaube ihn in Chrome für diese Seite und in den macOS-Einstellungen unter „Datenschutz & Sicherheit“, „Ortungsdienste“ für Google Chrome. => Location access is not allowed. Allow it for this page in Chrome, and for Google Chrome in the macOS settings under “Privacy & Security”, “Location Services”.
 Der Standort war nicht zu ermitteln. Prüfe, ob WLAN und Ortungsdienste an sind, oder trag das Feld von Hand ein. => The location could not be detected. Check that Wi-Fi and Location Services are on, or enter the grid by hand.
 Pegelt sich bei der nächsten Sendung ein. => The level will be set during the next transmission.
-Von Hand: so hoch, dass „Sendet“ ausschlägt, aber ALC kaum. => Manual: high enough that “Transmitting” moves, but ALC hardly does.
+Von Hand: so hoch, dass „Sendet“ ausschlägt, aber ALC kaum. => Manual: high enough that “Output” moves, but ALC hardly does.
 Eingepegelt. => Level set.
 ALC bleibt hoch, obwohl der Ton ganz leise ist. Am FTX-1 USB MOD GAIN senken. => ALC stays high although the audio is very quiet. Lower USB MOD GAIN on the FTX-1.
 ALC zu hoch, Ton wird leiser. => ALC too high, lowering the audio.
@@ -957,7 +957,7 @@ Dein Standort als vierstelliger Locator, zum Beispiel JO62 für Berlin. Das Symb
 Der Text braucht {} Minuten. Bitte kürzer als 5 Minuten halten. => The text takes {} minutes. Please keep it under 5 minutes.
 Rohwert {} => Raw value {}
 Beim ersten Senden pegelt die App den Ton automatisch ein. => The app sets the audio level automatically during the first transmission.
-Bleibt der Balken „Sendet“ trotzdem leer, am FTX-1 unter RADIO SETTING, MODE DATA den Wert USB MOD GAIN anpassen. => If the “Transmitting” bar still stays empty, adjust USB MOD GAIN on the FTX-1 under RADIO SETTING, MODE DATA.
+Bleibt der Balken „Sendet“ trotzdem leer, am FTX-1 unter RADIO SETTING, MODE DATA den Wert USB MOD GAIN anpassen. => If the “Output” bar still stays empty, adjust USB MOD GAIN on the FTX-1 under RADIO SETTING, MODE DATA.
 Mein Funkgerät => My radio
 Diese Punkte stellt der Knopf ein: => The button sets these items:
 DATA-Betrieb für Programme (DATA MODE = OTHERS) => DATA mode for programs (DATA MODE = OTHERS)

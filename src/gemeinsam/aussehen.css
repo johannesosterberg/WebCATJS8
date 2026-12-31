@@ -32,7 +32,7 @@ button:disabled,input:disabled,select:disabled{opacity:.4;cursor:not-allowed}
 summary{cursor:pointer;min-height:28px}
 .hint{font-size:13px;color:var(--dim);margin:8px 0 0}
 .ear{display:inline-flex;gap:8px;align-items:center}.ear input{width:110px;accent-color:var(--acc)}
-#ftUtc{font-size:22px;color:var(--text);font-variant-numeric:tabular-nums;min-width:92px}#ftClock{color:#ff9c91}
+#ftUtc{font-size:22px;color:var(--text);font-variant-numeric:tabular-nums;min-width:100px}#ftClock{color:#ff9c91}
 .prog{width:140px;height:8px;background:var(--well);border-radius:2px;overflow:hidden}.prog b{display:block;height:100%;background:var(--ok)}.prog b.tx{background:var(--tx)}
 .ftgrid{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin:12px 0 24px;align-items:start}.ftgrid>*{min-width:0}
 .rows{height:560px;overflow:auto;background:var(--well);border-radius:6px;margin-top:10px;font-variant-numeric:tabular-nums}
@@ -73,7 +73,8 @@ button.q{min-height:0;width:22px;height:22px;padding:0;margin:0 0 0 6px;border-r
 .kopfz{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;border-bottom:1px solid var(--line);margin-bottom:12px}.kopfz .tabs{margin:0 0 -1px;border:0}
 .uhr{display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:14px;line-height:18px;color:var(--dim)}.uhr .prog{width:110px}.uhr button{min-height:32px;padding-top:4px;padding-bottom:4px}.uhrinfo{display:flex;align-items:center;gap:8px;min-height:32px}
 @media(max-width:1080px){.kopfz{border:0}.kopfz .tabs{flex:1 0 100%;margin:0;border-bottom:1px solid var(--line)}.uhr{flex-direction:row;padding-top:8px}}@media(max-width:900px){.uhrinfo{flex:1 0 100%}}
-/* Band mit der Anzeige, worauf das Funkgerät gerade steht. Eine feste Zeile, damit darunter nichts rutscht. */
-.bandw{font-size:15px}.bandw select{min-width:0;flex:0 1 auto}#ftRig{height:18px;margin:5px 0 8px;font-size:13px;line-height:18px;color:var(--dim);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+/* Funkgerät: links Band und worauf es gerade steht, rechts Leistung, Sendet und SWR. Für den Text sind zwei Zeilen fest eingeplant, damit darunter nichts rutscht. */
+.geraet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:4px 24px;margin-bottom:8px}.geraet>*{min-width:0}.geraet .meter{grid-template-columns:78px minmax(0,1fr) 52px;margin-top:4px;white-space:nowrap}
+#ftRig{height:36px;margin:5px 0 0;font-size:13px;line-height:18px;color:var(--dim);overflow:hidden;font-variant-numeric:tabular-nums}
 /* Unter dem Wasserfall: links der Stand des Empfangs, rechts die Erklärung */
 .wfs{display:flex;justify-content:space-between;align-items:center;gap:4px 16px;min-height:24px;margin-top:6px;font-size:13px;color:var(--dim)}#wfTip{white-space:nowrap}#wfBox[hidden]+.wfs{display:none}

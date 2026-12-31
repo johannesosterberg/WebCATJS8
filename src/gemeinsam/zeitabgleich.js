@@ -29,7 +29,7 @@ async function utcSync(auto){if(utcJob)return;utcJob=true;const B=$('utcGo');B.d
   finally{utcJob=false;B.disabled=false}}
 $('utcGo').onclick=()=>utcSync(false);$('utcGo').title=LOKAL?'Fragt die genaue Uhrzeit bei time.akamai.com ab und gleicht die Uhr der App aus.':'Vergleicht die Uhr dieses Computers mit der Uhrzeit des Webservers und gleicht die Uhr der App aus.';
 /* md: mittlerer Zeitversatz der empfangenen Stationen in s, oder null. Positiv heißt: Diese Uhr geht vor. */
-function clkWarn(md){dtNow=md||0;$('clkFix').hidden=md===null;$('ftClock').textContent=md===null?'':`Die Uhr dieses Computers geht gegenüber den Stationen etwa ${Math.abs(md).toFixed(1).replace('.',',')} s ${md>0?'vor':'nach'}.`}
+function clkWarn(md){dtNow=md||0;$('clkFix').hidden=md===null;$('clkInfo').hidden=md!==null;$('ftClock').textContent=md===null?'':`Laut Stationen etwa ${Math.abs(md).toFixed(1).replace('.',',')} s ${md>0?'vor':'nach'}`;$('ftClock').title=md===null?'':'So weit geht die Uhr dieses Computers gegenüber den empfangenen Stationen falsch.'}
 $('clkFix').onclick=()=>{nachSt=true;setClk(Math.round(clkOff-dtNow*1000));clkWarn(null);zeigUhr('Uhr ausgeglichen ('+sek(clkWant??clkOff)+')','Gilt bis zum Neuladen der Seite',true)};
 /* Weicht die Computeruhr plötzlich von der laufenden Zeit ab, wurde sie gestellt oder der Computer hat geschlafen. Der alte Ausgleich gilt dann nicht mehr. */
 setInterval(()=>{const u=Date.now()-performance.now(),an=$('utcAuto').checked;if(Math.abs(u-uhrStand)>250){uhrStand=u;if(an){nachSt=false;utcNext=0}}

@@ -94,10 +94,10 @@ function onFrame(h,t0){if(!M)return;const u=M.unpack(h.bits,h.type);if(!u)return
   addRow(m);if(m.done)finished(m)}
 const txtOf=m=>(m.part?'… ':'')+(m.head+m.body).trimEnd()+(m.done?m.own||m.ok!==false?'':'  (Prüfsumme falsch)':' …');
 const chat=[],unread=new Map();
-function addRow(m){if(!m.tr){m.tr=mk('tr');m.b=mk('button',{onclick:()=>{const c=m.own?m.to:strip(m.de);if(c&&c!=='....'&&(c[0]!=='@'))setTo(c)}});chat.push(m);if(chat.length>500)chat.shift();m.dB=mk('td',{className:m.own?'tx':''});m.hz=mk('td');m.la=mk('td',{className:'land'});m.sp=mk('small',{className:m.mode==='normal'?'':'x',textContent:SPEED[m.mode]});
-    m.tr.append(mk('td',{textContent:utc(m.t0,1)}),m.dB,m.hz,m.la,mk('td',{},m.sp),mk('td',{},m.b));const T=$('ftRows').tBodies[0];T.prepend(m.tr);while(T.rows.length>200)T.lastChild.remove()}
+function addRow(m){if(!m.tr){m.tr=mk('tr');m.b=mk('button',{onclick:()=>{const c=m.own?m.to:strip(m.de);if(c&&c!=='....'&&(c[0]!=='@'))setTo(c)}});chat.push(m);if(chat.length>500)chat.shift();m.dB=mk('td',{className:m.own?'tx':''});m.hz=mk('td');m.la=mk('td',{className:'land'});m.fe=mk('td');m.sp=mk('small',{className:m.mode==='normal'?'':'x',textContent:SPEED[m.mode]});
+    m.tr.append(mk('td',{textContent:utc(m.t0,1)}),m.dB,m.hz,m.la,m.fe,mk('td',{},m.sp),mk('td',{},m.b));const T=$('ftRows').tBodies[0];T.prepend(m.tr);while(T.rows.length>200)T.lastChild.remove()}
   const mine=!!me.call&&m.to===me.call||!m.own&&groupHit(m.to),call=m.own?m.to:strip(m.de);m.tr.className=(m.own?'own ':mine?'mine ':m.kind==='cq'?'cq ':m.kind==='hb'||m.id===29?'hb ':'');
-  m.dB.textContent=m.own?'TX':m.snr;m.hz.textContent=Math.round(m.f);m.la.textContent=landTxt(call);m.la.title=land(call)?landName(land(call)):'';m.b.textContent=txtOf(m);m.b.disabled=!call||call==='....'||call[0]==='@';m.call=call;m.tr.classList.toggle('sel',!!ft.dx&&call===ft.dx);drawChat(true)}
+  m.dB.textContent=m.own?'TX':m.snr;m.hz.textContent=Math.round(m.f);m.la.textContent=landTxt(call);m.la.title=land(call)?landName(land(call)):'';feldZeile(m.fe,'',!m.own&&m.grid||heard.get(call)?.grid||'','');m.b.textContent=txtOf(m);m.b.disabled=!call||call==='....'||call[0]==='@';m.call=call;m.tr.classList.toggle('sel',!!ft.dx&&call===ft.dx);drawChat(true)}
 
 /* --- Verkehr mit Gegenstationen: Log und automatische Antworten --- */
 let rep=null;const words=t=>t.toUpperCase().split(/[\s,;]+/).filter(Boolean),groupHit=to=>!!to&&to[0]==='@'&&words($('jsGrp').value).includes(to);
@@ -192,13 +192,15 @@ function full(){const to=$('jsTo').value.trim().toUpperCase(),t=$('jsText').valu
 function estimate(){let t='';const x=full();if(x&&M&&me.call){try{const n=M.build(me.call,me.grid,x,ft.mode).length,s=n*C.MODES[ft.mode].P;t=`Sendezeit etwa ${s<90?s+' Sekunden':komma(s/60,1)+' Minuten'} (${n} ${n===1?'Durchgang':'Durchgänge'})`}catch(e){t=e.message}}$('jsEst').textContent=t}
 /* Entfernung zwischen den Mitten zweier Felder, deshalb nur ungefähr */
 const ctr=g=>/^[A-R]{2}\d\d$/.test(g||'')?[(g.charCodeAt(1)-65)*10-90+ +g[3]+.5,(g.charCodeAt(0)-65)*20-180+g[2]*2+1]:null;
+/*@@gemeinsam/feldkarte.js@@*/
 function kmTxt(g){const a=ctr(me.grid),b=ctr(g);if(!a||!b)return'';const r=Math.PI/180,h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2,d=12742*Math.asin(Math.min(1,Math.sqrt(h))),s=d<1000?10:100;return d<100?'< 100':String(Math.round(d/s)*s)}
 const distTxt=g=>{const k=kmTxt(g);return!k?'':k==='< 100'?'unter 100 km':'ca. '+(+k).toLocaleString('de-DE')+' km'};
 const ago=t=>{const m=Math.floor((clk()-t)/60000);return m<1?'gerade eben':m<60?'vor '+m+' min':'vor '+Math.floor(m/60)+' h'};
 function drawHeard(){const L=[...heard.entries()].reverse(),B=$('jsHeard'),y=B.scrollTop;$('jsHeardN').textContent=L.length;$('jsCalls').replaceChildren(...L.map(([c])=>mk('option',{value:c})));
-  const foc=B.contains(document.activeElement)?document.activeElement.dataset.c:'';
-  B.replaceChildren(...L.slice(0,100).map(([c,h])=>{const n=unread.get(c),b=mk('button',{type:'button',title:'zuletzt '+utc(h.t)+' UTC',onclick:()=>setTo(c)},mk('span',{textContent:landTxt(c)+'  '+c}),mk('span',{textContent:h.snr+' dB'}),mk('small',{textContent:[h.grid,distTxt(h.grid),ago(h.t),SPEED[h.mode]].filter(Boolean).join(' · ')}),n?mk('span',{className:'new',textContent:n+' neu'}):'');b.dataset.c=c;b.setAttribute('aria-pressed',c===ft.dx);return b}));
-  if(!L.length)B.append(mk('p',{className:'hint',textContent:'Hier erscheint, wen du hörst.'}));B.scrollTop=y;if(foc)[...B.children].find(b=>b.dataset.c===foc)?.focus()}
+  const akt=B.contains(document.activeElement)?document.activeElement:null,foc=akt?.dataset.c,art=akt?.tagName;
+  /* Das Feld ist ein eigener Link und liegt über dem Knopf, der das Gespräch öffnet. */
+  B.replaceChildren(...L.slice(0,100).map(([c,h])=>{const n=unread.get(c),fl=ctr(h.grid)?feldLink(h.grid):null,b=mk('button',{type:'button',className:fl?'mitfeld':'',title:'zuletzt '+utc(h.t)+' UTC',onclick:()=>setTo(c)},mk('span',{textContent:landTxt(c)+'  '+c}),mk('span',{textContent:h.snr+' dB'}),mk('small',{textContent:(fl?'· ':'')+[fl?'':h.grid,distTxt(h.grid),ago(h.t),SPEED[h.mode]].filter(Boolean).join(' · ')}),n?mk('span',{className:'new',textContent:n+' neu'}):'');b.dataset.c=c;b.setAttribute('aria-pressed',c===ft.dx);if(fl)fl.dataset.c=c;return mk('div',{className:'sta'},b,...(fl?[fl]:[]))}));
+  if(!L.length)B.append(mk('p',{className:'hint',textContent:'Hier erscheint, wen du hörst.'}));B.scrollTop=y;if(foc)[...B.querySelectorAll('[data-c]')].find(b=>b.dataset.c===foc&&b.tagName===art)?.focus()}
 setInterval(drawHeard,30000);
 /* Verlauf: mit gewählter Station alles von ihr und an sie, sonst alles von mir und an mich. Heartbeats bleiben draußen. */
 function drawChat(live){const B=$('jsChat'),dx=ft.dx,end=!live||B.scrollHeight-B.scrollTop-B.clientHeight<40,y=B.scrollTop,mine=m=>!!me.call&&m.to===me.call;
@@ -214,13 +216,13 @@ function zones(){const d=link?freq(0):$('ftBand').value*1000,s=link?sense():1,g=
   if(s&&d&&o){const j=o[1]*1000;seg(j+500,j+1000,'hb','Heartbeat','Lebenszeichen, meist 500 bis 1000 Hz');seg(j+1000,j+2500,'js','JS8-Gespräche','CQ und Gespräche, meist 1000 bis 2500 Hz');line(j+500);line(j+2500);
     for(const[n,L]of OTHER)for(const k of L)seg(k*1000+200,k*1000+3000,'ot',n,'Hier senden auch '+n+'-Stationen, diese App kann sie nicht lesen')}
   $('wfUse').replaceChildren(...U);$('wfZone').replaceChildren(...Z)}
-function drawFt(){zones();$('jsCmds').classList.toggle('none',!ft.dx||ft.dx[0]==='@');const tx=keyed==='ft8',h=heard.get(ft.dx),b=bw(ft.mode);$('ftDx').textContent=ft.dx?[landTxt(ft.dx),ft.dx,h&&h.grid,h&&distTxt(h.grid),h?h.snr+' dB':''].filter(Boolean).join('  '):'';
+function drawFt(){zones();$('jsCmds').classList.toggle('none',!ft.dx||ft.dx[0]==='@');const tx=keyed==='ft8',h=heard.get(ft.dx),b=bw(ft.mode);feldZeile($('ftDx'),ft.dx?[landTxt(ft.dx),ft.dx].filter(Boolean).join('  '):'',ft.dx&&h?h.grid:'',ft.dx&&h?[distTxt(h.grid),h.snr+' dB'].filter(Boolean).join('  '):'');
   $('ftNext').textContent=ft.on?(tx?`Sendet Teil ${ft.i+1} von ${ft.q.length}: `:ft.i?`Weiter mit Teil ${ft.i+1} von ${ft.q.length}: `:'Startet im nächsten Durchgang: ')+ft.text:'';$('ftInfo').textContent=ft.info;
   $('ftNext').classList.toggle('live',tx);$('ftStop').disabled=!ft.on&&!rep;$('ftTxf').value!==''+ft.txf&&document.activeElement!==$('ftTxf')&&($('ftTxf').value=ft.txf);
   for(const e of document.querySelectorAll('#jsCmds button'))e.disabled=ft.on||!ft.dx||ft.dx[0]==='@';for(const i of['ftCq','jsHb','jsSend'])$(i).disabled=ft.on||sw.on;$('jsMode').disabled=ft.on;$('jsLog').disabled=!ft.dx||ft.dx[0]==='@';
   $('ftRig').textContent=link&&freq(0)?`${rigName}: ${fmt(freq(0))} ${MODES[mode(0)]||''}`+(rigGood()?'':`, wird vor dem Senden auf ${fmt(wantHz())} DATA-U gestellt`):'';
   $('armF').checked=$('arm').checked;$('armF').disabled=!link;const x=$('wfTx'),f=ft.on?ft.f:ft.txf;x.style.left=(sense()<0?1-(f+b)/WF_MAX:f/WF_MAX)*100+'%';x.style.width=b/WF_MAX*100+'%'}
-function drawLog(){$('ftLog').replaceChildren(...qsos.slice(0,50).map(q=>mk('div',{textContent:`${new Date(q.t1).toISOString().slice(0,10)} ${utc(q.t1)}  ${landTxt(q.call)} ${q.call} ${q.grid||''}  ${q.rs}/${q.rr}`})));$('ftAdif').disabled=!qsos.length;$('ftCount').textContent=qsos.length}
+function drawLog(){$('ftLog').replaceChildren(...qsos.slice(0,50).map(q=>mk('div',{},`${new Date(q.t1).toISOString().slice(0,10)} ${utc(q.t1)}  ${landTxt(q.call)} ${q.call} `,feldLink(q.grid),`  ${q.rs}/${q.rr}`)));$('ftAdif').disabled=!qsos.length;$('ftCount').textContent=qsos.length}
 const bandOf=f=>{const m=f/1e6;return[[1.8,2,'160m'],[3.5,4,'80m'],[5,5.5,'60m'],[7,7.3,'40m'],[10,10.2,'30m'],[14,14.4,'20m'],[18,18.2,'17m'],[21,21.5,'15m'],[24.8,25,'12m'],[28,29.7,'10m'],[50,54,'6m'],[70,71,'4m'],[144,148,'2m'],[420,450,'70cm']].find(b=>m>=b[0]&&m<=b[1])?.[2]||''};
 $('ftAdif').onclick=()=>{const f=(k,v)=>v?`<${k}:${String(v).length}>${v} `:'',D=t=>new Date(t).toISOString().slice(0,10).replace(/-/g,''),Z=t=>new Date(t).toISOString().slice(11,19).replace(/:/g,'');
   const s='JS8 im Browser\n<EOH>\n'+qsos.map(q=>f('CALL',q.call)+f('GRIDSQUARE',q.grid)+f('MODE','MFSK')+f('SUBMODE','JS8')+f('RST_SENT',q.rs)+f('RST_RCVD',q.rr)+f('QSO_DATE',D(q.t0))+f('TIME_ON',Z(q.t0))+f('QSO_DATE_OFF',D(q.t1))+f('TIME_OFF',Z(q.t1))+f('BAND',bandOf(q.f))+f('FREQ',(q.f/1e6).toFixed(6))+f('STATION_CALLSIGN',q.my)+f('MY_GRIDSQUARE',q.mg)+'<EOR>').join('\n')+'\n';

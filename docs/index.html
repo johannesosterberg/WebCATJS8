@@ -101,6 +101,9 @@ button.q{min-height:0;width:22px;height:22px;padding:0;margin:0 0 0 6px;border-r
 #wfAxis span{position:absolute;transform:translateX(-50%);white-space:nowrap}#wfAxis span:first-child{transform:none}#wfAxis span:last-child{transform:translateX(-100%)}
 #wfLine{position:absolute;top:0;height:270px;width:1px;background:var(--text);pointer-events:none}
 @media(prefers-reduced-motion:reduce){.bar b{transition:none}}
+.feld{color:#9d97ff;text-decoration:underline;text-underline-offset:2px}.feld:hover{color:#c5c1ff}
+/* Alles zur Uhr steht zusammen. Der Platz ist fest, damit sich das Band daneben nicht verschiebt, wenn der Text wechselt. */
+.uhr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.uhr .prog{width:110px}.uhrinfo{display:flex;align-items:center;gap:8px;width:375px;min-height:36px;line-height:18px}@media(max-width:560px){.uhrinfo{width:100%}}
 main,header{max-width:1400px;margin:auto;padding-left:16px;padding-right:16px}body{--breite:1400px}
 .btns{display:flex;flex-wrap:wrap;gap:6px}
 .rows td{font-size:14px;color:var(--dim);vertical-align:top}.rows td:not(:last-child){padding-top:6px}.rows .slot td{text-align:left!important;font-size:12px;padding-top:8px}
@@ -114,17 +117,16 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 #wfZone span{position:absolute;top:0;height:270px;border-left:1px dashed rgba(236,234,228,.55);pointer-events:none}#wfUse{position:relative;height:42px;font-size:12px;margin-top:3px}#wfUse span{position:absolute;height:19px;line-height:19px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:3px;text-align:center}#wfSig{position:absolute;top:0;left:0;right:0;height:67px;pointer-events:none;overflow:hidden}#wfSig>*{position:absolute;height:19px;min-height:0;line-height:19px;padding:0;border:0;border-radius:3px;font-size:12px;font-weight:400;text-align:center;white-space:nowrap;pointer-events:auto}#wfSig .js{background:#2f5a3a;color:#e6f5e9}#wfSig button.js{font-weight:600;cursor:pointer}#wfSig button.js:hover{background:#3c754b}#wfSig .no{background:#3c454a;color:var(--text)}#wfSig .ot{background:#6b4a17;color:#ffe9c4}#wfUse .hb{background:#3c454a;color:var(--text)}#wfUse .js{background:#2f5a3a;color:#e6f5e9}#wfUse .ot{top:21px;background:#6b4a17;color:#ffe9c4}
 .tri{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,.8fr);gap:12px;margin:12px 0}.tri>.panel{margin-top:0}.tri.set{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;margin-bottom:24px}
 .col{display:flex;flex-direction:column}.col .rows,#jsHeard{flex:1 1 0;min-height:0;height:auto;overflow:auto}.flt{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.flt label{display:flex;gap:7px;align-items:center;min-height:28px}.flt input{accent-color:var(--acc)}
-#ftRows,#ftRows tbody{display:block}#ftRows tr{display:grid;grid-template-columns:auto auto auto auto 1fr;column-gap:12px;padding:5px 4px 3px 8px;border-bottom:1px solid #23282b}#ftRows td{padding:0;font-size:12px;text-align:left}#ftRows td:nth-child(2):not(.tx)::after{content:" dB"}#ftRows td:nth-child(3)::after{content:" Hz"}#ftRows td:last-child{grid-column:1/-1}#ftRows td small{font-size:12px;color:var(--dim)}#ftRows td small.x{color:var(--text);font-weight:600}#ftRows td button{padding:0 4px 0 0;min-height:26px;font-size:15px}
+#ftRows,#ftRows tbody{display:block}#ftRows tr{display:grid;grid-template-columns:auto auto auto auto auto 1fr;column-gap:12px;padding:5px 4px 3px 8px;border-bottom:1px solid #23282b}#ftRows td{padding:0;font-size:12px;text-align:left}#ftRows td:nth-child(2):not(.tx)::after{content:" dB"}#ftRows td:nth-child(3)::after{content:" Hz"}#ftRows td:empty{display:none}#ftRows td:last-child{grid-column:1/-1}#ftRows td small{font-size:12px;color:var(--dim)}#ftRows td small.x{color:var(--text);font-weight:600}#ftRows td button{padding:0 4px 0 0;min-height:26px;font-size:15px}
 #ftRows.nohb tr.hb{display:none}#ftRows tr.sel{box-shadow:inset 3px 0 var(--acc)}
 .talkh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}.talkh h2{margin:0}.to{display:flex;gap:10px;align-items:center;font-size:14px}.to input{flex:1;min-width:0}#jsForm #ftDx{margin-top:10px;font-size:17px}
 #jsChat{height:290px;overflow:auto;background:var(--well);border-radius:6px;margin:10px 0;padding:10px;display:flex;flex-direction:column;gap:8px}#jsChat>:first-child{margin-top:auto}#jsChat .b{max-width:86%;align-self:flex-start;background:#2c3236;border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}#jsChat .b.me{align-self:flex-end;background:#24435a}#jsChat .b.ot{background:none;border:1px solid var(--line);color:var(--dim)}#jsChat small{display:block;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}#jsChat .me small{color:#b4cde0}#jsChat .no{margin:auto;max-width:34ch;text-align:center;color:var(--dim);font-size:14px}
 #jsCmds{margin-bottom:10px}#jsCmds button{font-size:13px;min-height:32px;padding:5px 9px}#jsCmds.none{display:none}.act{align-items:center;margin-top:8px}.act .arm{margin:0;flex:1 0 100%}#jsAll{accent-color:var(--acc)}
-#jsHeard{margin-top:4px}#jsHeard button{display:grid;grid-template-columns:1fr auto;gap:1px 8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 8px;min-height:0;font-variant-numeric:tabular-nums}#jsHeard button:hover{background:#2f353a}#jsHeard button[aria-pressed=true]{background:#333a3f;box-shadow:inset 3px 0 var(--acc)}#jsHeard small{font-size:12px;color:var(--dim)}#jsHeard .new{justify-self:end;background:var(--tx);color:#fff;border-radius:9px;padding:0 7px;font-size:12px;font-weight:600}
+#jsHeard{margin-top:4px}#jsHeard .sta{position:relative}#jsHeard .sta .feld{position:absolute;left:8px;top:29px;font-size:12px;line-height:normal}#jsHeard .sta .mitfeld small{text-indent:34px}#jsHeard button{display:grid;grid-template-columns:1fr auto;gap:1px 8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 8px;min-height:0;font-variant-numeric:tabular-nums}#jsHeard button:hover{background:#2f353a}#jsHeard button[aria-pressed=true]{background:#333a3f;box-shadow:inset 3px 0 var(--acc)}#jsHeard small{font-size:12px;color:var(--dim)}#jsHeard .new{justify-self:end;background:var(--tx);color:#fff;border-radius:9px;padding:0 7px;font-size:12px;font-weight:600}
 @media(max-width:1000px){.tri{grid-template-columns:1fr 1fr}.tri .cSta{grid-column:1/-1}.tri #jsHeard{flex:none;max-height:260px}.tri.set{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.tri,.tri.set{grid-template-columns:minmax(0,1fr)}.cTalk{order:-2}.cSta{order:-1}.col .rows{flex:none;height:360px}#jsChat{height:240px}}
 .msgx{max-width:1368px;margin:0 auto 12px;padding:10px 14px;border-radius:8px;background:#4a3a17;color:#ffe9c4;font-size:14px}.msgx[hidden]{display:none}
 .opts .arm{margin:0}.opts .arm input{accent-color:var(--acc)}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px;align-items:start}
-#clkInfo{min-width:330px}@media(max-width:560px){#clkInfo{min-width:100%}}
 #wfSig .alt{opacity:.55}#wfSig .alt:hover{opacity:1}#wfSig .me{background:#b3352a;color:#fff}#wfSig button.me:hover{background:#c64337}#wfSig .dx{box-shadow:inset 0 0 0 1px currentColor}
 .tri.netz{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)}.netz .rows td,.netz .rows td:not(:last-child){padding-top:2px;vertical-align:middle}@media(max-width:1000px){.tri.netz{grid-template-columns:1fr 1fr}.tri.netz>:first-child{grid-column:1/-1}}@media(max-width:720px){.tri.netz{grid-template-columns:minmax(0,1fr)}}
 /* Drei Bereiche: Betrieb auf den Bändern, wer hört mich, wer ist auf welchem Band. Die Tabellen richten sich nach ihrer eigenen Breite, nicht nach der des Fensters. */
@@ -135,6 +137,9 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 .alslink{background:none;border:0;padding:0;min-height:0;color:#9d97ff;text-decoration:underline}@container(max-width:450px){#hmRows .c1{width:96px}#hmRows .c2{width:58px}#hmRows .c3{width:52px}#hmRows .c4{width:46px}#hmRows .c5{width:36px}#hmRows th,#hmRows td{padding:2px 4px;font-size:12px}}
 .bdbar{display:flex;flex-wrap:wrap;gap:8px}#bdSuche{width:150px;text-transform:uppercase;font:inherit;color:var(--text);background:#30363a;border:1px solid var(--line);border-radius:6px;padding:7px 11px;min-height:36px;box-sizing:border-box}#bdSuche::placeholder{text-transform:none}#bdBand{min-width:130px}.rows:has(#bdRows){height:300px}#bdRows .ruf{text-align:left}#bdRows td.ruf{color:var(--text)}#bdRows .leer{text-align:left;padding:10px 8px}
 #bdRows button{width:auto;min-height:26px;margin:1px 4px 1px 0;padding:1px 8px;border-radius:5px;background:#2a2f33;font-size:13px;white-space:nowrap}#bdRows button:hover:not(:disabled){background:#3a4247}#bdRows .alt{color:var(--dim)}#bdRows .da{background:#2f5a3a;color:#e6f5e9}
+#bdRows .c1{width:110px}#bdRows .c2{width:62px}#bdRows .c3{width:58px}:is(#hmRows,#bdRows) .cf{width:56px}
+@container(max-width:450px){#bdRows .c1{width:84px}#bdRows .c2{width:52px}#bdRows .c3{width:48px}:is(#hmRows,#bdRows) .cf{width:44px}#bdRows th,#bdRows td{padding-left:4px;padding-right:4px;font-size:12px}#hmRows .c1{width:84px}#hmRows .c2{width:52px}#hmRows .c4{width:42px}#hmRows .c5{width:32px}}
+@container(max-width:365px){:is(#hmRows,#bdRows) :is(.c2,th:nth-child(2),td:nth-child(2)){display:none}}
 /* Symbole: eigene Zeichnungen, 24er Raster. Als Maske vor dem Text, so bleiben sie stehen, wenn sich Beschriftung oder Sprache ändern, und nehmen die Schriftfarbe an. */
 :root{
 --s-ton:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5l5 4v-13l-5 4z'/%3E%3Cpath d='M16 9a4.3 4.3 0 0 1 0 6M18.6 6a8.4 8.4 0 0 1 0 12'/%3E%3C/svg%3E");
@@ -243,15 +248,15 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
   </section>
   <div id="viewFt">
     <section class="panel ftbar">
-      <strong id="ftUtc" aria-label="UTC-Zeit"></strong><div class="prog" aria-hidden="true"><b id="ftProg"></b></div><button id="utcGo">UTC abgleichen</button>
+      <div class="uhr"><strong id="ftUtc" aria-label="UTC-Zeit"></strong><div class="prog" aria-hidden="true"><b id="ftProg"></b></div><button id="utcGo">UTC abgleichen</button><div class="uhrinfo"><span id="clkInfo"></span><span id="ftClock" role="status"></span><button id="clkFix" hidden>Uhr ausgleichen</button></div></div>
       <label>Band <select id="ftBand"></select></label>
-      <span id="clkInfo"></span><span id="ftRig"></span><span id="ftStat"></span><span id="ftClock" role="status"></span><button id="clkFix" hidden>Uhr ausgleichen</button>
+      <span id="ftRig"></span><span id="ftStat"></span>
     </section>
     <div class="tri">
       <section class="panel col cBand">
         <h2>Band <span id="ftRowsBand"></span></h2>
         <div class="flt"><label><input type="checkbox" id="ftOnlyCq"> nur CQ und an mich</label><label><input type="checkbox" id="jsNoHb"> ohne Heartbeats</label></div>
-        <div class="rows"><table id="ftRows"><thead hidden><tr><th>UTC</th><th>dB</th><th>Hz</th><th>Land</th><th>Tempo</th><th>Nachricht</th></tr></thead><tbody></tbody></table></div>
+        <div class="rows"><table id="ftRows"><thead hidden><tr><th>UTC</th><th>dB</th><th>Hz</th><th>Land</th><th>Feld</th><th>Tempo</th><th>Nachricht</th></tr></thead><tbody></tbody></table></div>
       </section>
       <section class="panel cTalk">
         <div class="talkh"><h2>Gespräch</h2><div class="btns"><button id="ftCq">CQ rufen</button><button id="jsHb">Heartbeat</button></div></div>
@@ -276,14 +281,14 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 </section>
 <section class="panel">
   <div class="wfbar"><h2>Wer hört mich?</h2><label style="margin-left:auto" title="Zeigt laufend, wer dein Signal empfängt. Dafür wird dein Rufzeichen an mqtt.pskreporter.info übertragen. Bleibt an, bis du den Haken entfernst."><input type="checkbox" id="hmLive"> Live von PSK Reporter</label></div>
-  <div class="rows"><table id="hmRows"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col></colgroup><thead><tr><th class="ruf">Rufzeichen</th><th class="land">Land</th><th title="Ungefähre Entfernung von deinem Feld zu dieser Station">≈ km</th><th>Band</th><th title="So stark kam dein Signal dort an. −20 ist sehr schwach, +5 stark.">dB</th><th>UTC</th></tr></thead><tbody></tbody></table></div>
+  <div class="rows"><table id="hmRows"><colgroup><col class="c1"><col class="c2"><col class="cf"><col class="c3"><col class="c4"><col class="c5"><col></colgroup><thead><tr><th class="ruf">Rufzeichen</th><th class="land">Land</th><th title="Feld der Station (Maidenhead-Locator). Klick öffnet es auf der Karte.">Feld</th><th title="Ungefähre Entfernung von deinem Feld zu dieser Station">≈ km</th><th>Band</th><th title="So stark kam dein Signal dort an. −20 ist sehr schwach, +5 stark.">dB</th><th>UTC</th></tr></thead><tbody></tbody></table></div>
   <p class="hint" id="hmInfo" role="status"></p>
   <p class="hint">Gezeigt wird, was ankommt, solange der Haken gesetzt und die App offen ist. Was davor war, zeigt die <button id="hmKarte" class="alslink" title="Öffnet PSK Reporter: Wo wurde dein Rufzeichen in der letzten Stunde gehört, auf allen Bändern?">Karte von PSK Reporter</button>.</p>
 </section>
 <section class="panel">
   <h2>Wer ist auf welchem Band?</h2>
   <div class="bdbar"><input type="search" id="bdSuche" class="raw" placeholder="Rufzeichen" aria-label="Rufzeichen suchen" autocomplete="off" spellcheck="false" maxlength="11"><select id="bdBand" aria-label="Band"><option value="">alle Bänder</option></select><button id="bdPsk" class="sy-suche" title="Öffnet PSK Reporter: Wo wurde das gesuchte Rufzeichen in der letzten Stunde gehört, auf allen Bändern?" disabled>Auf PSK Reporter nachsehen</button></div>
-  <div class="rows"><table id="bdRows"><colgroup><col style="width:110px"><col style="width:62px"><col style="width:58px"><col></colgroup><thead><tr><th class="ruf">Rufzeichen</th><th class="land">Land</th><th title="Ungefähre Entfernung von deinem Feld zum Feld der Station. Leer, solange die Station ihr Feld nicht gesendet hat.">≈ km</th><th>Zuletzt gehört auf (UTC)</th></tr></thead><tbody></tbody></table></div>
+  <div class="rows"><table id="bdRows"><colgroup><col class="c1"><col class="c2"><col class="cf"><col class="c3"><col></colgroup><thead><tr><th class="ruf">Rufzeichen</th><th class="land">Land</th><th title="Feld der Station (Maidenhead-Locator). Klick öffnet es auf der Karte.">Feld</th><th title="Ungefähre Entfernung von deinem Feld zum Feld der Station. Leer, solange die Station ihr Feld nicht gesendet hat.">≈ km</th><th>Zuletzt gehört auf (UTC)</th></tr></thead><tbody></tbody></table></div>
   <p class="hint">Alles, was du in den letzten 24 Stunden gehört hast. Das Funkgerät hört immer nur ein Band auf einmal, deshalb füllt sich die Liste beim Bandwechsel. Klick auf ein Band wechselt dorthin, ✓ heißt: QSO im Log.</p>
 </section>
     </div>
@@ -792,8 +797,6 @@ Senden gestoppt: Das FTX-1 meldet zu hohes SWR. => Transmission stopped: the FTX
 Das FTX-1 meldet zu hohes SWR. Prüfe Antenne, Kabel und Tuner, bevor du wieder sendest. => The FTX-1 reports a high SWR. Check antenna, cable and tuner before transmitting again.
 Empfang beendet. => Receiving stopped.
 Senden ist nicht mehr freigegeben. => Transmitting is no longer enabled.
-Die Uhr dieses Computers geht gegenüber den Stationen etwa {} s vor. => This computer's clock is about {} s ahead of the stations.
-Die Uhr dieses Computers geht gegenüber den Stationen etwa {} s nach. => This computer's clock is about {} s behind the stations.
 Uhr ausgeglichen ({}) => Clock corrected ({})
 Gilt bis zum Neuladen der Seite => Applies until the page is reloaded
 Hier senden auch {}-Stationen, diese App kann sie nicht lesen => {} stations also transmit here, this app cannot read them
@@ -1082,6 +1085,12 @@ Abweichung von UTC unbekannt, kein Internet => Offset from UTC unknown, no inter
 Gemessen um {} UTC. Die App rechnet die Abweichung heraus. => Measured at {} UTC. The app corrects for the offset.
 Gemessen um {} UTC. So wenig stört nicht, die App rechnet erst ab etwa 0,1 s etwas heraus. => Measured at {} UTC. An offset this small does no harm; the app only corrects from about 0.1 s.
 Ungefähre Entfernung von deinem Feld zum Feld der Station. Leer, solange die Station ihr Feld nicht gesendet hat. => Approximate distance from your grid to the station's grid. Empty until the station has sent its grid.
+Feld => Grid
+Feld der Station (Maidenhead-Locator). Klick öffnet es auf der Karte. => Grid square of the station (Maidenhead locator). Click to open it on the map.
+Feld {r} auf der Karte öffnen. Die Station ist irgendwo in diesem Gebiet, die Markierung ist nur die Mitte. => Open grid square {r} on the map. The station is somewhere in this area, the marker is only the centre.
+Laut Stationen etwa {} s vor => Stations suggest about {} s fast
+Laut Stationen etwa {} s nach => Stations suggest about {} s slow
+So weit geht die Uhr dieses Computers gegenüber den empfangenen Stationen falsch. => This is how far this computer's clock is off compared with the received stations.
 Tempo => Speed
 QSO ins Log => Log QSO
 zuletzt {} UTC => last {} UTC
@@ -1709,10 +1718,10 @@ function onFrame(h,t0){if(!M)return;const u=M.unpack(h.bits,h.type);if(!u)return
   addRow(m);if(m.done)finished(m)}
 const txtOf=m=>(m.part?'… ':'')+(m.head+m.body).trimEnd()+(m.done?m.own||m.ok!==false?'':'  (Prüfsumme falsch)':' …');
 const chat=[],unread=new Map();
-function addRow(m){if(!m.tr){m.tr=mk('tr');m.b=mk('button',{onclick:()=>{const c=m.own?m.to:strip(m.de);if(c&&c!=='....'&&(c[0]!=='@'))setTo(c)}});chat.push(m);if(chat.length>500)chat.shift();m.dB=mk('td',{className:m.own?'tx':''});m.hz=mk('td');m.la=mk('td',{className:'land'});m.sp=mk('small',{className:m.mode==='normal'?'':'x',textContent:SPEED[m.mode]});
-    m.tr.append(mk('td',{textContent:utc(m.t0,1)}),m.dB,m.hz,m.la,mk('td',{},m.sp),mk('td',{},m.b));const T=$('ftRows').tBodies[0];T.prepend(m.tr);while(T.rows.length>200)T.lastChild.remove()}
+function addRow(m){if(!m.tr){m.tr=mk('tr');m.b=mk('button',{onclick:()=>{const c=m.own?m.to:strip(m.de);if(c&&c!=='....'&&(c[0]!=='@'))setTo(c)}});chat.push(m);if(chat.length>500)chat.shift();m.dB=mk('td',{className:m.own?'tx':''});m.hz=mk('td');m.la=mk('td',{className:'land'});m.fe=mk('td');m.sp=mk('small',{className:m.mode==='normal'?'':'x',textContent:SPEED[m.mode]});
+    m.tr.append(mk('td',{textContent:utc(m.t0,1)}),m.dB,m.hz,m.la,m.fe,mk('td',{},m.sp),mk('td',{},m.b));const T=$('ftRows').tBodies[0];T.prepend(m.tr);while(T.rows.length>200)T.lastChild.remove()}
   const mine=!!me.call&&m.to===me.call||!m.own&&groupHit(m.to),call=m.own?m.to:strip(m.de);m.tr.className=(m.own?'own ':mine?'mine ':m.kind==='cq'?'cq ':m.kind==='hb'||m.id===29?'hb ':'');
-  m.dB.textContent=m.own?'TX':m.snr;m.hz.textContent=Math.round(m.f);m.la.textContent=landTxt(call);m.la.title=land(call)?landName(land(call)):'';m.b.textContent=txtOf(m);m.b.disabled=!call||call==='....'||call[0]==='@';m.call=call;m.tr.classList.toggle('sel',!!ft.dx&&call===ft.dx);drawChat(true)}
+  m.dB.textContent=m.own?'TX':m.snr;m.hz.textContent=Math.round(m.f);m.la.textContent=landTxt(call);m.la.title=land(call)?landName(land(call)):'';feldZeile(m.fe,'',!m.own&&m.grid||heard.get(call)?.grid||'','');m.b.textContent=txtOf(m);m.b.disabled=!call||call==='....'||call[0]==='@';m.call=call;m.tr.classList.toggle('sel',!!ft.dx&&call===ft.dx);drawChat(true)}
 
 /* --- Verkehr mit Gegenstationen: Log und automatische Antworten --- */
 let rep=null;const words=t=>t.toUpperCase().split(/[\s,;]+/).filter(Boolean),groupHit=to=>!!to&&to[0]==='@'&&words($('jsGrp').value).includes(to);
@@ -1829,7 +1838,7 @@ async function utcSync(auto){if(utcJob)return;utcJob=true;const B=$('utcGo');B.d
   finally{utcJob=false;B.disabled=false}}
 $('utcGo').onclick=()=>utcSync(false);$('utcGo').title=LOKAL?'Fragt die genaue Uhrzeit bei time.akamai.com ab und gleicht die Uhr der App aus.':'Vergleicht die Uhr dieses Computers mit der Uhrzeit des Webservers und gleicht die Uhr der App aus.';
 /* md: mittlerer Zeitversatz der empfangenen Stationen in s, oder null. Positiv heißt: Diese Uhr geht vor. */
-function clkWarn(md){dtNow=md||0;$('clkFix').hidden=md===null;$('ftClock').textContent=md===null?'':`Die Uhr dieses Computers geht gegenüber den Stationen etwa ${Math.abs(md).toFixed(1).replace('.',',')} s ${md>0?'vor':'nach'}.`}
+function clkWarn(md){dtNow=md||0;$('clkFix').hidden=md===null;$('clkInfo').hidden=md!==null;$('ftClock').textContent=md===null?'':`Laut Stationen etwa ${Math.abs(md).toFixed(1).replace('.',',')} s ${md>0?'vor':'nach'}`;$('ftClock').title=md===null?'':'So weit geht die Uhr dieses Computers gegenüber den empfangenen Stationen falsch.'}
 $('clkFix').onclick=()=>{nachSt=true;setClk(Math.round(clkOff-dtNow*1000));clkWarn(null);zeigUhr('Uhr ausgeglichen ('+sek(clkWant??clkOff)+')','Gilt bis zum Neuladen der Seite',true)};
 /* Weicht die Computeruhr plötzlich von der laufenden Zeit ab, wurde sie gestellt oder der Computer hat geschlafen. Der alte Ausgleich gilt dann nicht mehr. */
 setInterval(()=>{const u=Date.now()-performance.now(),an=$('utcAuto').checked;if(Math.abs(u-uhrStand)>250){uhrStand=u;if(an){nachSt=false;utcNext=0}}
@@ -1842,13 +1851,23 @@ function full(){const to=$('jsTo').value.trim().toUpperCase(),t=$('jsText').valu
 function estimate(){let t='';const x=full();if(x&&M&&me.call){try{const n=M.build(me.call,me.grid,x,ft.mode).length,s=n*C.MODES[ft.mode].P;t=`Sendezeit etwa ${s<90?s+' Sekunden':komma(s/60,1)+' Minuten'} (${n} ${n===1?'Durchgang':'Durchgänge'})`}catch(e){t=e.message}}$('jsEst').textContent=t}
 /* Entfernung zwischen den Mitten zweier Felder, deshalb nur ungefähr */
 const ctr=g=>/^[A-R]{2}\d\d$/.test(g||'')?[(g.charCodeAt(1)-65)*10-90+ +g[3]+.5,(g.charCodeAt(0)-65)*20-180+g[2]*2+1]:null;
+/* ---------- Feld auf der Karte ----------
+   Macht aus einem Feld wie JO62 einen Link zu OpenStreetMap. Erst der Klick ruft die fremde Seite auf, übergeben wird nur die Lage des Feldes.
+   Ein Feld ist 2 Grad breit und 1 Grad hoch. Die Karte zeigt es ganz, die Markierung sitzt in der Mitte. ctr() kommt aus der App. */
+function feldLink(g){const m=ctr(g);if(!m)return g||'';const[b,l]=m;
+  return mk('a',{className:'feld raw',textContent:g,target:'_blank',rel:'noopener noreferrer',href:`https://www.openstreetmap.org/?minlon=${l-1}&minlat=${b-.5}&maxlon=${l+1}&maxlat=${b+.5}&mlat=${b}&mlon=${l}`,
+    title:`Feld ${g} auf der Karte öffnen. Die Station ist irgendwo in diesem Gebiet, die Markierung ist nur die Mitte.`})}
+/* Zeile mit einem Feld darin. Neu aufgebaut wird sie nur bei einer Änderung, sonst ginge ein Klick ins Leere. */
+function feldZeile(el,vor,g,nach){const k=[vor,g,nach].join('|');if(el.feldZeile===k)return;el.feldZeile=k;
+  el.replaceChildren(...[vor&&vor+(g?'  ':''),feldLink(g),nach&&'  '+nach].filter(Boolean))}
 function kmTxt(g){const a=ctr(me.grid),b=ctr(g);if(!a||!b)return'';const r=Math.PI/180,h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2,d=12742*Math.asin(Math.min(1,Math.sqrt(h))),s=d<1000?10:100;return d<100?'< 100':String(Math.round(d/s)*s)}
 const distTxt=g=>{const k=kmTxt(g);return!k?'':k==='< 100'?'unter 100 km':'ca. '+(+k).toLocaleString('de-DE')+' km'};
 const ago=t=>{const m=Math.floor((clk()-t)/60000);return m<1?'gerade eben':m<60?'vor '+m+' min':'vor '+Math.floor(m/60)+' h'};
 function drawHeard(){const L=[...heard.entries()].reverse(),B=$('jsHeard'),y=B.scrollTop;$('jsHeardN').textContent=L.length;$('jsCalls').replaceChildren(...L.map(([c])=>mk('option',{value:c})));
-  const foc=B.contains(document.activeElement)?document.activeElement.dataset.c:'';
-  B.replaceChildren(...L.slice(0,100).map(([c,h])=>{const n=unread.get(c),b=mk('button',{type:'button',title:'zuletzt '+utc(h.t)+' UTC',onclick:()=>setTo(c)},mk('span',{textContent:landTxt(c)+'  '+c}),mk('span',{textContent:h.snr+' dB'}),mk('small',{textContent:[h.grid,distTxt(h.grid),ago(h.t),SPEED[h.mode]].filter(Boolean).join(' · ')}),n?mk('span',{className:'new',textContent:n+' neu'}):'');b.dataset.c=c;b.setAttribute('aria-pressed',c===ft.dx);return b}));
-  if(!L.length)B.append(mk('p',{className:'hint',textContent:'Hier erscheint, wen du hörst.'}));B.scrollTop=y;if(foc)[...B.children].find(b=>b.dataset.c===foc)?.focus()}
+  const akt=B.contains(document.activeElement)?document.activeElement:null,foc=akt?.dataset.c,art=akt?.tagName;
+  /* Das Feld ist ein eigener Link und liegt über dem Knopf, der das Gespräch öffnet. */
+  B.replaceChildren(...L.slice(0,100).map(([c,h])=>{const n=unread.get(c),fl=ctr(h.grid)?feldLink(h.grid):null,b=mk('button',{type:'button',className:fl?'mitfeld':'',title:'zuletzt '+utc(h.t)+' UTC',onclick:()=>setTo(c)},mk('span',{textContent:landTxt(c)+'  '+c}),mk('span',{textContent:h.snr+' dB'}),mk('small',{textContent:(fl?'· ':'')+[fl?'':h.grid,distTxt(h.grid),ago(h.t),SPEED[h.mode]].filter(Boolean).join(' · ')}),n?mk('span',{className:'new',textContent:n+' neu'}):'');b.dataset.c=c;b.setAttribute('aria-pressed',c===ft.dx);if(fl)fl.dataset.c=c;return mk('div',{className:'sta'},b,...(fl?[fl]:[]))}));
+  if(!L.length)B.append(mk('p',{className:'hint',textContent:'Hier erscheint, wen du hörst.'}));B.scrollTop=y;if(foc)[...B.querySelectorAll('[data-c]')].find(b=>b.dataset.c===foc&&b.tagName===art)?.focus()}
 setInterval(drawHeard,30000);
 /* Verlauf: mit gewählter Station alles von ihr und an sie, sonst alles von mir und an mich. Heartbeats bleiben draußen. */
 function drawChat(live){const B=$('jsChat'),dx=ft.dx,end=!live||B.scrollHeight-B.scrollTop-B.clientHeight<40,y=B.scrollTop,mine=m=>!!me.call&&m.to===me.call;
@@ -1864,13 +1883,13 @@ function zones(){const d=link?freq(0):$('ftBand').value*1000,s=link?sense():1,g=
   if(s&&d&&o){const j=o[1]*1000;seg(j+500,j+1000,'hb','Heartbeat','Lebenszeichen, meist 500 bis 1000 Hz');seg(j+1000,j+2500,'js','JS8-Gespräche','CQ und Gespräche, meist 1000 bis 2500 Hz');line(j+500);line(j+2500);
     for(const[n,L]of OTHER)for(const k of L)seg(k*1000+200,k*1000+3000,'ot',n,'Hier senden auch '+n+'-Stationen, diese App kann sie nicht lesen')}
   $('wfUse').replaceChildren(...U);$('wfZone').replaceChildren(...Z)}
-function drawFt(){zones();$('jsCmds').classList.toggle('none',!ft.dx||ft.dx[0]==='@');const tx=keyed==='ft8',h=heard.get(ft.dx),b=bw(ft.mode);$('ftDx').textContent=ft.dx?[landTxt(ft.dx),ft.dx,h&&h.grid,h&&distTxt(h.grid),h?h.snr+' dB':''].filter(Boolean).join('  '):'';
+function drawFt(){zones();$('jsCmds').classList.toggle('none',!ft.dx||ft.dx[0]==='@');const tx=keyed==='ft8',h=heard.get(ft.dx),b=bw(ft.mode);feldZeile($('ftDx'),ft.dx?[landTxt(ft.dx),ft.dx].filter(Boolean).join('  '):'',ft.dx&&h?h.grid:'',ft.dx&&h?[distTxt(h.grid),h.snr+' dB'].filter(Boolean).join('  '):'');
   $('ftNext').textContent=ft.on?(tx?`Sendet Teil ${ft.i+1} von ${ft.q.length}: `:ft.i?`Weiter mit Teil ${ft.i+1} von ${ft.q.length}: `:'Startet im nächsten Durchgang: ')+ft.text:'';$('ftInfo').textContent=ft.info;
   $('ftNext').classList.toggle('live',tx);$('ftStop').disabled=!ft.on&&!rep;$('ftTxf').value!==''+ft.txf&&document.activeElement!==$('ftTxf')&&($('ftTxf').value=ft.txf);
   for(const e of document.querySelectorAll('#jsCmds button'))e.disabled=ft.on||!ft.dx||ft.dx[0]==='@';for(const i of['ftCq','jsHb','jsSend'])$(i).disabled=ft.on||sw.on;$('jsMode').disabled=ft.on;$('jsLog').disabled=!ft.dx||ft.dx[0]==='@';
   $('ftRig').textContent=link&&freq(0)?`${rigName}: ${fmt(freq(0))} ${MODES[mode(0)]||''}`+(rigGood()?'':`, wird vor dem Senden auf ${fmt(wantHz())} DATA-U gestellt`):'';
   $('armF').checked=$('arm').checked;$('armF').disabled=!link;const x=$('wfTx'),f=ft.on?ft.f:ft.txf;x.style.left=(sense()<0?1-(f+b)/WF_MAX:f/WF_MAX)*100+'%';x.style.width=b/WF_MAX*100+'%'}
-function drawLog(){$('ftLog').replaceChildren(...qsos.slice(0,50).map(q=>mk('div',{textContent:`${new Date(q.t1).toISOString().slice(0,10)} ${utc(q.t1)}  ${landTxt(q.call)} ${q.call} ${q.grid||''}  ${q.rs}/${q.rr}`})));$('ftAdif').disabled=!qsos.length;$('ftCount').textContent=qsos.length}
+function drawLog(){$('ftLog').replaceChildren(...qsos.slice(0,50).map(q=>mk('div',{},`${new Date(q.t1).toISOString().slice(0,10)} ${utc(q.t1)}  ${landTxt(q.call)} ${q.call} `,feldLink(q.grid),`  ${q.rs}/${q.rr}`)));$('ftAdif').disabled=!qsos.length;$('ftCount').textContent=qsos.length}
 const bandOf=f=>{const m=f/1e6;return[[1.8,2,'160m'],[3.5,4,'80m'],[5,5.5,'60m'],[7,7.3,'40m'],[10,10.2,'30m'],[14,14.4,'20m'],[18,18.2,'17m'],[21,21.5,'15m'],[24.8,25,'12m'],[28,29.7,'10m'],[50,54,'6m'],[70,71,'4m'],[144,148,'2m'],[420,450,'70cm']].find(b=>m>=b[0]&&m<=b[1])?.[2]||''};
 $('ftAdif').onclick=()=>{const f=(k,v)=>v?`<${k}:${String(v).length}>${v} `:'',D=t=>new Date(t).toISOString().slice(0,10).replace(/-/g,''),Z=t=>new Date(t).toISOString().slice(11,19).replace(/:/g,'');
   const s='JS8 im Browser\n<EOH>\n'+qsos.map(q=>f('CALL',q.call)+f('GRIDSQUARE',q.grid)+f('MODE','MFSK')+f('SUBMODE','JS8')+f('RST_SENT',q.rs)+f('RST_RCVD',q.rr)+f('QSO_DATE',D(q.t0))+f('TIME_ON',Z(q.t0))+f('QSO_DATE_OFF',D(q.t1))+f('TIME_OFF',Z(q.t1))+f('BAND',bandOf(q.f))+f('FREQ',(q.f/1e6).toFixed(6))+f('STATION_CALLSIGN',q.my)+f('MY_GRIDSQUARE',q.mg)+'<EOR>').join('\n')+'\n';
@@ -1962,10 +1981,10 @@ function zeigBaender(sofort){const T=$('bdRows');if(!sofort&&(T.matches(':hover'
   const q=$('bdSuche').value.trim().toUpperCase(),w=$('bdBand').value,jetzt=clk(),anzahl={};for(const e of gehoert.values())for(const b in e.b)anzahl[b]=(anzahl[b]||0)+1;
   if(document.activeElement!==$('bdBand')){const L=Object.keys(anzahl).sort((a,b)=>bandRang(a)-bandRang(b));if(w&&!anzahl[w])L.push(w);$('bdBand').replaceChildren(mk('option',{value:'',textContent:'alle Bänder'}),...L.map(b=>mk('option',{value:b,textContent:`${b} (${anzahl[b]||0})`})));$('bdBand').value=w}
   const L=[...gehoert].reverse().filter(([c,e])=>c.includes(q)&&(!w||e.b[w])),log=new Set(qsos.map(x=>x.call+' '+bandOf(x.f)));
-  $('bdRows').tBodies[0].replaceChildren(...L.slice(0,150).map(([c,e])=>mk('tr',{},mk('td',{className:'ruf raw',textContent:c}),mk('td',{className:'land',textContent:landTxt(c),title:land(c)?landName(land(c)):''}),mk('td',{className:'km',textContent:kmTxt(e.g),title:e.g}),
+  $('bdRows').tBodies[0].replaceChildren(...L.slice(0,150).map(([c,e])=>mk('tr',{},mk('td',{className:'ruf raw',textContent:c}),mk('td',{className:'land',textContent:landTxt(c),title:land(c)?landName(land(c)):''}),mk('td',{},feldLink(e.g)),mk('td',{className:'km',textContent:kmTxt(e.g),title:e.g}),
     mk('td',{},...Object.keys(e.b).sort((a,b)=>bandRang(a)-bandRang(b)).map(b=>{const[t,snr]=e.b[b],qso=log.has(c+' '+b.replace(' ','')),ziel=DIAL.find(x=>x[0]===b),da=b===bandNow;
       return mk('button',{type:'button',className:(da?'da ':'')+(jetzt-t>36e5?'alt':''),disabled:!ziel||da||sw.on,textContent:`${b} ${utc(t)}${qso?' ✓':''}`,title:`${String(snr).replace('-','−')} dB`+(qso?', QSO im Log':'')+(da?', dieses Band ist eingestellt':ziel?'. Klick wechselt auf '+b:''),onclick:()=>{if(sw.on)return;$('ftBand').value=ziel[1];tuneBand()}})})))),
-    ...(L.length?[]:[mk('tr',{},mk('td',{colSpan:4,className:'leer',textContent:gehoert.size?'In den letzten 24 Stunden nicht gehört.':'Noch keine Station gehört.'}))]));
+    ...(L.length?[]:[mk('tr',{},mk('td',{colSpan:5,className:'leer',textContent:gehoert.size?'In den letzten 24 Stunden nicht gehört.':'Noch keine Station gehört.'}))]));
   $('bdPsk').disabled=!RUFZ.test(q)}
 $('bdSuche').oninput=$('bdBand').onchange=()=>zeigBaender(true);$('bdRows').onmouseleave=()=>zeigBaender();
 setInterval(()=>{if(baenderNeu){sichereBaender();zeigBaender()}},3000);addEventListener('pagehide',()=>{if(baenderNeu)sichereBaender()});
@@ -2038,8 +2057,8 @@ function gehoertVon(j){const b=String(j.b).replace(/^(\d+)(c?m)$/,'$1 $2'),c=Str
 function zeigHoerer(){const an=$('hmLive').checked,L=[...hoerer.values()].filter(e=>e.ruf===me.call&&clk()-e.t<TAG).sort((a,b)=>b.t-a.t).map(e=>({...e,r:e.c.replace(/[-_.].*$/,'')})),H=L.filter(e=>clk()-e.t<36e5),km=e=>+kmTxt(e.g)||(kmTxt(e.g)?50:-1),W=H.reduce((a,e)=>!a||km(e)>km(a)?e:a,null),n=new Set(H.map(e=>e.c)).size;
   if(!an)$('hmInfo').textContent=netz.ohneRuf&&!RUFZ.test(me.call)?'Trag zuerst unter „Mein Rufzeichen“ dein Rufzeichen ein.':'';else if(netz.da)$('hmInfo').textContent=n?(n===1?'In der letzten Stunde hat dich 1 Station gehört.':`In der letzten Stunde haben dich ${n} Stationen gehört.`)+(km(W)>0?` Am weitesten: ${W.c}, ${kmTxt(W.g)} km, auf ${W.b}.`:''):'Noch keine Meldung. Nach deiner Sendung dauert es meist ein bis fünf Minuten.';
   const g=[me.call,me.grid,L.length,L[0]?.t,H.length].join();if(g===zeigHoerer.g)return;zeigHoerer.g=g;
-  $('hmRows').tBodies[0].replaceChildren(...L.slice(0,200).map(e=>mk('tr',{className:clk()-e.t>36e5?'alt':''},mk('td',{className:'ruf raw',textContent:e.c}),mk('td',{className:'land',textContent:landTxt(e.r),title:land(e.r)?landName(land(e.r)):''}),mk('td',{className:'km',textContent:kmTxt(e.g),title:e.g}),mk('td',{textContent:e.b}),mk('td',{textContent:e.db===null?'':String(e.db).replace('-','−')}),mk('td',{textContent:utc(e.t)}))),
-    ...(L.length?[]:[mk('tr',{},mk('td',{colSpan:6,className:'leer',textContent:'Noch hat dich niemand gemeldet.'}))]))}
+  $('hmRows').tBodies[0].replaceChildren(...L.slice(0,200).map(e=>mk('tr',{className:clk()-e.t>36e5?'alt':''},mk('td',{className:'ruf raw',textContent:e.c}),mk('td',{className:'land',textContent:landTxt(e.r),title:land(e.r)?landName(land(e.r)):''}),mk('td',{},feldLink(e.g)),mk('td',{className:'km',textContent:kmTxt(e.g),title:e.g}),mk('td',{textContent:e.b}),mk('td',{textContent:e.db===null?'':String(e.db).replace('-','−')}),mk('td',{textContent:utc(e.t)}))),
+    ...(L.length?[]:[mk('tr',{},mk('td',{colSpan:7,className:'leer',textContent:'Noch hat dich niemand gemeldet.'}))]))}
 $('hmLive').onchange=()=>{const an=$('hmLive').checked,ok=!an||RUFZ.test(me.call);if(!ok)$('hmLive').checked=false;store(merk('hm'),an&&ok);netz.ohneRuf=!ok;netzNeu();zeigHoerer()};
 /* Neues Rufzeichen: erst umziehen, wenn die Eingabe fertig ist, nicht bei jedem Buchstaben. */
 $('myCall').addEventListener('change',()=>{if($('hmLive').checked&&me.call!==netz.ruf)netzNeu();zeigHoerer()});

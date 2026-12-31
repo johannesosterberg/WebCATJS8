@@ -14,7 +14,7 @@ Das Bild zeigt Beispieldaten mit einem nachgebildeten Funkgerät.
 
 ## Was es kann
 
-- **Drei Spalten:** alles auf dem Band, das Gespräch und die gehörten Stationen mit Land, Feld und Entfernung
+- **Drei Spalten:** alles auf dem Band, das Gespräch und die gehörten Stationen mit Land, Feld und Entfernung. Ein Klick auf das Feld zeigt es auf der Karte.
 - **Wasserfall mit Rufzeichen:** Sie stehen direkt über ihrer Spur und bleiben zehn Minuten lang blass stehen, ein Klick öffnet das Gespräch. FT8 und FT4 werden erkannt und markiert, damit klar ist, warum dort nichts gelesen wird.
 - **Vier Geschwindigkeiten**, alle gleichzeitig im Empfang
 - **Antworten schwacher Stationen:** Kurze Antworten von Stationen, mit denen du schreibst, liest der Decoder rund 4 dB schwächer als andere Signale (gemessen mit künstlichen Signalen).
@@ -40,6 +40,7 @@ GitHub liefert nur die Seite aus, danach läuft alles auf deinem Computer. Logbu
 
 - **Uhrzeit:** siehe nächster Abschnitt.
 - **Feld per Standort ermitteln:** Dann fragt der Browser seinen Standortdienst.
+- **Klick auf ein Feld wie JO62:** öffnet OpenStreetMap in einem neuen Tab. Übertragen wird die Lage dieses Feldes.
 - **„Live von PSK Reporter“:** Beide Haken sind anfangs aus. „Was ist auf den Bändern los?“ überträgt dein Feld an `mqtt.pskreporter.info`, „Wer hört mich?“ dein Rufzeichen.
 
 ### Die Uhr muss stimmen
@@ -48,7 +49,7 @@ JS8 sendet und empfängt in einem festen Takt nach UTC. Geht die Uhr des Compute
 
 - **Automatisch:** Die App fragt beim Öffnen, beim Empfang danach stündlich und nach dem Ruhezustand nach der genauen Uhrzeit. Neben dem Band steht, um wie viel die Uhr deines Computers abweicht. Abschalten kannst du das unter „Weitere Einstellungen“.
 - **Wo sie fragt:** Die Online-Fassung ruft dafür nur ihre eigene Seite bei GitHub ein paarmal ab. Vom eigenen Computer gestartet fragt sie `time.akamai.com`. Akamai sieht dabei wie jeder Webserver deine IP-Adresse.
-- **Ohne Internet:** Weichen die empfangenen Stationen im Mittel mehr als 0,7 Sekunden ab, erscheint „Uhr ausgleichen“. Dann richtet sich die App nach ihnen.
+- **Ohne Internet:** Weichen die empfangenen Stationen im Mittel mehr als 0,7 Sekunden ab, erscheint neben der Uhrzeit „Uhr ausgleichen“. Dann richtet sich die App nach ihnen.
 
 Der Ausgleich gilt nur in der App und nur bis zum Neuladen der Seite. Die Uhr des Computers bleibt, wie sie ist.
 

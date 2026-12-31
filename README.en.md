@@ -14,7 +14,7 @@ The picture shows sample data with a simulated radio.
 
 ## What it does
 
-- **Three columns:** everything on the band, the conversation, and the stations heard with country, grid and distance
+- **Three columns:** everything on the band, the conversation, and the stations heard with country, grid and distance. Click the grid square to see it on the map.
 - **Waterfall with callsigns:** they appear right above their trace and stay there in a paler shade for ten minutes, a click opens the conversation. FT8 and FT4 are recognised and marked, so you can see why nothing is read there.
 - **Four speeds**, all received at the same time
 - **Replies from weak stations:** short replies from stations you are talking to are read about 4 dB weaker than other signals (measured with synthetic signals).
@@ -40,6 +40,7 @@ GitHub only delivers the page, everything else runs on your computer. Logbook, s
 
 - **Time:** see the next section.
 - **Finding your grid square by location:** the browser then asks its location service.
+- **Clicking a grid square such as JO62:** opens OpenStreetMap in a new tab. The position of that square is sent.
 - **“Live from PSK Reporter”:** both boxes are off at first. “What's happening on the bands?” sends your grid square to `mqtt.pskreporter.info`, “Who hears me?” sends your callsign.
 
 ### The clock has to be right
@@ -48,7 +49,7 @@ JS8 transmits and receives in a fixed rhythm based on UTC. If the computer's clo
 
 - **Automatic:** The app looks up the exact time when it opens, then hourly while receiving, and after the computer wakes from sleep. Next to the band it shows how far your computer's clock is off. You can turn this off under “More settings”.
 - **Where it asks:** The online version only requests its own page at GitHub a few times. Started from your own computer, it asks `time.akamai.com`. Like any web server, Akamai sees your IP address when it does.
-- **Without internet:** If the received stations are off by more than 0.7 seconds on average, “Correct clock” appears. The app then follows the stations.
+- **Without internet:** If the received stations are off by more than 0.7 seconds on average, “Correct clock” appears next to the time. The app then follows the stations.
 
 The correction only applies inside the app and only until you reload the page. The computer's clock stays as it is.
 

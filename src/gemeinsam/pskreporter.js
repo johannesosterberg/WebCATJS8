@@ -1,8 +1,8 @@
 /* ---------- Verbindung zu PSK Reporter ----------
    Empfangsmeldungen von Stationen aus aller Welt, live über MQTT 3.1.1 auf WebSocket, nur lesend. Verbunden wird erst, wenn ein Haken gesetzt ist, und immer nur einmal für alles:
    - „Was ist auf den Bändern los?“ abonniert die Betriebsart der App im eigenen Feld und den acht Nachbarfeldern. Übertragen wird das Feld.
-   - „Wer hört mich?“ abonniert Meldungen über das eigene Rufzeichen. Übertragen wird das Rufzeichen.
-   Nutzungsregeln: https://mqtt.pskreporter.info/ (nur Nötiges abonnieren, Programmname angeben, langsam neu verbinden, Quelle nennen). */
+   - „Wer hört mich?“ abonniert Meldungen über das eigene Rufzeichen. Übertragen wird das Rufzeichen, auch in der Kennung der Verbindung als Kontakt für den Betreiber.
+   Nutzungsregeln: https://mqtt.pskreporter.info/ (nur Nötiges abonnieren, Programmname und möglichst Rufzeichen angeben, langsam neu verbinden, Quelle nennen). */
 const NETZ='wss://mqtt.pskreporter.info:1886/mqtt',netz={ws:null,da:false,feld:'',ruf:'',seit:0,pause:5,uhr:0,zuletzt:0,daten:0,min:new Map()};
 const mqStr=s=>{const b=new TextEncoder().encode(s);return[b.length>>8,b.length&255,...b]},mqPaket=(t,b)=>{const l=[];let n=b.length;do{l.push(n>127?n&127|128:n);n>>=7}while(n);return new Uint8Array([t,...l,...b])};
 const nachbarn=g=>{const[a,b]=ctr(g),L=new Set();for(const y of[0,-1,1])for(const x of[0,-2,2])L.add(locator(Math.max(-89.5,Math.min(89.5,a+y)),(b+x+540)%360-180));return[...L]};
@@ -14,7 +14,7 @@ function netzAuf(){clearTimeout(netz.uhr);netzZu();const nb=$('nbLive').checked&
   const g=nb?me.grid:'',L=nb?nachbarn(g):[];if(g!==netz.feld){netz.min.clear();netz.seit=0}else if(Date.now()-netz.daten>FENSTER*6e3)netz.seit=0;netz.feld=g;netz.ruf=hm?me.call:'';netzText('Verbinde mit PSK Reporter …');
   const themen=[...L.map(f=>`pskr/filter/v2/+/${APP}/+/+/+/`+f+'/#'),...(hm?[`pskr/filter/v2/+/${APP}/`+me.call.replace(/\//g,'.')+'/#']:[])],nah=new Set(L);
   let ws,rest=new Uint8Array(0);try{ws=new WebSocket(NETZ,'mqtt')}catch{return netzWieder()}
-  netz.ws=ws;netz.zuletzt=Date.now();ws.binaryType='arraybuffer';ws.onopen=()=>ws.send(mqPaket(0x10,[...mqStr('MQTT'),4,2,0,60,...mqStr(PROG+'-'+Math.random().toString(36).slice(2,10))]));
+  netz.ws=ws;netz.zuletzt=Date.now();ws.binaryType='arraybuffer';ws.onopen=()=>ws.send(mqPaket(0x10,[...mqStr('MQTT'),4,2,0,60,...mqStr([PROG,...(hm?[me.call.replace(/\//g,'.')]:[]),Math.random().toString(36).slice(2,10)].join('-'))]));
   ws.onclose=()=>{if(netz.ws===ws)netzWieder()};
   ws.onmessage=e=>{if(netz.ws!==ws)return;netz.zuletzt=Date.now();const a=new Uint8Array(e.data),z=new Uint8Array(rest.length+a.length);z.set(rest);z.set(a,rest.length);rest=z;
     for(;;){let i=1,l=0,s=0,x;do{if(i>=rest.length)return;x=rest[i++];l+=(x&127)<<s;s+=7}while(x&128&&s<28);if(rest.length<i+l)return;const typ=rest[0]>>4,qos=rest[0]>>1&3,p=rest.subarray(i,i+l);rest=rest.slice(i+l);

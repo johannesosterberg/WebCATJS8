@@ -24,7 +24,7 @@
 --s-dunkel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4' width='19' height='13.5' rx='2'/%3E%3Cpath d='M8.5 21h7'/%3E%3Cpath d='M15 12.200A3.7 3.7 0 0 1 10.600 7.200 3.7 3.7 0 1 0 15 12.200z' fill='%23000' stroke='none'/%3E%3C/svg%3E");
 --s-hell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4' width='19' height='13.5' rx='2'/%3E%3Ccircle cx='12' cy='10.75' r='1.9' fill='%23000' stroke='none'/%3E%3Cpath d='M8.5 21h7'/%3E%3Cpath d='M12 6.800v.3M12 14.400v.3M8 10.750h.3M15.7 10.750h.3' stroke-width='1.6'/%3E%3C/svg%3E");
 --s-antwort:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l-5.5 5.5L9 16M3.5 10.5H14a6.5 6.5 0 0 1 6.5 6.5v2'/%3E%3C/svg%3E");}
-:is(#earGo,#dimGo,#connect,#swGo,#svManGo,#wfGo,#ftStop,#jsSend,#txGo,#ftCq,#jsHb,#ftHelpGo,#ftSet,#guideGo,#ftAdif,#swCsv,#edSave,.sy-laden,#ftOutGo,#qBack,#qSsb,#qTalk,#qFt,#tabFt,#tabSw,#qSstv,#edOpen,#clkFix,#utcGo,#jsLog,#logGo,#edClear,#edNoIn,.sy-weg,.sy-back,.sy-sun,.sy-cw,.sy-antwort)::before{content:"";display:inline-block;width:18px;height:18px;margin:-3px 8px -3px 0;vertical-align:-1px;background:currentColor;-webkit-mask:var(--s) center/contain no-repeat;mask:var(--s) center/contain no-repeat}
+:is(#earGo,#dimGo,#connect,#swGo,#svManGo,#wfGo,#ftStop,#jsSend,#txGo,#ftCq,#jsHb,#ftHelpGo,#ftSet,#guideGo,#ftAdif,#swCsv,#edSave,.sy-laden,#ftOutGo,#qBack,#qSsb,#qTalk,#qFt,#tabFt,#tabSw,#qSstv,#edOpen,#clkFix,#utcGo,#jsLog,#logGo,#edClear,#edNoIn,.sy-weg,.sy-suche,.sy-back,.sy-sun,.sy-cw,.sy-antwort)::before{content:"";display:inline-block;width:18px;height:18px;margin:-3px 8px -3px 0;vertical-align:-1px;background:currentColor;-webkit-mask:var(--s) center/contain no-repeat;mask:var(--s) center/contain no-repeat}
 #earGo{--s:var(--s-stumm)}
 #earGo[aria-pressed=true]{--s:var(--s-ton)}
 #dimGo{--s:var(--s-dunkel)}
@@ -37,7 +37,7 @@
 :is(#ftHelpGo,#ftSet){--s:var(--s-regler)}
 #guideGo{--s:var(--s-buch)}
 :is(#ftAdif,#swCsv,#edSave,.sy-laden){--s:var(--s-laden)}
-#ftOutGo{--s:var(--s-suche)}
+#ftOutGo,.sy-suche{--s:var(--s-suche)}
 #qBack,.sy-back{--s:var(--s-zurueck)}
 :is(#qSsb,#qTalk){--s:var(--s-mikro)}
 :is(#qFt,#tabFt){--s:var(--s-daten)}

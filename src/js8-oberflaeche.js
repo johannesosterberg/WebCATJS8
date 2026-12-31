@@ -48,7 +48,7 @@ let bandNow='',bandT=0,runs={},heard=new Map(),msgs=[],seen=new Map(),dts=new Ma
 /* Neues Band: Sendefreigabe zurücknehmen, sie muss bewusst neu gesetzt werden. Die SWR-Messung wechselt selbst und stellt zurück. */
 function bandDisarm(){if(sw.on||!$('arm').checked)return;disarm();$('armF').checked=$('armS').checked=false;const t='Band gewechselt. Setze „Senden freigeben“ neu, wenn du hier senden willst.';say(t);swSay(t);draw()}
 function checkBand(now){if(link&&!freq(0))return;const hz=dialHz(),b=bandOf(hz).replace(/(\d)(c?m)$/,'$1 $2')||(hz/1e6).toFixed(1).replace('.',',')+' MHz';if(b===bandNow)return;
-  const first=!bandNow;bandNow=b;$('ftRowsBand').textContent='('+b+')';const o=DIAL.find(x=>x[0]===b);if(o)$('ftBand').value=o[1];loadLvl();if(first)return;
+  const first=!bandNow;bandNow=b;$('ftRowsBand').textContent='('+b+')';const o=DIAL.find(x=>x[0]===b);if(o)$('ftBand').value=o[1];loadLvl();zeigBaender(true);zeigBetrieb();if(first)return;
   bandT=now;heard.clear();dts.clear();msgs=[];chat.length=0;unread.clear();conv.clear();for(const t of [...$('ftRows').tBodies])t.replaceChildren();setTo('');view=null;drawView();if(ft.on||rep)stopFt('Band gewechselt, Senden gestoppt.');bandDisarm()}
 function onDec(e){const m=e.data;if(!wf||m.t0<bandT)return; // Durchgänge vom vorigen Band verwerfen
   if(m.hit){const h=m.hit,k=[h.mode,m.t0,h.bits.join(''),Math.round(h.f/20)].join();for(const d of[-1,0,1])if(seen.has([h.mode,m.t0,h.bits.join(''),Math.round(h.f/20)+d].join()))return;seen.set(k,1);if(seen.size>800)seen.delete(seen.keys().next().value);
@@ -56,13 +56,15 @@ function onDec(e){const m=e.data;if(!wf||m.t0<bandT)return; // Durchgänge vom v
   if(m.run===2&&m.mode==='normal'){const n=[...seen.keys()].filter(k=>k.startsWith('normal,'+m.t0+',')).length;view={...m.view,t0:m.t0,wf};$('ftStat').title=`${n} Rahmen in ${(m.done/1000).toFixed(1).replace('.',',')} s dekodiert`;drawView();
     const s=[...dts.values()].filter(x=>clk()-x.t<900000).map(x=>x.dt).sort((a,b)=>a-b),md=s[s.length>>1];clkWarn(s.length>=3&&Math.abs(md)>.7?md:null)}}
 
-/* --- Was ist zu hören? --- view: Ergebnis von C.survey für den letzten Durchgang. Rufzeichen stehen über ihrer Spur, darunter in Worten, warum etwas nicht gelesen wird. */
+/* --- Was ist zu hören? --- view: Ergebnis von C.survey für den letzten Durchgang. Rufzeichen stehen über ihrer Spur, darunter in Worten, warum etwas nicht gelesen wird.
+   Wer gerade schweigt, bleibt zehn Minuten lang blass stehen: Bei JS8 vergeht zwischen zwei Sendungen oft viel Zeit. */
 let view=null,quiet=false;
 function drawView(){const B=$('wfSig'),now=clk(),w=B.clientWidth||1024,L=[],names=new Set(),ok=view&&view.wf===wf&&now-view.t0<45000,add=(f,b,cls,t,tip,call)=>L.push({x:(sense()<0?1-(f+b/2)/WF_MAX:(f+b/2)/WF_MAX)*w,cls,t,tip,call});
-  if(wf)for(const m of msgs){if(now-m.t>2.2*per(m.mode))continue;const c=strip(m.de),call=c&&c!=='....'?c:'';if(names.has(call||m))continue;names.add(call||m);add(m.f,bw(m.mode),'js',call||'JS8',call?'Gespräch mit '+call+' öffnen':'JS8, Rufzeichen noch nicht empfangen',call)}
+  if(wf)for(const m of msgs){if(now-m.t>2.2*per(m.mode))continue;const c=strip(m.de),call=c&&c!=='....'?c:'';if(names.has(call||m))continue;names.add(call||m);add(m.f,bw(m.mode),'js'+(call&&me.call&&m.to===me.call?' me':'')+(call&&call===ft.dx?' dx':''),call||'JS8',call?'Gespräch mit '+call+' öffnen':'JS8, Rufzeichen noch nicht empfangen',call)}
   if(ok){for(const f of view.js8)add(f,50,'no','?','JS8 erkannt, aber zu schwach oder gestört zum Lesen');for(const[k,n]of[['ft8','FT8'],['ft4','FT4']])for(const f of view[k])add(f,k==='ft4'?83:50,'ot',n,n+', das kann diese App nicht lesen')}
-  /* Zwei Reihen, gelesene Stationen zuerst. Was keinen Platz findet, bleibt weg. */
-  const rows=[[],[]],put=[];for(const e of L){const n=e.t.length*7.4+12,a=Math.max(0,Math.min(w-n,e.x-n/2)),y=rows.findIndex(r=>r.every(([p,q])=>a>q+2||a+n<p-2));if(y<0)continue;rows[y].push([a,a+n]);put.push({...e,a,n,y})}
+  if(wf)for(const[c,h]of[...heard].reverse())if(!names.has(c)&&now-h.t<600000)add(h.f,bw(h.mode),'js alt'+(c===ft.dx?' dx':''),c,'Zuletzt um '+utc(h.t)+' UTC gehört, Gespräch öffnen',c);
+  /* Bis zu drei Reihen, gelesene Stationen zuerst, blasse zuletzt. Was keinen Platz findet, bleibt weg. */
+  const rows=[[],[],[]],put=[];for(const e of L){const n=e.t.length*7.4+12,a=Math.max(0,Math.min(w-n,e.x-n/2)),y=rows.findIndex(r=>r.every(([p,q])=>a>q+2||a+n<p-2));if(y<0)continue;rows[y].push([a,a+n]);put.push({...e,a,n,y})}
   const key=JSON.stringify(put);if(key!==drawView.key){drawView.key=key;B.replaceChildren(...put.map(e=>{const s=mk(e.call?'button':'span',{className:e.cls+' raw',textContent:e.t,title:e.tip});if(e.call){s.type='button';s.onclick=()=>setTo(e.call)}s.style.left=e.a+'px';s.style.width=e.n+'px';s.style.top=e.y*21+2+'px';return s}))}
   $('ftStat').textContent=why(now,ok)}
 function why(now,ok){if(!wf)return'';
@@ -88,7 +90,7 @@ function onFrame(h,t0){if(!M)return;const u=M.unpack(h.bits,h.type);if(!u)return
   if(!m.de){const q=/^([A-Z0-9/]{3,11}): ?/.exec(m.body);if(q&&M.valid(q[1])&&!m.part){m.de=q[1];m.head=m.de+': ';m.body=m.body.slice(q[0].length)}}
   if(h.type&2){m.done=true;const c=M.check(m.id,m.body);if(!m.gap&&!m.part){m.ok=c.ok;m.body=c.ok?c.text:m.body}}
   if(m.id===15&&/^\s*[A-R]{2}\d\d/.test(m.body))m.grid=m.body.trim().slice(0,4);
-  const call=strip(m.de);if(call&&call!=='....'&&call!==me.call){if(h.mode==='normal'&&Number.isFinite(h.dt))dts.set(call,{dt:h.dt,t:clk()});const o=heard.get(call)||{};heard.delete(call);heard.set(call,{snr:h.snr,f:h.f,t:t0+P,mode:h.mode,dt:h.dt,grid:m.grid||o.grid||''});if(heard.size>200)heard.delete(heard.keys().next().value);drawHeard()}
+  const call=strip(m.de);if(call&&call!=='....'&&call!==me.call){if(h.mode==='normal'&&Number.isFinite(h.dt))dts.set(call,{dt:h.dt,t:clk()});const o=heard.get(call)||{};heard.delete(call);heard.set(call,{snr:h.snr,f:h.f,t:t0+P,mode:h.mode,dt:h.dt,grid:m.grid||o.grid||''});merkBand(call,m.grid,t0+P,h.snr);if(heard.size>200)heard.delete(heard.keys().next().value);drawHeard()}
   addRow(m);if(m.done)finished(m)}
 const txtOf=m=>(m.part?'… ':'')+(m.head+m.body).trimEnd()+(m.done?m.own||m.ok!==false?'':'  (Prüfsumme falsch)':' …');
 const chat=[],unread=new Map();
@@ -190,7 +192,8 @@ function full(){const to=$('jsTo').value.trim().toUpperCase(),t=$('jsText').valu
 function estimate(){let t='';const x=full();if(x&&M&&me.call){try{const n=M.build(me.call,me.grid,x,ft.mode).length,s=n*C.MODES[ft.mode].P;t=`Sendezeit etwa ${s<90?s+' Sekunden':komma(s/60,1)+' Minuten'} (${n} ${n===1?'Durchgang':'Durchgänge'})`}catch(e){t=e.message}}$('jsEst').textContent=t}
 /* Entfernung zwischen den Mitten zweier Felder, deshalb nur ungefähr */
 const ctr=g=>/^[A-R]{2}\d\d$/.test(g||'')?[(g.charCodeAt(1)-65)*10-90+ +g[3]+.5,(g.charCodeAt(0)-65)*20-180+g[2]*2+1]:null;
-function distTxt(g){const a=ctr(me.grid),b=ctr(g);if(!a||!b)return'';const r=Math.PI/180,h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2,d=12742*Math.asin(Math.min(1,Math.sqrt(h)));return d<100?'unter 100 km':'ca. '+(Math.round(d/(d<1000?10:100))*(d<1000?10:100)).toLocaleString('de-DE')+' km'}
+function kmTxt(g){const a=ctr(me.grid),b=ctr(g);if(!a||!b)return'';const r=Math.PI/180,h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2,d=12742*Math.asin(Math.min(1,Math.sqrt(h))),s=d<1000?10:100;return d<100?'< 100':String(Math.round(d/s)*s)}
+const distTxt=g=>{const k=kmTxt(g);return!k?'':k==='< 100'?'unter 100 km':'ca. '+(+k).toLocaleString('de-DE')+' km'};
 const ago=t=>{const m=Math.floor((clk()-t)/60000);return m<1?'gerade eben':m<60?'vor '+m+' min':'vor '+Math.floor(m/60)+' h'};
 function drawHeard(){const L=[...heard.entries()].reverse(),B=$('jsHeard'),y=B.scrollTop;$('jsHeardN').textContent=L.length;$('jsCalls').replaceChildren(...L.map(([c])=>mk('option',{value:c})));
   const foc=B.contains(document.activeElement)?document.activeElement.dataset.c:'';
@@ -228,7 +231,7 @@ $('ftBand').onchange=tuneBand;
 /*@@gemeinsam/einrichten.js@@*/
 $('ftHelpGo').onclick()};S.push(()=>{$('rigSel').disabled=!!link||$('connect').disabled});
 $('ftHelpGo').onclick=()=>{const h=$('ftHelp').hidden=!$('ftHelp').hidden;$('ftHelpGo').setAttribute('aria-expanded',!h);$('ftHelpGo').classList.toggle('on',!h)};
-for(const[id,k]of[['myCall','call'],['myGrid','grid']]){$(id).value=me[k];$(id).oninput=()=>{me[k]=$(id).value.trim().toUpperCase().slice(0,k==='grid'?4:11);store('ft8me',me);estimate();if(ft.on||rep)stopFt('Eigene Daten geändert, Senden gestoppt.')};$(id).onchange=()=>$(id).value=me[k]}
+for(const[id,k]of[['myCall','call'],['myGrid','grid']]){$(id).value=me[k];$(id).oninput=()=>{me[k]=$(id).value.trim().toUpperCase().slice(0,k==='grid'?4:11);store('ft8me',me);estimate();if(k==='grid'){zeigBaender();netzFeld()}if(ft.on||rep)stopFt('Eigene Daten geändert, Senden gestoppt.')};$(id).onchange=()=>$(id).value=me[k]}
 /* Locator aus dem Standort. Gespeichert wird nur das vierstellige Feld, nicht die Koordinaten. */
 const locator=(lat,lon)=>{const x=Math.min(359.999,Math.max(0,lon+180)),y=Math.min(179.999,Math.max(0,lat+90)),L=n=>String.fromCharCode(65+n);return L(Math.floor(x/20))+L(Math.floor(y/10))+Math.floor(x%20/2)+Math.floor(y%10)};
 $('gridGo').onclick=()=>{const b=$('gridGo'),say=t=>$('gridInfo').textContent=t;if(!navigator.geolocation)return say('Dieser Browser kann den Standort nicht ermitteln.');b.disabled=true;say('Standort wird ermittelt …');
@@ -252,8 +255,15 @@ function repTick(now){if(!rep||ft.on||keyed)return;if(!$('arm').checked||!link||
 function repEnd(t){if(!rep)return;rep=null;say(t)}
 $('ftCq').onclick=()=>repeat('cq');$('jsHb').onclick=()=>repeat('hb');
 /* Weitere Einstellungen, gemerkt in js8opt */
-const OPT=['jsCqT','jsCqR','jsHbR','jsStat','jsGrp','jsNo','jsAck','jsBeep','jsNoHb','wakeOn'],opt=store('js8opt')||{};
-for(const k of OPT){const e=$(k),c=e.type==='checkbox';if(k in opt)c?e.checked=opt[k]:e.value=opt[k];e.onchange=()=>{if(k==='jsGrp')e.value=words(e.value).map(g=>'@'+g.replace(/^@+/,'')).join(' ');if(k==='jsNo')e.value=words(e.value).join(' ');opt[k]=c?e.checked:e.value;store('js8opt',opt);if(k==='jsNoHb')$('ftRows').classList.toggle('nohb',e.checked);if(/R$/.test(k))repEnd('Wiederholung beendet.')}}
+const OPT=['jsCqT','jsCqR','jsHbR','jsStat','jsGrp','jsNo','jsAck','jsBeep','jsNoHb','wakeOn','utcAuto'],opt=store('js8opt')||{};
+for(const k of OPT){const e=$(k),c=e.type==='checkbox';if(k in opt)c?e.checked=opt[k]:e.value=opt[k];e.onchange=()=>{if(k==='jsGrp')e.value=words(e.value).map(g=>'@'+g.replace(/^@+/,'')).join(' ');if(k==='jsNo')e.value=words(e.value).join(' ');opt[k]=c?e.checked:e.value;store('js8opt',opt);if(k==='utcAuto')utcNext=0;if(k==='jsNoHb')$('ftRows').classList.toggle('nohb',e.checked);if(/R$/.test(k))repEnd('Wiederholung beendet.')}}
+$('clkInfo').textContent=$('utcAuto').checked?'Abweichung von UTC wird gemessen …':'Abweichung von UTC nicht gemessen';
+/* --- Übersicht über die Bänder und wer mich hört --- Bei JS8 ist weniger los als bei FT8, deshalb zählt die letzte Stunde. */
+const FENSTER=60;
+/*@@gemeinsam/baender.js@@*/
+/*@@gemeinsam/pskreporter.js@@*/
+/*@@gemeinsam/bandbetrieb.js@@*/
+/*@@gemeinsam/wer-hoert-mich.js@@*/
 $('jsForm').onsubmit=e=>{e.preventDefault();const t=full();if(!t)return say('Schreib zuerst einen Text.');if(sendText(t)){$('jsText').value='';estimate()}};
 $('jsText').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('jsForm').requestSubmit()}};$('jsText').oninput=estimate;
 $('jsTo').oninput=()=>{pick($('jsTo').value.trim().toUpperCase());estimate();drawFt()};$('jsTo').onchange=()=>setTo(ft.dx);
@@ -269,6 +279,7 @@ leistung($('pwF'));$('mAlc').append(MTR.RM4.el);$('mPo').append(MTR.RM5.el,MTR.R
 /* --- Erklärungen zum Anklicken --- */
 const TIPS=[
  [$('wakeOn').parentElement,'Wach halten','Bildschirm und Computer gehen nicht in den Ruhezustand, solange der Empfang läuft und diese Seite sichtbar ist.'],
+ [$('utcAuto').parentElement,'Uhr','JS8 braucht eine Uhr, die auf etwa eine Sekunde stimmt. Die App fragt beim Öffnen und beim Empfang danach stündlich die genaue Uhrzeit ab, online beim Server dieser Seite, am eigenen Computer bei time.akamai.com. Ausgeglichen wird nur die Uhr der App, die Uhr des Computers bleibt, wie sie ist.'],
  [$('ftBand').parentElement,'Band','Stellt das Funkgerät auf die übliche JS8-Frequenz dieses Bands und auf DATA-U. Tagsüber gehen meist 20 bis 10 m gut, abends und nachts eher 80 bis 30 m.',1],
  [$('wfCon').parentElement,'Kontrast','Höher macht schwache Signale im Wasserfall deutlicher. Auf den Empfang hat das keinen Einfluss.',1],
  [$('ftRowsBand').parentElement,'Band','Alles, was gerade zu hören ist. Neueste oben, UTC-Zeit. dB: Signalstärke. Hz: Tonhöhe im Wasserfall. Dahinter Land und Sendegeschwindigkeit. Grün sind CQ-Rufe, Rot ist an dich gerichtet, Blau hast du selbst gesendet. Grau sind Heartbeats. Lange Texte wachsen mit jedem Durchgang, „…“ heißt: Es kommt noch etwas oder ein Teil fehlt. Ein Klick öffnet das Gespräch mit der Station.'],
@@ -300,6 +311,6 @@ for(const[el,name,text,inText]of TIPS){const b=mk('button',{type:'button',classN
   if(inText)[...el.childNodes].find(n=>n.nodeType===3&&n.data.trim()).after(b);else el.append(b)}
 addEventListener('click',e=>{if(!tip.contains(e.target))hideTip()});addEventListener('keydown',e=>{if(e.key==='Escape'&&tipBtn){const b=tipBtn;hideTip();b.focus()}});
 if(location.protocol==='file:')note('Bitte öffne die App unter „johannesosterberg.github.io/WebCATJS8“ oder starte sie mit „WebCATJS8 starten.command“. Nur dann merkt sich Chrome die Mikrofon-Erlaubnis, die auch für den Tonausgang nötig ist.');
-S.push(drawFt);drawLog();drawFt();draw();
+S.push(drawFt);drawLog();netzStart();drawFt();draw();
 rigPlan();if(rigInfo(store('rig')))keepRig(store('rig'));else if(store('rig')!=='FTX-1')keepRig(OFFEN);else $('rigSel').value='FTX-1';
 L10N.start();

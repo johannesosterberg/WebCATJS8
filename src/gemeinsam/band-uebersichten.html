@@ -1,0 +1,18 @@
+<section class="panel">
+  <div class="wfbar"><h2>Was ist auf den Bändern los?</h2><label style="margin-left:auto" title="Holt laufend, was andere in deiner Gegend hören. Dafür wird dein Feld an mqtt.pskreporter.info übertragen, nicht dein Rufzeichen. Bleibt an, bis du den Haken entfernst."><input type="checkbox" id="nbLive"> Live von PSK Reporter</label></div>
+  <div class="rows"><table id="nbRows"><colgroup><col class="c1"><col><col class="c3"><col class="c4"></colgroup><thead><tr><th>Band</th><th id="nbZeit" title="Verschiedene Stationen, die in dieser Zeit in deinem Feld und den acht Nachbarfeldern gehört wurden. ▲ wird mehr, ▼ wird weniger."></th><th title="Größte Entfernung von deinem Feld zu einer dieser Stationen">Weiteste, km</th><th title="Stationen, die du in der letzten Stunde selbst gehört hast, und wann zuletzt (UTC)">Selbst gehört</th></tr></thead><tbody></tbody></table></div>
+  <p class="hint" id="nbInfo" role="status"></p>
+  <p class="hint">Der Balken zeigt, wie viele Stationen andere in deiner Gegend gerade hören, auch auf Bändern, auf denen du nicht bist. Klick auf ein Band wechselt dorthin. Daten: <a href="https://pskreporter.info/" target="_blank" rel="noopener">PSK Reporter</a> von Philip Gladstone, live über <a href="https://mqtt.pskreporter.info/" target="_blank" rel="noopener">mqtt.pskreporter.info</a> von Tom Fanning M0LTE.</p>
+</section>
+<section class="panel">
+  <div class="wfbar"><h2>Wer hört mich?</h2><label style="margin-left:auto" title="Zeigt laufend, wer dein Signal empfängt. Dafür wird dein Rufzeichen an mqtt.pskreporter.info übertragen. Bleibt an, bis du den Haken entfernst."><input type="checkbox" id="hmLive"> Live von PSK Reporter</label></div>
+  <div class="rows"><table id="hmRows"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col></colgroup><thead><tr><th class="ruf">Rufzeichen</th><th class="land">Land</th><th title="Ungefähre Entfernung von deinem Feld zu dieser Station">≈ km</th><th>Band</th><th title="So stark kam dein Signal dort an. −20 ist sehr schwach, +5 stark.">dB</th><th>UTC</th></tr></thead><tbody></tbody></table></div>
+  <p class="hint" id="hmInfo" role="status"></p>
+  <p class="hint">Gezeigt wird, was ankommt, solange der Haken gesetzt und die App offen ist. Was davor war, zeigt die <button id="hmKarte" class="alslink" title="Öffnet PSK Reporter: Wo wurde dein Rufzeichen in der letzten Stunde gehört, auf allen Bändern?">Karte von PSK Reporter</button>.</p>
+</section>
+<section class="panel">
+  <h2>Wer ist auf welchem Band?</h2>
+  <div class="bdbar"><input type="search" id="bdSuche" class="raw" placeholder="Rufzeichen" aria-label="Rufzeichen suchen" autocomplete="off" spellcheck="false" maxlength="11"><select id="bdBand" aria-label="Band"><option value="">alle Bänder</option></select><button id="bdPsk" class="sy-suche" title="Öffnet PSK Reporter: Wo wurde das gesuchte Rufzeichen in der letzten Stunde gehört, auf allen Bändern?" disabled>Auf PSK Reporter nachsehen</button></div>
+  <div class="rows"><table id="bdRows"><colgroup><col style="width:110px"><col style="width:62px"><col style="width:58px"><col></colgroup><thead><tr><th class="ruf">Rufzeichen</th><th class="land">Land</th><th title="Ungefähre Entfernung von deinem Feld zum Feld der Station. Leer, solange die Station ihr Feld nicht gesendet hat.">≈ km</th><th>Zuletzt gehört auf (UTC)</th></tr></thead><tbody></tbody></table></div>
+  <p class="hint">Alles, was du in den letzten 24 Stunden gehört hast. Das Funkgerät hört immer nur ein Band auf einmal, deshalb füllt sich die Liste beim Bandwechsel. Klick auf ein Band wechselt dorthin, ✓ heißt: QSO im Log.</p>
+</section>

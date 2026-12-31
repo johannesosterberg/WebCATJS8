@@ -111,7 +111,7 @@ main,header{max-width:1400px;margin:auto;padding-left:16px;padding-right:16px}bo
 .hinweis{max-width:720px;margin:8px auto 0;line-height:1.5}
 footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:var(--dim);text-align:center}
 #ftRows .land{white-space:nowrap}
-#wfZone span{position:absolute;top:0;height:270px;border-left:1px dashed rgba(236,234,228,.55);pointer-events:none}#wfUse{position:relative;height:42px;font-size:12px;margin-top:3px}#wfUse span{position:absolute;height:19px;line-height:19px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:3px;text-align:center}#wfSig{position:absolute;top:0;left:0;right:0;height:46px;pointer-events:none;overflow:hidden}#wfSig>*{position:absolute;height:19px;min-height:0;line-height:19px;padding:0;border:0;border-radius:3px;font-size:12px;font-weight:400;text-align:center;white-space:nowrap;pointer-events:auto}#wfSig .js{background:#2f5a3a;color:#e6f5e9}#wfSig button.js{font-weight:600;cursor:pointer}#wfSig button.js:hover{background:#3c754b}#wfSig .no{background:#3c454a;color:var(--text)}#wfSig .ot{background:#6b4a17;color:#ffe9c4}#wfUse .hb{background:#3c454a;color:var(--text)}#wfUse .js{background:#2f5a3a;color:#e6f5e9}#wfUse .ot{top:21px;background:#6b4a17;color:#ffe9c4}
+#wfZone span{position:absolute;top:0;height:270px;border-left:1px dashed rgba(236,234,228,.55);pointer-events:none}#wfUse{position:relative;height:42px;font-size:12px;margin-top:3px}#wfUse span{position:absolute;height:19px;line-height:19px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:3px;text-align:center}#wfSig{position:absolute;top:0;left:0;right:0;height:67px;pointer-events:none;overflow:hidden}#wfSig>*{position:absolute;height:19px;min-height:0;line-height:19px;padding:0;border:0;border-radius:3px;font-size:12px;font-weight:400;text-align:center;white-space:nowrap;pointer-events:auto}#wfSig .js{background:#2f5a3a;color:#e6f5e9}#wfSig button.js{font-weight:600;cursor:pointer}#wfSig button.js:hover{background:#3c754b}#wfSig .no{background:#3c454a;color:var(--text)}#wfSig .ot{background:#6b4a17;color:#ffe9c4}#wfUse .hb{background:#3c454a;color:var(--text)}#wfUse .js{background:#2f5a3a;color:#e6f5e9}#wfUse .ot{top:21px;background:#6b4a17;color:#ffe9c4}
 .tri{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,.8fr);gap:12px;margin:12px 0}.tri>.panel{margin-top:0}.tri.set{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;margin-bottom:24px}
 .col{display:flex;flex-direction:column}.col .rows,#jsHeard{flex:1 1 0;min-height:0;height:auto;overflow:auto}.flt{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.flt label{display:flex;gap:7px;align-items:center;min-height:28px}.flt input{accent-color:var(--acc)}
 #ftRows,#ftRows tbody{display:block}#ftRows tr{display:grid;grid-template-columns:auto auto auto auto 1fr;column-gap:12px;padding:5px 4px 3px 8px;border-bottom:1px solid #23282b}#ftRows td{padding:0;font-size:12px;text-align:left}#ftRows td:nth-child(2):not(.tx)::after{content:" dB"}#ftRows td:nth-child(3)::after{content:" Hz"}#ftRows td:last-child{grid-column:1/-1}#ftRows td small{font-size:12px;color:var(--dim)}#ftRows td small.x{color:var(--text);font-weight:600}#ftRows td button{padding:0 4px 0 0;min-height:26px;font-size:15px}
@@ -124,6 +124,17 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 @media(max-width:720px){.tri,.tri.set{grid-template-columns:minmax(0,1fr)}.cTalk{order:-2}.cSta{order:-1}.col .rows{flex:none;height:360px}#jsChat{height:240px}}
 .msgx{max-width:1368px;margin:0 auto 12px;padding:10px 14px;border-radius:8px;background:#4a3a17;color:#ffe9c4;font-size:14px}.msgx[hidden]{display:none}
 .opts .arm{margin:0}.opts .arm input{accent-color:var(--acc)}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px;align-items:start}
+#clkInfo{min-width:330px}@media(max-width:560px){#clkInfo{min-width:100%}}
+#wfSig .alt{opacity:.55}#wfSig .alt:hover{opacity:1}#wfSig .me{background:#b3352a;color:#fff}#wfSig button.me:hover{background:#c64337}#wfSig .dx{box-shadow:inset 0 0 0 1px currentColor}
+.tri.netz{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)}.netz .rows td,.netz .rows td:not(:last-child){padding-top:2px;vertical-align:middle}@media(max-width:1000px){.tri.netz{grid-template-columns:1fr 1fr}.tri.netz>:first-child{grid-column:1/-1}}@media(max-width:720px){.tri.netz{grid-template-columns:minmax(0,1fr)}}
+/* Drei Bereiche: Betrieb auf den Bändern, wer hört mich, wer ist auf welchem Band. Die Tabellen richten sich nach ihrer eigenen Breite, nicht nach der des Fensters. */
+.rows:has(:is(#nbRows,#hmRows,#bdRows)){container-type:inline-size}#bdRows .land{text-align:left;white-space:nowrap;padding-left:10px}.rows:has(#nbRows){height:auto}#nbRows .c1{width:74px}#nbRows .c3{width:124px}#nbRows .c4{width:112px}#nbRows th,#nbRows td{text-align:left;white-space:nowrap;height:28px;padding:1px 8px}#nbRows button{white-space:nowrap;min-height:26px;padding:1px 8px;border-radius:5px;background:#2a2f33;font-size:13px}#nbRows button:hover:not(:disabled){background:#3a4247}#nbRows .da button{background:#2f5a3a;color:#e6f5e9}
+#nbRows .st div{display:flex;align-items:center;gap:8px}.nbbar{flex:1;height:8px;border-radius:4px;background:#1c2022;overflow:hidden}.nbbar b{display:block;height:100%;width:0;border-radius:0 4px 4px 0;background:var(--acc);transition:width .4s}#nbRows .n{width:34px;text-align:right}#nbRows .tr{width:12px;font-size:11px;color:var(--dim)}#nbRows .alt{color:var(--dim)}#nbInfo{min-height:1.4em}
+@container(max-width:450px){#nbRows .c1{width:62px}#nbRows .c3{width:86px}#nbRows .c4{width:82px}#nbRows th,#nbRows td{padding:1px 4px;font-size:12px}#nbRows th{white-space:normal}#nbRows .n{width:26px}#nbRows .st div{gap:4px}}
+.rows:has(#hmRows){height:210px}#hmRows .c1{width:128px}#hmRows .c2{width:70px}#hmRows .c3{width:66px}#hmRows .c4{width:66px}#hmRows .c5{width:52px}#hmRows .ruf,#hmRows .land,#hmRows .leer{text-align:left}#hmRows .land{white-space:nowrap}#hmRows td{height:26px}#hmRows td.ruf{color:var(--text)}#hmRows .alt td{color:var(--dim)}#hmRows .leer{padding:10px 8px}#hmInfo{min-height:1.4em}
+.alslink{background:none;border:0;padding:0;min-height:0;color:#9d97ff;text-decoration:underline}@container(max-width:450px){#hmRows .c1{width:96px}#hmRows .c2{width:58px}#hmRows .c3{width:52px}#hmRows .c4{width:46px}#hmRows .c5{width:36px}#hmRows th,#hmRows td{padding:2px 4px;font-size:12px}}
+.bdbar{display:flex;flex-wrap:wrap;gap:8px}#bdSuche{width:150px;text-transform:uppercase;font:inherit;color:var(--text);background:#30363a;border:1px solid var(--line);border-radius:6px;padding:7px 11px;min-height:36px;box-sizing:border-box}#bdSuche::placeholder{text-transform:none}#bdBand{min-width:130px}.rows:has(#bdRows){height:300px}#bdRows .ruf{text-align:left}#bdRows td.ruf{color:var(--text)}#bdRows .leer{text-align:left;padding:10px 8px}
+#bdRows button{width:auto;min-height:26px;margin:1px 4px 1px 0;padding:1px 8px;border-radius:5px;background:#2a2f33;font-size:13px;white-space:nowrap}#bdRows button:hover:not(:disabled){background:#3a4247}#bdRows .alt{color:var(--dim)}#bdRows .da{background:#2f5a3a;color:#e6f5e9}
 /* Symbole: eigene Zeichnungen, 24er Raster. Als Maske vor dem Text, so bleiben sie stehen, wenn sich Beschriftung oder Sprache ändern, und nehmen die Schriftfarbe an. */
 :root{
 --s-ton:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5l5 4v-13l-5 4z'/%3E%3Cpath d='M16 9a4.3 4.3 0 0 1 0 6M18.6 6a8.4 8.4 0 0 1 0 12'/%3E%3C/svg%3E");
@@ -150,7 +161,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 --s-dunkel:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4' width='19' height='13.5' rx='2'/%3E%3Cpath d='M8.5 21h7'/%3E%3Cpath d='M15 12.200A3.7 3.7 0 0 1 10.600 7.200 3.7 3.7 0 1 0 15 12.200z' fill='%23000' stroke='none'/%3E%3C/svg%3E");
 --s-hell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4' width='19' height='13.5' rx='2'/%3E%3Ccircle cx='12' cy='10.75' r='1.9' fill='%23000' stroke='none'/%3E%3Cpath d='M8.5 21h7'/%3E%3Cpath d='M12 6.800v.3M12 14.400v.3M8 10.750h.3M15.7 10.750h.3' stroke-width='1.6'/%3E%3C/svg%3E");
 --s-antwort:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l-5.5 5.5L9 16M3.5 10.5H14a6.5 6.5 0 0 1 6.5 6.5v2'/%3E%3C/svg%3E");}
-:is(#earGo,#dimGo,#connect,#swGo,#svManGo,#wfGo,#ftStop,#jsSend,#txGo,#ftCq,#jsHb,#ftHelpGo,#ftSet,#guideGo,#ftAdif,#swCsv,#edSave,.sy-laden,#ftOutGo,#qBack,#qSsb,#qTalk,#qFt,#tabFt,#tabSw,#qSstv,#edOpen,#clkFix,#utcGo,#jsLog,#logGo,#edClear,#edNoIn,.sy-weg,.sy-back,.sy-sun,.sy-cw,.sy-antwort)::before{content:"";display:inline-block;width:18px;height:18px;margin:-3px 8px -3px 0;vertical-align:-1px;background:currentColor;-webkit-mask:var(--s) center/contain no-repeat;mask:var(--s) center/contain no-repeat}
+:is(#earGo,#dimGo,#connect,#swGo,#svManGo,#wfGo,#ftStop,#jsSend,#txGo,#ftCq,#jsHb,#ftHelpGo,#ftSet,#guideGo,#ftAdif,#swCsv,#edSave,.sy-laden,#ftOutGo,#qBack,#qSsb,#qTalk,#qFt,#tabFt,#tabSw,#qSstv,#edOpen,#clkFix,#utcGo,#jsLog,#logGo,#edClear,#edNoIn,.sy-weg,.sy-suche,.sy-back,.sy-sun,.sy-cw,.sy-antwort)::before{content:"";display:inline-block;width:18px;height:18px;margin:-3px 8px -3px 0;vertical-align:-1px;background:currentColor;-webkit-mask:var(--s) center/contain no-repeat;mask:var(--s) center/contain no-repeat}
 #earGo{--s:var(--s-stumm)}
 #earGo[aria-pressed=true]{--s:var(--s-ton)}
 #dimGo{--s:var(--s-dunkel)}
@@ -163,7 +174,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 :is(#ftHelpGo,#ftSet){--s:var(--s-regler)}
 #guideGo{--s:var(--s-buch)}
 :is(#ftAdif,#swCsv,#edSave,.sy-laden){--s:var(--s-laden)}
-#ftOutGo{--s:var(--s-suche)}
+#ftOutGo,.sy-suche{--s:var(--s-suche)}
 #qBack,.sy-back{--s:var(--s-zurueck)}
 :is(#qSsb,#qTalk){--s:var(--s-mikro)}
 :is(#qFt,#tabFt){--s:var(--s-daten)}
@@ -228,13 +239,13 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
       <label>Kontrast<input type="range" id="wfCon" min="20" max="80" value="50"></label>
       <span id="wfRead"></span></div>
     <div id="wfBox" hidden><canvas id="wfSpec" width="1024" height="70"></canvas><div id="wfSig"></div><canvas id="wfFall" width="1024" height="200" role="img" aria-label="Wasserfall des Empfangstons"></canvas><div id="wfZone"></div><div id="wfTx"></div><div id="wfUse"></div><div id="wfLine" hidden></div><div id="wfAxis"></div></div>
-    <p class="hint">Klick in den Wasserfall legt den Sendeton fest (rot). Klick auf ein grünes Rufzeichen öffnet das Gespräch. Ein „?“ ist JS8, das zu schwach oder gestört ist. Orange ist FT8 oder FT4, das kann diese App nicht lesen.</p>
+    <p class="hint">Klick in den Wasserfall legt den Sendeton fest (rot). Klick auf ein Rufzeichen öffnet das Gespräch: Grün sendet gerade oder hat eben gesendet, Blass war in den letzten 10 Minuten zu hören, Rot ruft dich. Ein „?“ ist JS8, das zu schwach oder gestört ist. Orange ist FT8 oder FT4, das kann diese App nicht lesen.</p>
   </section>
   <div id="viewFt">
     <section class="panel ftbar">
       <strong id="ftUtc" aria-label="UTC-Zeit"></strong><div class="prog" aria-hidden="true"><b id="ftProg"></b></div><button id="utcGo">UTC abgleichen</button>
       <label>Band <select id="ftBand"></select></label>
-      <span id="ftRig"></span><span id="ftStat"></span><span id="clkInfo"></span><span id="ftClock" role="status"></span><button id="clkFix" hidden>Uhr ausgleichen</button>
+      <span id="clkInfo"></span><span id="ftRig"></span><span id="ftStat"></span><span id="ftClock" role="status"></span><button id="clkFix" hidden>Uhr ausgleichen</button>
     </section>
     <div class="tri">
       <section class="panel col cBand">
@@ -255,6 +266,26 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
         <div id="ftNext"></div><div id="ftInfo" role="status"></div>
       </section>
       <section class="panel col cSta"><h2>Stationen (<span id="jsHeardN">0</span>)</h2><div id="jsHeard"></div></section>
+    </div>
+    <div class="tri netz">
+<section class="panel">
+  <div class="wfbar"><h2>Was ist auf den Bändern los?</h2><label style="margin-left:auto" title="Holt laufend, was andere in deiner Gegend hören. Dafür wird dein Feld an mqtt.pskreporter.info übertragen, nicht dein Rufzeichen. Bleibt an, bis du den Haken entfernst."><input type="checkbox" id="nbLive"> Live von PSK Reporter</label></div>
+  <div class="rows"><table id="nbRows"><colgroup><col class="c1"><col><col class="c3"><col class="c4"></colgroup><thead><tr><th>Band</th><th id="nbZeit" title="Verschiedene Stationen, die in dieser Zeit in deinem Feld und den acht Nachbarfeldern gehört wurden. ▲ wird mehr, ▼ wird weniger."></th><th title="Größte Entfernung von deinem Feld zu einer dieser Stationen">Weiteste, km</th><th title="Stationen, die du in der letzten Stunde selbst gehört hast, und wann zuletzt (UTC)">Selbst gehört</th></tr></thead><tbody></tbody></table></div>
+  <p class="hint" id="nbInfo" role="status"></p>
+  <p class="hint">Der Balken zeigt, wie viele Stationen andere in deiner Gegend gerade hören, auch auf Bändern, auf denen du nicht bist. Klick auf ein Band wechselt dorthin. Daten: <a href="https://pskreporter.info/" target="_blank" rel="noopener">PSK Reporter</a> von Philip Gladstone, live über <a href="https://mqtt.pskreporter.info/" target="_blank" rel="noopener">mqtt.pskreporter.info</a> von Tom Fanning M0LTE.</p>
+</section>
+<section class="panel">
+  <div class="wfbar"><h2>Wer hört mich?</h2><label style="margin-left:auto" title="Zeigt laufend, wer dein Signal empfängt. Dafür wird dein Rufzeichen an mqtt.pskreporter.info übertragen. Bleibt an, bis du den Haken entfernst."><input type="checkbox" id="hmLive"> Live von PSK Reporter</label></div>
+  <div class="rows"><table id="hmRows"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"><col></colgroup><thead><tr><th class="ruf">Rufzeichen</th><th class="land">Land</th><th title="Ungefähre Entfernung von deinem Feld zu dieser Station">≈ km</th><th>Band</th><th title="So stark kam dein Signal dort an. −20 ist sehr schwach, +5 stark.">dB</th><th>UTC</th></tr></thead><tbody></tbody></table></div>
+  <p class="hint" id="hmInfo" role="status"></p>
+  <p class="hint">Gezeigt wird, was ankommt, solange der Haken gesetzt und die App offen ist. Was davor war, zeigt die <button id="hmKarte" class="alslink" title="Öffnet PSK Reporter: Wo wurde dein Rufzeichen in der letzten Stunde gehört, auf allen Bändern?">Karte von PSK Reporter</button>.</p>
+</section>
+<section class="panel">
+  <h2>Wer ist auf welchem Band?</h2>
+  <div class="bdbar"><input type="search" id="bdSuche" class="raw" placeholder="Rufzeichen" aria-label="Rufzeichen suchen" autocomplete="off" spellcheck="false" maxlength="11"><select id="bdBand" aria-label="Band"><option value="">alle Bänder</option></select><button id="bdPsk" class="sy-suche" title="Öffnet PSK Reporter: Wo wurde das gesuchte Rufzeichen in der letzten Stunde gehört, auf allen Bändern?" disabled>Auf PSK Reporter nachsehen</button></div>
+  <div class="rows"><table id="bdRows"><colgroup><col style="width:110px"><col style="width:62px"><col style="width:58px"><col></colgroup><thead><tr><th class="ruf">Rufzeichen</th><th class="land">Land</th><th title="Ungefähre Entfernung von deinem Feld zum Feld der Station. Leer, solange die Station ihr Feld nicht gesendet hat.">≈ km</th><th>Zuletzt gehört auf (UTC)</th></tr></thead><tbody></tbody></table></div>
+  <p class="hint">Alles, was du in den letzten 24 Stunden gehört hast. Das Funkgerät hört immer nur ein Band auf einmal, deshalb füllt sich die Liste beim Bandwechsel. Klick auf ein Band wechselt dorthin, ✓ heißt: QSO im Log.</p>
+</section>
     </div>
     <div class="tri set">
       <div>
@@ -311,7 +342,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
           <div id="swRes" hidden><div id="swPlot"></div><p class="hint">Unter der gestrichelten Linie (SWR 2) passt die Antenne gut.</p><details><summary>Werte als Tabelle</summary><table class="mono swt"><thead><tr><th>MHz</th><th>SWR</th></tr></thead><tbody id="swTab"></tbody></table></details><button id="swCsv" style="margin-top:8px">Als CSV speichern</button></div></section>
   </div>
   <input type="checkbox" id="arm" hidden>
-  <section class="panel" id="more" style="margin-bottom:24px"><h2>Weitere Einstellungen</h2><div class="opts"><div><label class="arm"><input type="checkbox" id="wakeOn" checked> Computer beim Empfang wach halten</label></div><div><button id="dimGo" aria-pressed="false" title="Bildschirm am Funkgerät dunkel oder wieder hell stellen" disabled>Display dunkel</button><p class="hint">Stellt nur den Bildschirm am Funkgerät auf die kleinste Helligkeit, die LEDs bleiben an. Beim Trennen kommt deine Helligkeit zurück.</p></div></div></section>
+  <section class="panel" id="more" style="margin-bottom:24px"><h2>Weitere Einstellungen</h2><div class="opts"><div><label class="arm"><input type="checkbox" id="wakeOn" checked> Computer beim Empfang wach halten</label><label class="arm"><input type="checkbox" id="utcAuto" checked> Uhr automatisch nach UTC abgleichen</label></div><div><button id="dimGo" aria-pressed="false" title="Bildschirm am Funkgerät dunkel oder wieder hell stellen" disabled>Display dunkel</button><p class="hint">Stellt nur den Bildschirm am Funkgerät auf die kleinste Helligkeit, die LEDs bleiben an. Beim Trennen kommt deine Helligkeit zurück.</p></div></div></section>
 </main>
 <footer>© 2026 Johannes Osterberg, DN9ABC
 <p id="haftung">Nutzung auf eigene Gefahr. Ich hafte nicht für Schäden, die durch die Nutzung dieser App entstehen, zum Beispiel an Funkgerät, Endstufe, Antenne oder Computer. Das gilt nicht bei Vorsatz oder grober Fahrlässigkeit und nicht, soweit das Gesetz eine Haftung zwingend vorschreibt.</p>
@@ -320,10 +351,11 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 <li><b>Entstehung:</b> Idee und Test von Johannes Osterberg, DN9ABC. Programmiert mit Claude Code (Claude Opus 5.6).</li>
 <li><b>JS8:</b> Protokoll, Kommandos, Fehlerkorrektur-Tabellen und Wörterbuch aus <a href="https://github.com/js8call/js8call" target="_blank" rel="noopener">JS8Call</a> von Jordan Sherer KN4CRD und Mitwirkenden, GPL 3. Encoder und Decoder sind danach neu in JavaScript geschrieben.</li>
 <li><b>Erkennung von FT8 und FT4:</b> Tonfolgen nach <a href="https://wsjt.sourceforge.io/FT4_FT8_QEX.pdf" target="_blank" rel="noopener">The FT4 and FT8 Communication Protocols</a> von S. Franke K9AN, B. Somerville G4WJS und J. Taylor K1JT.</li>
-<li><b>Lizenz:</b> <a href="LICENSE.txt">GNU General Public License 3</a> oder neuer. Du darfst WebCATJS8 nutzen, ändern und unter derselben Lizenz weitergeben.</li>
+<li><b>Lizenz:</b> <a href="LICENSE.txt">GNU General Public License 3</a> oder neuer. Du darfst dieses Programm nutzen, ändern und unter derselben Lizenz weitergeben.</li>
 <li><b>Quelltext:</b> <a href="https://github.com/johannesosterberg/WebCATJS8" target="_blank" rel="noopener">github.com/johannesosterberg/WebCATJS8</a></li>
 <li><b>Steuerung:</b> CAT-Befehle nach dem „FTX-1 CAT Operation Reference Manual“ von Yaesu, abgeglichen mit einem echten Gerät. Andere Geräte von Yaesu, Icom, Kenwood und Elecraft: Befehle und Umrechnungen nach dem freien Projekt <a href="https://github.com/Hamlib/Hamlib" target="_blank" rel="noopener">Hamlib</a>, Menünummern nach den Handbüchern der Hersteller und dem freien Programm wfview, nicht an echten Geräten getestet.</li><li><b>QMX:</b> Befehle nach dem „CAT programming manual“ von <a href="https://qrp-labs.com/qmx" target="_blank" rel="noopener">QRP Labs</a>, nicht an einem echten Gerät getestet.</li>
 <li><b>SWR-Umrechnung:</b> Stützwerte aus <a href="https://github.com/Hamlib/Hamlib/blob/master/rigs/yaesu/ftx1/ftx1.h" target="_blank" rel="noopener">Hamlib</a>, Datei von Terrell Deppe KJ5HST, LGPL 2.1 oder neuer.</li>
+<li><b>Betrieb auf den Bändern, „Wer hört mich?“:</b> Empfangsmeldungen von <a href="https://pskreporter.info/" target="_blank" rel="noopener">PSK Reporter</a>, Philip Gladstone, live über <a href="https://mqtt.pskreporter.info/" target="_blank" rel="noopener">mqtt.pskreporter.info</a>, Tom Fanning M0LTE. Nur bei gesetztem Haken.</li>
 <li><b>Länder:</b> eigene Tabelle, abgeglichen mit <a href="https://www.country-files.com/" target="_blank" rel="noopener">cty.dat</a> von Jim Reisert AD1C.</li>
 <li>Privates Projekt ohne Verbindung zu den Herstellern, zu JS8Call oder zur WSJT Development Group. Ohne Gewähr, Senden auf eigene Verantwortung.</li></ul></details></footer>
 <div id="tip" role="status" hidden></div>
@@ -585,7 +617,7 @@ return{build,unpack,check,valid,standard,compound,fmtR,packGrid,unpackGrid,crc16
 </script>
 <script>
 'use strict';
-const APP='JS8',TAKT={oft:['FA;','TX;'],selten:['AG0;','MD0;','PC;','ST;','FT;','SH0;'],senden:['TX;','RM5;','RM6;','RM4;','RI0;']};
+const APP='JS8',PROG='WebCATJS8',TAKT={oft:['FA;','TX;'],selten:['AG0;','MD0;','PC;','ST;','FT;','SH0;'],senden:['TX;','RM5;','RM6;','RM4;','RI0;']};
 /* ---------- Kleine Helfer ---------- */
 const $=id=>document.getElementById(id),pad=(n,w)=>String(n).padStart(w,'0'),sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const mk=(tag,p={},...ch)=>{const e=Object.assign(document.createElement(tag),p);e.append(...ch);return e};
@@ -614,7 +646,6 @@ Oben „Verbinden“ wählen. Oft erscheinen zwei Anschlüsse; antwortet der ein
 Hier die Einstellungen ans Funkgerät schicken: => Send the settings to the radio here:
 {}-Einstellungen senden => Send {} settings
 Unter „Senden an“ den USB-Ausgang des FTX-1 wählen, meist „USB Audio Device“. => Under “Transmit to”, select the USB output of the FTX-1, usually “USB Audio Device”.
-Sendeleistung moderat einstellen, denn JS8 sendet lange Texte mit voller Leistung durch. => Set a moderate transmit power, because JS8 transmits long texts at full power.
 SWR-Messung => SWR sweep
 Empfang starten => Start receiving
 Empfang stoppen => Stop receiving
@@ -670,9 +701,6 @@ eigene Tabelle, abgeglichen mit => own table, checked against
 von Jim Reisert AD1C. => by Jim Reisert AD1C.
 Protokoll, Kommandos, Fehlerkorrektur-Tabellen und Wörterbuch aus => Protocol, commands, error correction tables and dictionary from
 von Jordan Sherer KN4CRD und Mitwirkenden, GPL 3. Encoder und Decoder sind danach neu in JavaScript geschrieben. => by Jordan Sherer KN4CRD and contributors, GPL 3. The encoder and decoder were rewritten in JavaScript based on it.
-So geht JS8 => How JS8 works
-So funkst du mit JS8 => How to operate JS8
-JS8 ist wie Chatten über Funk, nur langsam. Ein Text wird in Stücke zerlegt, jedes Stück dauert bei „Normal“ 15 Sekunden. => JS8 is like chatting by radio, only slowly. A text is split into pieces, and each piece takes 15 seconds at “Normal”.
 Zuhören: => Listen:
 Wähle ein Band und starte den Empfang. Nach und nach erscheinen links Nachrichten. => Choose a band and start receiving. Messages gradually appear on the left.
 Jemanden rufen: => Call someone:
@@ -866,7 +894,6 @@ Schnell => Fast
 Langsam => Slow
 Schnell ({}) => Fast ({})
 Langsam ({}) => Slow ({})
-Das JS8-Wörterbuch lässt sich nicht laden, Texte bleiben unlesbar. Nimm eine aktuelle Version von Chrome. => The JS8 dictionary cannot be loaded, so texts stay unreadable. Use a current version of Chrome.
 {r} hat dir geantwortet, Wiederholung beendet. => {r} answered you, repeating stopped.
 {r} hat gefragt, während noch gesendet wird. Bitte von Hand antworten. => {r} asked something while you were still transmitting. Please reply by hand.
 {r} steht im Log. => {r} is in the log.
@@ -887,7 +914,6 @@ Hier erscheint, wen du hörst. => Stations you hear appear here.
 du => you
 Noch nichts von oder an {r}. => Nothing from or to {r} yet.
 Klick links auf eine Nachricht oder rechts auf eine Station. Ohne Auswahl siehst du hier alles, was an dich geht. => Click a message or a station. With nothing selected, you see everything addressed to you here.
-JS8-Gespräche => JS8 conversations
 Lebenszeichen, meist 500 bis 1000 Hz => Signs of life, usually 500 to 1000 Hz
 CQ und Gespräche, meist 1000 bis 2500 Hz => CQ and conversations, usually 1000 to 2500 Hz
 Sendet Teil {} von {}: {r} => Transmitting part {} of {}: {r}
@@ -908,7 +934,6 @@ Bitte wiederholen => Please repeat
 Verstanden => Understood
 73, Tschüss => 73, bye
 {r} wurde noch nicht empfangen, es gibt keinen Messwert. => {r} has not been received yet, so there is no reading.
-Zeichen „{r}“ kann JS8 nicht senden. => JS8 cannot send the character “{r}”.
 Rufzeichen nicht kodierbar. => Call sign cannot be encoded.
 Text nicht kodierbar. => Text cannot be encoded.
 Stationen => Stations
@@ -957,7 +982,7 @@ Betriebsart => Mode
 Stufe 1 => Level 1
 Lizenz: => License:
 GNU General Public License 3 => GNU General Public License 3
-oder neuer. Du darfst WebCATJS8 nutzen, ändern und unter derselben Lizenz weitergeben. => or later. You may use, change and share WebCATJS8 under the same license.
+oder neuer. Du darfst dieses Programm nutzen, ändern und unter derselben Lizenz weitergeben. => or later. You may use, change and share this program under the same license.
 CAT-Befehle nach dem „FTX-1 CAT Operation Reference Manual“ von Yaesu, abgeglichen mit einem echten Gerät. Andere Geräte von Yaesu, Icom, Kenwood und Elecraft: Befehle und Umrechnungen nach dem freien Projekt => CAT commands from Yaesu's “FTX-1 CAT Operation Reference Manual”, checked against a real radio. Other radios by Yaesu, Icom, Kenwood and Elecraft: commands and conversions from the free project
 , Menünummern nach den Handbüchern der Hersteller und dem freien Programm wfview, nicht an echten Geräten getestet. => , menu numbers from the manufacturers' manuals and the free program wfview, not tested on real radios.
 Dieser Browser unterstützt kein Web Serial. Öffne die Seite in Google Chrome oder Microsoft Edge auf dem Computer. => This browser does not support Web Serial. Open the page in Google Chrome or Microsoft Edge on a computer.
@@ -983,13 +1008,80 @@ Befehle nach dem „CAT programming manual“ von => Commands from the “CAT pr
 QMX: => QMX:
 UTC abgleichen => Sync to UTC
 UTC wird geprüft … => Checking UTC …
-Uhr nach UTC ausgeglichen ({}) => Clock corrected to UTC ({})
-Uhr stimmt mit UTC => Clock matches UTC
-Geprüft um {} UTC, genau auf etwa {} s => Checked at {} UTC, accurate to about {} s
 UTC nicht erreichbar => UTC not available
 Ohne Internet vergleicht die App die Uhr mit den empfangenen Stationen. => Without internet, the app compares the clock with the stations it receives.
 Fragt die genaue Uhrzeit bei time.akamai.com ab und gleicht die Uhr der App aus. => Asks time.akamai.com for the exact time and corrects the app's clock.
 Vergleicht die Uhr dieses Computers mit der Uhrzeit des Webservers und gleicht die Uhr der App aus. => Compares this computer's clock with the time of the web server and corrects the app's clock.
+Wer ist auf welchem Band? => Who is on which band?
+Rufzeichen suchen => Search callsign
+alle Bänder => all bands
+Auf PSK Reporter nachsehen => Look up on PSK Reporter
+Öffnet PSK Reporter: Wo wurde das gesuchte Rufzeichen in der letzten Stunde gehört, auf allen Bändern? => Opens PSK Reporter: where was the callsign you searched for heard in the last hour, on all bands?
+Zuletzt gehört auf (UTC) => Last heard on (UTC)
+Alles, was du in den letzten 24 Stunden gehört hast. Das Funkgerät hört immer nur ein Band auf einmal, deshalb füllt sich die Liste beim Bandwechsel. Klick auf ein Band wechselt dorthin, ✓ heißt: QSO im Log. => Everything you have heard in the last 24 hours. The radio only hears one band at a time, so the list fills up as you change bands. Click a band to switch to it, ✓ means: QSO in the log.
+In den letzten 24 Stunden nicht gehört. => Not heard in the last 24 hours.
+Noch keine Station gehört. => No station heard yet.
+{} dB, dieses Band ist eingestellt => {} dB, this band is selected
+{} dB, QSO im Log, dieses Band ist eingestellt => {} dB, QSO in the log, this band is selected
+{} dB. Klick wechselt auf {r} => {} dB. Click to switch to {r}
+{} dB, QSO im Log. Klick wechselt auf {r} => {} dB, QSO in the log. Click to switch to {r}
+Rufzeichen => Callsign
+Was ist auf den Bändern los? => What's happening on the bands?
+Live von PSK Reporter => Live from PSK Reporter
+Holt laufend, was andere in deiner Gegend hören. Dafür wird dein Feld an mqtt.pskreporter.info übertragen, nicht dein Rufzeichen. Bleibt an, bis du den Haken entfernst. => Continuously fetches what others in your area hear. This sends your grid square to mqtt.pskreporter.info, not your callsign. Stays on until you untick it.
+Verschiedene Stationen, die in dieser Zeit in deinem Feld und den acht Nachbarfeldern gehört wurden. ▲ wird mehr, ▼ wird weniger. => Different stations heard in your grid square and the eight around it during this time. ▲ increasing, ▼ decreasing.
+Stationen, {} Minuten => Stations, {} minutes
+Stationen, 1 Stunde => Stations, 1 hour
+Weiteste, km => Farthest, km
+Größte Entfernung von deinem Feld zu einer dieser Stationen => Greatest distance from your grid square to one of these stations
+Selbst gehört => Heard by you
+Stationen, die du in der letzten Stunde selbst gehört hast, und wann zuletzt (UTC) => Stations you heard yourself in the last hour, and when last (UTC)
+Der Balken zeigt, wie viele Stationen andere in deiner Gegend gerade hören, auch auf Bändern, auf denen du nicht bist. Klick auf ein Band wechselt dorthin. Daten: => The bar shows how many stations others in your area are hearing right now, including on bands you are not on. Click a band to switch to it. Data:
+von Philip Gladstone, live über => by Philip Gladstone, live via
+von Tom Fanning M0LTE. => by Tom Fanning M0LTE.
+Dieses Band ist eingestellt. => This band is selected.
+Klick wechselt auf {} => Click to switch to {}
+Empfänger: {} => Receivers: {}
+Wird mehr: in den letzten {} Minuten mehr Stationen als in den {} davor => Increasing: more stations in the last {} minutes than in the {} before
+Wird weniger: in den letzten {} Minuten weniger Stationen als in den {} davor => Decreasing: fewer stations in the last {} minutes than in the {} before
+In der letzten Stunde, zuletzt um {} UTC => In the last hour, most recently at {} UTC
+Zuletzt um {} UTC, in der letzten Stunde nichts => Last at {} UTC, nothing in the last hour
+{} Stationen rund um {}, Empfänger: {}. => {} stations around {}, receivers: {}.
+Das Bild ist um {} UTC vollständig, bis dahin steigen die Zahlen noch. => The picture is complete at {} UTC, the numbers keep rising until then.
+Verbinde mit PSK Reporter … => Connecting to PSK Reporter …
+Keine Verbindung zu PSK Reporter. Nächster Versuch in {} Sekunden. => No connection to PSK Reporter. Next attempt in {} seconds.
+Trag zuerst unter „Mein Feld“ dein Feld ein, zum Beispiel JO62. => First enter your grid square under “My grid”, for example JO62.
+Betrieb auf den Bändern, „Wer hört mich?“: => Band activity, “Who hears me?”:
+Empfangsmeldungen von => Reception reports from
+, Philip Gladstone, live über => , Philip Gladstone, live via
+, Tom Fanning M0LTE. Nur bei gesetztem Haken. => , Tom Fanning M0LTE. Only while the box is ticked.
+Uhr automatisch nach UTC abgleichen => Sync clock to UTC automatically
+Erklärung: Uhr => Explanation: clock
+Wer hört mich? => Who hears me?
+Zeigt laufend, wer dein Signal empfängt. Dafür wird dein Rufzeichen an mqtt.pskreporter.info übertragen. Bleibt an, bis du den Haken entfernst. => Continuously shows who receives your signal. This sends your callsign to mqtt.pskreporter.info. Stays on until you untick it.
+Ungefähre Entfernung von deinem Feld zu dieser Station => Approximate distance from your grid square to this station
+So stark kam dein Signal dort an. −20 ist sehr schwach, +5 stark. => How strong your signal arrived there. −20 is very weak, +5 strong.
+Gezeigt wird, was ankommt, solange der Haken gesetzt und die App offen ist. Was davor war, zeigt die => This shows what arrives while the box is ticked and the app is open. For anything earlier, see the
+Karte von PSK Reporter => PSK Reporter map
+Öffnet PSK Reporter: Wo wurde dein Rufzeichen in der letzten Stunde gehört, auf allen Bändern? => Opens PSK Reporter: where was your callsign heard in the last hour, on all bands?
+In der letzten Stunde hat dich 1 Station gehört. => 1 station heard you in the last hour.
+In der letzten Stunde haben dich {} Stationen gehört. => {} stations heard you in the last hour.
+In der letzten Stunde hat dich 1 Station gehört. Am weitesten: {r}, {} km, auf {r}. => 1 station heard you in the last hour. Farthest: {r}, {} km, on {r}.
+In der letzten Stunde haben dich {} Stationen gehört. Am weitesten: {r}, {} km, auf {r}. => {} stations heard you in the last hour. Farthest: {r}, {} km, on {r}.
+Noch keine Meldung. Nach deiner Sendung dauert es meist ein bis fünf Minuten. => No report yet. After you transmit it usually takes one to five minutes.
+Noch hat dich niemand gemeldet. => Nobody has reported you yet.
+Trag zuerst unter „Mein Rufzeichen“ dein Rufzeichen ein. => First enter your callsign under “My call sign”.
+Computeruhr geht {} s vor (±{} s) => Computer clock is {} s ahead (±{} s)
+Computeruhr geht {} s nach (±{} s) => Computer clock is {} s behind (±{} s)
+Computeruhr geht {} s vor (±{} s), ausgeglichen => Computer clock is {} s ahead (±{} s), corrected
+Computeruhr geht {} s nach (±{} s), ausgeglichen => Computer clock is {} s behind (±{} s), corrected
+Computeruhr stimmt genau (±{} s) => Computer clock is exact (±{} s)
+Abweichung von UTC wird gemessen … => Measuring offset from UTC …
+Abweichung von UTC nicht gemessen => Offset from UTC not measured
+Abweichung von UTC unbekannt, kein Internet => Offset from UTC unknown, no internet
+Gemessen um {} UTC. Die App rechnet die Abweichung heraus. => Measured at {} UTC. The app corrects for the offset.
+Gemessen um {} UTC. So wenig stört nicht, die App rechnet erst ab etwa 0,1 s etwas heraus. => Measured at {} UTC. An offset this small does no harm; the app only corrects from about 0.1 s.
+Ungefähre Entfernung von deinem Feld zum Feld der Station. Leer, solange die Station ihr Feld nicht gesendet hat. => Approximate distance from your grid to the station's grid. Empty until the station has sent its grid.
 Tempo => Speed
 QSO ins Log => Log QSO
 zuletzt {} UTC => last {} UTC
@@ -998,7 +1090,7 @@ Wen du auf diesem Band gehört hast, zuletzt gehörte oben. Die Entfernung steht
 CQ sucht jemanden zum Funken. Der Heartbeat ist nur ein Lebenszeichen: Andere Stationen melden oft automatisch zurück, wie stark sie dich hören. Beides wird einmal gesendet. Unter „Weitere JS8-Einstellungen“ kannst du es wiederholen lassen. => CQ looks for someone to talk to. The heartbeat is just a sign of life: other stations often report back automatically how well they hear you. Both are sent once. Under “More JS8 settings” you can have them repeated.
 Weitere JS8-Einstellungen => More JS8 settings
 Privates Projekt ohne Verbindung zu den Herstellern, zu JS8Call oder zur WSJT Development Group. Ohne Gewähr, Senden auf eigene Verantwortung. => Private project, not connected with the manufacturers, JS8Call or the WSJT Development Group. No warranty, transmit at your own responsibility.
-Klick in den Wasserfall legt den Sendeton fest (rot). Klick auf ein grünes Rufzeichen öffnet das Gespräch. Ein „?“ ist JS8, das zu schwach oder gestört ist. Orange ist FT8 oder FT4, das kann diese App nicht lesen. => Click the waterfall to set your transmit tone (red). Click a green callsign to open the conversation. A “?” is JS8 that is too weak or disturbed. Orange is FT8 or FT4, which this app cannot read.
+Klick in den Wasserfall legt den Sendeton fest (rot). Klick auf ein Rufzeichen öffnet das Gespräch: Grün sendet gerade oder hat eben gesendet, Blass war in den letzten 10 Minuten zu hören, Rot ruft dich. Ein „?“ ist JS8, das zu schwach oder gestört ist. Orange ist FT8 oder FT4, das kann diese App nicht lesen. => Click the waterfall to set your transmit tone (red). Click a callsign to open the conversation: green is transmitting or has just transmitted, pale was heard in the last 10 minutes, red is calling you. A “?” is JS8 that is too weak or disturbed. Orange is FT8 or FT4, which this app cannot read.
 Gespräch mit {r} öffnen => Open conversation with {r}
 JS8, Rufzeichen noch nicht empfangen => JS8, callsign not received yet
 JS8 erkannt, aber zu schwach oder gestört zum Lesen => JS8 detected, but too weak or disturbed to read
@@ -1020,7 +1112,16 @@ Tonfolgen nach => Tone sequences from
 Quelltext: => Source code:
 WebCATJS8 baut auf JS8Call auf, © 2018 Jordan Sherer KN4CRD und Mitwirkende. JS8Call ist aus WSJT-X entstanden. Dafür gilt dieser Hinweis: => WebCATJS8 is based on JS8Call, © 2018 Jordan Sherer KN4CRD and contributors. JS8Call is derived from WSJT-X, to which this notice applies:
 von S. Franke K9AN, B. Somerville G4WJS und J. Taylor K1JT. => by S. Franke K9AN, B. Somerville G4WJS and J. Taylor K1JT.
-z. B. 5 W, DIPOL => e.g. 5 W, DIPOLE`;
+z. B. 5 W, DIPOL => e.g. 5 W, DIPOLE
+Zuletzt um {} UTC gehört, Gespräch öffnen => Last heard at {} UTC, open conversation
+JS8 braucht eine Uhr, die auf etwa eine Sekunde stimmt. Die App fragt beim Öffnen und beim Empfang danach stündlich die genaue Uhrzeit ab, online beim Server dieser Seite, am eigenen Computer bei time.akamai.com. Ausgeglichen wird nur die Uhr der App, die Uhr des Computers bleibt, wie sie ist. => JS8 needs a clock that is right to within about a second. The app looks up the exact time when it opens and then hourly while receiving, online from this page's server, on your own computer from time.akamai.com. Only the app's clock is corrected, the computer's clock stays as it is.
+Sendeleistung moderat einstellen, denn JS8 sendet lange Texte mit voller Leistung durch. => Set a moderate transmit power, because JS8 transmits long texts at full power.
+So geht JS8 => How JS8 works
+So funkst du mit JS8 => How to operate JS8
+JS8 ist wie Chatten über Funk, nur langsam. Ein Text wird in Stücke zerlegt, jedes Stück dauert bei „Normal“ 15 Sekunden. => JS8 is like chatting by radio, only slowly. A text is split into pieces, and each piece takes 15 seconds at “Normal”.
+Das JS8-Wörterbuch lässt sich nicht laden, Texte bleiben unlesbar. Nimm eine aktuelle Version von Chrome. => The JS8 dictionary cannot be loaded, so texts stay unreadable. Use a current version of Chrome.
+JS8-Gespräche => JS8 conversations
+Zeichen „{r}“ kann JS8 nicht senden. => JS8 cannot send the character “{r}”.`;
 const L10N=(()=>{
   const X=new Map(),T=[],back=new Map(),SKIP='#ftRows tbody,#jsChat .b,#ftLog,#ftSent,#jsCalls,script,style,textarea,#lang,.raw',ATT=['title','aria-label','placeholder'];
   for(const l of EN.split('\n')){const i=l.indexOf(' => ');if(i<0)continue;const d=l.slice(0,i),e=l.slice(i+4);if(/\{[rk]?\}/.test(d))T.push({n:d.replace(/\{[rk]?\}/g,'').length,k:d.match(/\{[rk]?\}/g),e:e.split(/\{[rk]?\}/),r:new RegExp('^'+d.split(/\{[rk]?\}/).map(s=>s.replace(/[.*+?^$()|[\]\\{}]/g,'\\$&')).join('(.+?)')+'$','s')});else{X.set(d,e);if(!back.has(e))back.set(e,d)}}
@@ -1562,7 +1663,7 @@ let bandNow='',bandT=0,runs={},heard=new Map(),msgs=[],seen=new Map(),dts=new Ma
 /* Neues Band: Sendefreigabe zurücknehmen, sie muss bewusst neu gesetzt werden. Die SWR-Messung wechselt selbst und stellt zurück. */
 function bandDisarm(){if(sw.on||!$('arm').checked)return;disarm();$('armF').checked=$('armS').checked=false;const t='Band gewechselt. Setze „Senden freigeben“ neu, wenn du hier senden willst.';say(t);swSay(t);draw()}
 function checkBand(now){if(link&&!freq(0))return;const hz=dialHz(),b=bandOf(hz).replace(/(\d)(c?m)$/,'$1 $2')||(hz/1e6).toFixed(1).replace('.',',')+' MHz';if(b===bandNow)return;
-  const first=!bandNow;bandNow=b;$('ftRowsBand').textContent='('+b+')';const o=DIAL.find(x=>x[0]===b);if(o)$('ftBand').value=o[1];loadLvl();if(first)return;
+  const first=!bandNow;bandNow=b;$('ftRowsBand').textContent='('+b+')';const o=DIAL.find(x=>x[0]===b);if(o)$('ftBand').value=o[1];loadLvl();zeigBaender(true);zeigBetrieb();if(first)return;
   bandT=now;heard.clear();dts.clear();msgs=[];chat.length=0;unread.clear();conv.clear();for(const t of [...$('ftRows').tBodies])t.replaceChildren();setTo('');view=null;drawView();if(ft.on||rep)stopFt('Band gewechselt, Senden gestoppt.');bandDisarm()}
 function onDec(e){const m=e.data;if(!wf||m.t0<bandT)return; // Durchgänge vom vorigen Band verwerfen
   if(m.hit){const h=m.hit,k=[h.mode,m.t0,h.bits.join(''),Math.round(h.f/20)].join();for(const d of[-1,0,1])if(seen.has([h.mode,m.t0,h.bits.join(''),Math.round(h.f/20)+d].join()))return;seen.set(k,1);if(seen.size>800)seen.delete(seen.keys().next().value);
@@ -1570,13 +1671,15 @@ function onDec(e){const m=e.data;if(!wf||m.t0<bandT)return; // Durchgänge vom v
   if(m.run===2&&m.mode==='normal'){const n=[...seen.keys()].filter(k=>k.startsWith('normal,'+m.t0+',')).length;view={...m.view,t0:m.t0,wf};$('ftStat').title=`${n} Rahmen in ${(m.done/1000).toFixed(1).replace('.',',')} s dekodiert`;drawView();
     const s=[...dts.values()].filter(x=>clk()-x.t<900000).map(x=>x.dt).sort((a,b)=>a-b),md=s[s.length>>1];clkWarn(s.length>=3&&Math.abs(md)>.7?md:null)}}
 
-/* --- Was ist zu hören? --- view: Ergebnis von C.survey für den letzten Durchgang. Rufzeichen stehen über ihrer Spur, darunter in Worten, warum etwas nicht gelesen wird. */
+/* --- Was ist zu hören? --- view: Ergebnis von C.survey für den letzten Durchgang. Rufzeichen stehen über ihrer Spur, darunter in Worten, warum etwas nicht gelesen wird.
+   Wer gerade schweigt, bleibt zehn Minuten lang blass stehen: Bei JS8 vergeht zwischen zwei Sendungen oft viel Zeit. */
 let view=null,quiet=false;
 function drawView(){const B=$('wfSig'),now=clk(),w=B.clientWidth||1024,L=[],names=new Set(),ok=view&&view.wf===wf&&now-view.t0<45000,add=(f,b,cls,t,tip,call)=>L.push({x:(sense()<0?1-(f+b/2)/WF_MAX:(f+b/2)/WF_MAX)*w,cls,t,tip,call});
-  if(wf)for(const m of msgs){if(now-m.t>2.2*per(m.mode))continue;const c=strip(m.de),call=c&&c!=='....'?c:'';if(names.has(call||m))continue;names.add(call||m);add(m.f,bw(m.mode),'js',call||'JS8',call?'Gespräch mit '+call+' öffnen':'JS8, Rufzeichen noch nicht empfangen',call)}
+  if(wf)for(const m of msgs){if(now-m.t>2.2*per(m.mode))continue;const c=strip(m.de),call=c&&c!=='....'?c:'';if(names.has(call||m))continue;names.add(call||m);add(m.f,bw(m.mode),'js'+(call&&me.call&&m.to===me.call?' me':'')+(call&&call===ft.dx?' dx':''),call||'JS8',call?'Gespräch mit '+call+' öffnen':'JS8, Rufzeichen noch nicht empfangen',call)}
   if(ok){for(const f of view.js8)add(f,50,'no','?','JS8 erkannt, aber zu schwach oder gestört zum Lesen');for(const[k,n]of[['ft8','FT8'],['ft4','FT4']])for(const f of view[k])add(f,k==='ft4'?83:50,'ot',n,n+', das kann diese App nicht lesen')}
-  /* Zwei Reihen, gelesene Stationen zuerst. Was keinen Platz findet, bleibt weg. */
-  const rows=[[],[]],put=[];for(const e of L){const n=e.t.length*7.4+12,a=Math.max(0,Math.min(w-n,e.x-n/2)),y=rows.findIndex(r=>r.every(([p,q])=>a>q+2||a+n<p-2));if(y<0)continue;rows[y].push([a,a+n]);put.push({...e,a,n,y})}
+  if(wf)for(const[c,h]of[...heard].reverse())if(!names.has(c)&&now-h.t<600000)add(h.f,bw(h.mode),'js alt'+(c===ft.dx?' dx':''),c,'Zuletzt um '+utc(h.t)+' UTC gehört, Gespräch öffnen',c);
+  /* Bis zu drei Reihen, gelesene Stationen zuerst, blasse zuletzt. Was keinen Platz findet, bleibt weg. */
+  const rows=[[],[],[]],put=[];for(const e of L){const n=e.t.length*7.4+12,a=Math.max(0,Math.min(w-n,e.x-n/2)),y=rows.findIndex(r=>r.every(([p,q])=>a>q+2||a+n<p-2));if(y<0)continue;rows[y].push([a,a+n]);put.push({...e,a,n,y})}
   const key=JSON.stringify(put);if(key!==drawView.key){drawView.key=key;B.replaceChildren(...put.map(e=>{const s=mk(e.call?'button':'span',{className:e.cls+' raw',textContent:e.t,title:e.tip});if(e.call){s.type='button';s.onclick=()=>setTo(e.call)}s.style.left=e.a+'px';s.style.width=e.n+'px';s.style.top=e.y*21+2+'px';return s}))}
   $('ftStat').textContent=why(now,ok)}
 function why(now,ok){if(!wf)return'';
@@ -1602,7 +1705,7 @@ function onFrame(h,t0){if(!M)return;const u=M.unpack(h.bits,h.type);if(!u)return
   if(!m.de){const q=/^([A-Z0-9/]{3,11}): ?/.exec(m.body);if(q&&M.valid(q[1])&&!m.part){m.de=q[1];m.head=m.de+': ';m.body=m.body.slice(q[0].length)}}
   if(h.type&2){m.done=true;const c=M.check(m.id,m.body);if(!m.gap&&!m.part){m.ok=c.ok;m.body=c.ok?c.text:m.body}}
   if(m.id===15&&/^\s*[A-R]{2}\d\d/.test(m.body))m.grid=m.body.trim().slice(0,4);
-  const call=strip(m.de);if(call&&call!=='....'&&call!==me.call){if(h.mode==='normal'&&Number.isFinite(h.dt))dts.set(call,{dt:h.dt,t:clk()});const o=heard.get(call)||{};heard.delete(call);heard.set(call,{snr:h.snr,f:h.f,t:t0+P,mode:h.mode,dt:h.dt,grid:m.grid||o.grid||''});if(heard.size>200)heard.delete(heard.keys().next().value);drawHeard()}
+  const call=strip(m.de);if(call&&call!=='....'&&call!==me.call){if(h.mode==='normal'&&Number.isFinite(h.dt))dts.set(call,{dt:h.dt,t:clk()});const o=heard.get(call)||{};heard.delete(call);heard.set(call,{snr:h.snr,f:h.f,t:t0+P,mode:h.mode,dt:h.dt,grid:m.grid||o.grid||''});merkBand(call,m.grid,t0+P,h.snr);if(heard.size>200)heard.delete(heard.keys().next().value);drawHeard()}
   addRow(m);if(m.done)finished(m)}
 const txtOf=m=>(m.part?'… ':'')+(m.head+m.body).trimEnd()+(m.done?m.own||m.ok!==false?'':'  (Prüfsumme falsch)':' …');
 const chat=[],unread=new Map();
@@ -1699,11 +1802,12 @@ function zeitNeu(d){bandT+=d;txSpan=txSpan.map(t=>t+d);rig.t+=d;if(rep){rep.at+=
    FT8 und JS8 brauchen eine Uhr, die auf etwa eine halbe Sekunde stimmt. Stellen kann ein Browser die Computeruhr nicht, die App rechnet den Fehler aber heraus (clkOff in cat-befehle.js).
    - Nach UTC: Ein Browser darf kein NTP, aber jeder Webserver schickt seine Uhrzeit mit (Antwortkopf „Date“), auf ganze Sekunden. Die App fragt deshalb genau um den erwarteten
      Sekundenwechsel herum und halbiert so mit jeder Anfrage den Spielraum. Nach etwa sechs Anfragen bleiben wenige Hundertstel.
-     Online fragt sie beim Empfang von selbst nur die eigene Seite. Vom eigenen Computer gestartet hätte die dieselbe Uhr, dort geht es nur auf Knopfdruck, über time.akamai.com.
+     Online fragt sie nur die eigene Seite. Vom eigenen Computer gestartet hätte die dieselbe Uhr, dort fragt sie time.akamai.com.
+     Von selbst geschieht das beim Öffnen, beim Empfang danach stündlich, und sofort, wenn die Computeruhr springt, etwa nach dem Ruhezustand. Abschaltbar mit utcAuto.
    - Nach den Stationen: Ohne Internet vergleicht sie mit den empfangenen Stationen, deren Uhren meist stimmen.
    Jede App liefert zeitNeu(d): eigene Zeitmarken um d ms verschieben und alte Messwerte vergessen. */
 const LOKAL=/^(localhost|127\.\d+\.\d+\.\d+|\[::1\]|)$/.test(location.hostname),UTCQ=LOKAL?'https://time.akamai.com/':'./';
-let clkWant=null,dtNow=0,nachSt=false,utcJob=false,utcNext=0;const sek=ms=>(ms<0?'−':'+')+(Math.abs(ms)/1000).toFixed(1).replace('.',',')+' s';
+let clkWant=null,dtNow=0,nachSt=false,utcJob=false,utcNext=0,uhrStand=Date.now()-performance.now();const sek=ms=>(ms<0?'−':'+')+(Math.abs(ms)/1000).toFixed(1).replace('.',',')+' s';
 function setClk(ms){if(ft.on||keyed||sw.on){clkWant=ms;return}clkWant=null;const d=ms-clkOff;if(!d)return;clkOff=ms;
   if(base!==null)base+=d;if(wf)wf.since+=d;releasedAt+=d;al.t+=d;for(const k in hold)hold[k]+=d;zeitNeu(d)}
 /* Ergebnis: off = UTC minus Computeruhr in ms, um = Unsicherheit in ms */
@@ -1713,16 +1817,23 @@ async function utcMess(){let lo=-1e15,hi=1e15,rt=1e9,falsch=0;const P=()=>perfor
     const a=P(),r=await fetch(UTCQ,{method:'HEAD',cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(5000)}),b=P(),d=Date.parse(r.headers.get('date'));if(!(d>0))throw new Error('ohne Uhrzeit');
     rt=Math.min(rt,b-a);const l=d-b,h=d+1000-a;if(l>=hi||h<=lo){if(++falsch>2)throw new Error('Uhrzeiten passen nicht zusammen');lo=l;hi=h}else{lo=Math.max(lo,l);hi=Math.min(hi,h)}}
   if(hi-lo>500)throw new Error('zu ungenau');return{off:(lo+hi)/2+P()-Date.now(),um:(hi-lo)/2}}
-async function utcSync(auto){if(utcJob)return;utcJob=true;const I=$('clkInfo'),B=$('utcGo'),alt=I.textContent;B.disabled=true;if(!auto)I.textContent='UTC wird geprüft …';
-  try{const r=await utcMess(),T=Math.max(100,2*r.um),ms=Math.abs(r.off)<T?0:Math.abs(r.off-clkOff)<T?clkOff:Math.round(r.off);if(auto&&nachSt)return;nachSt=false;utcNext=performance.now()+18e5;setClk(ms);
-    I.textContent=ms?'Uhr nach UTC ausgeglichen ('+sek(ms)+')':'Uhr stimmt mit UTC';I.title=`Geprüft um ${utc(Date.now()+ms)} UTC, genau auf etwa ${Math.max(.01,r.um/1000).toFixed(2).replace('.',',')} s`}
-  catch(e){utcNext=performance.now()+12e4;console.info('Zeitabgleich:',e.message);if(auto)I.textContent=alt;else{I.textContent='UTC nicht erreichbar';I.title='Ohne Internet vergleicht die App die Uhr mit den empfangenen Stationen.'}}
+/* Bleibt dauerhaft stehen: wie weit die Uhr dieses Computers bei der letzten Messung neben UTC lag. off = UTC minus Computeruhr, also positiv, wenn sie nachgeht. */
+const sek2=ms=>(Math.abs(ms)/1000).toFixed(2).replace('.',',')+' s',abw=(r,ms)=>(Math.abs(r.off)<5?'Computeruhr stimmt genau':`Computeruhr geht ${sek2(r.off)} ${r.off<0?'vor':'nach'}`)+` (±${sek2(Math.max(10,r.um))})`+(ms?', ausgeglichen':'');
+/* Der letzte gültige Stand wird gemerkt und kommt nach einer erfolglosen Abfrage zurück. */
+let uhrLetzt=null,uhrNr=0;function zeigUhr(t,ti,gilt){const I=$('clkInfo');I.textContent=t;I.title=ti;if(gilt)uhrLetzt=[t,ti];return++uhrNr}
+async function utcSync(auto){if(utcJob)return;utcJob=true;const B=$('utcGo');B.disabled=true;if(!auto)zeigUhr('UTC wird geprüft …','');
+  try{const r=await utcMess(),T=Math.max(100,2*r.um),ms=Math.abs(r.off)<T?0:Math.abs(r.off-clkOff)<T?clkOff:Math.round(r.off);if(auto&&nachSt)return;nachSt=false;utcNext=performance.now()+36e5;uhrStand=Date.now()-performance.now();setClk(ms);
+    zeigUhr(abw(r,ms),`Gemessen um ${utc(Date.now()+r.off)} UTC. `+(ms?'Die App rechnet die Abweichung heraus.':'So wenig stört nicht, die App rechnet erst ab etwa 0,1 s etwas heraus.'),true)}
+  catch(e){utcNext=performance.now()+12e4;console.info('Zeitabgleich:',e.message);
+    if(!auto||!uhrLetzt){const n=zeigUhr('Abweichung von UTC unbekannt, kein Internet','Ohne Internet vergleicht die App die Uhr mit den empfangenen Stationen.');if(uhrLetzt)setTimeout(()=>{if(uhrNr===n)zeigUhr(...uhrLetzt)},4000)}}
   finally{utcJob=false;B.disabled=false}}
 $('utcGo').onclick=()=>utcSync(false);$('utcGo').title=LOKAL?'Fragt die genaue Uhrzeit bei time.akamai.com ab und gleicht die Uhr der App aus.':'Vergleicht die Uhr dieses Computers mit der Uhrzeit des Webservers und gleicht die Uhr der App aus.';
 /* md: mittlerer Zeitversatz der empfangenen Stationen in s, oder null. Positiv heißt: Diese Uhr geht vor. */
 function clkWarn(md){dtNow=md||0;$('clkFix').hidden=md===null;$('ftClock').textContent=md===null?'':`Die Uhr dieses Computers geht gegenüber den Stationen etwa ${Math.abs(md).toFixed(1).replace('.',',')} s ${md>0?'vor':'nach'}.`}
-$('clkFix').onclick=()=>{nachSt=true;setClk(Math.round(clkOff-dtNow*1000));clkWarn(null);$('clkInfo').textContent='Uhr ausgeglichen ('+sek(clkWant??clkOff)+')';$('clkInfo').title='Gilt bis zum Neuladen der Seite'};
-setInterval(()=>{if(clkWant!==null)setClk(clkWant);else if(!LOKAL&&wf&&!nachSt&&!ft.on&&!keyed&&performance.now()>utcNext)utcSync(true)},1000);
+$('clkFix').onclick=()=>{nachSt=true;setClk(Math.round(clkOff-dtNow*1000));clkWarn(null);zeigUhr('Uhr ausgeglichen ('+sek(clkWant??clkOff)+')','Gilt bis zum Neuladen der Seite',true)};
+/* Weicht die Computeruhr plötzlich von der laufenden Zeit ab, wurde sie gestellt oder der Computer hat geschlafen. Der alte Ausgleich gilt dann nicht mehr. */
+setInterval(()=>{const u=Date.now()-performance.now(),an=$('utcAuto').checked;if(Math.abs(u-uhrStand)>250){uhrStand=u;if(an){nachSt=false;utcNext=0}}
+  if(clkWant!==null)setClk(clkWant);else if(an&&(wf||!utcNext)&&!nachSt&&!ft.on&&!keyed&&!sw.on&&performance.now()>utcNext)utcSync(true)},1000);
 
 /* --- Anzeige --- */
 function setTo(c){$('jsTo').value=c;pick(c);estimate();drawFt()}
@@ -1731,7 +1842,8 @@ function full(){const to=$('jsTo').value.trim().toUpperCase(),t=$('jsText').valu
 function estimate(){let t='';const x=full();if(x&&M&&me.call){try{const n=M.build(me.call,me.grid,x,ft.mode).length,s=n*C.MODES[ft.mode].P;t=`Sendezeit etwa ${s<90?s+' Sekunden':komma(s/60,1)+' Minuten'} (${n} ${n===1?'Durchgang':'Durchgänge'})`}catch(e){t=e.message}}$('jsEst').textContent=t}
 /* Entfernung zwischen den Mitten zweier Felder, deshalb nur ungefähr */
 const ctr=g=>/^[A-R]{2}\d\d$/.test(g||'')?[(g.charCodeAt(1)-65)*10-90+ +g[3]+.5,(g.charCodeAt(0)-65)*20-180+g[2]*2+1]:null;
-function distTxt(g){const a=ctr(me.grid),b=ctr(g);if(!a||!b)return'';const r=Math.PI/180,h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2,d=12742*Math.asin(Math.min(1,Math.sqrt(h)));return d<100?'unter 100 km':'ca. '+(Math.round(d/(d<1000?10:100))*(d<1000?10:100)).toLocaleString('de-DE')+' km'}
+function kmTxt(g){const a=ctr(me.grid),b=ctr(g);if(!a||!b)return'';const r=Math.PI/180,h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2,d=12742*Math.asin(Math.min(1,Math.sqrt(h))),s=d<1000?10:100;return d<100?'< 100':String(Math.round(d/s)*s)}
+const distTxt=g=>{const k=kmTxt(g);return!k?'':k==='< 100'?'unter 100 km':'ca. '+(+k).toLocaleString('de-DE')+' km'};
 const ago=t=>{const m=Math.floor((clk()-t)/60000);return m<1?'gerade eben':m<60?'vor '+m+' min':'vor '+Math.floor(m/60)+' h'};
 function drawHeard(){const L=[...heard.entries()].reverse(),B=$('jsHeard'),y=B.scrollTop;$('jsHeardN').textContent=L.length;$('jsCalls').replaceChildren(...L.map(([c])=>mk('option',{value:c})));
   const foc=B.contains(document.activeElement)?document.activeElement.dataset.c:'';
@@ -1780,7 +1892,7 @@ rigListe();
 $('rigSel').onchange=()=>{note('');keepRig($('rigSel').value);if($('ftHelp').hidden)
 $('ftHelpGo').onclick()};S.push(()=>{$('rigSel').disabled=!!link||$('connect').disabled});
 $('ftHelpGo').onclick=()=>{const h=$('ftHelp').hidden=!$('ftHelp').hidden;$('ftHelpGo').setAttribute('aria-expanded',!h);$('ftHelpGo').classList.toggle('on',!h)};
-for(const[id,k]of[['myCall','call'],['myGrid','grid']]){$(id).value=me[k];$(id).oninput=()=>{me[k]=$(id).value.trim().toUpperCase().slice(0,k==='grid'?4:11);store('ft8me',me);estimate();if(ft.on||rep)stopFt('Eigene Daten geändert, Senden gestoppt.')};$(id).onchange=()=>$(id).value=me[k]}
+for(const[id,k]of[['myCall','call'],['myGrid','grid']]){$(id).value=me[k];$(id).oninput=()=>{me[k]=$(id).value.trim().toUpperCase().slice(0,k==='grid'?4:11);store('ft8me',me);estimate();if(k==='grid'){zeigBaender();netzFeld()}if(ft.on||rep)stopFt('Eigene Daten geändert, Senden gestoppt.')};$(id).onchange=()=>$(id).value=me[k]}
 /* Locator aus dem Standort. Gespeichert wird nur das vierstellige Feld, nicht die Koordinaten. */
 const locator=(lat,lon)=>{const x=Math.min(359.999,Math.max(0,lon+180)),y=Math.min(179.999,Math.max(0,lat+90)),L=n=>String.fromCharCode(65+n);return L(Math.floor(x/20))+L(Math.floor(y/10))+Math.floor(x%20/2)+Math.floor(y%10)};
 $('gridGo').onclick=()=>{const b=$('gridGo'),say=t=>$('gridInfo').textContent=t;if(!navigator.geolocation)return say('Dieser Browser kann den Standort nicht ermitteln.');b.disabled=true;say('Standort wird ermittelt …');
@@ -1828,8 +1940,111 @@ function repTick(now){if(!rep||ft.on||keyed)return;if(!$('arm').checked||!link||
 function repEnd(t){if(!rep)return;rep=null;say(t)}
 $('ftCq').onclick=()=>repeat('cq');$('jsHb').onclick=()=>repeat('hb');
 /* Weitere Einstellungen, gemerkt in js8opt */
-const OPT=['jsCqT','jsCqR','jsHbR','jsStat','jsGrp','jsNo','jsAck','jsBeep','jsNoHb','wakeOn'],opt=store('js8opt')||{};
-for(const k of OPT){const e=$(k),c=e.type==='checkbox';if(k in opt)c?e.checked=opt[k]:e.value=opt[k];e.onchange=()=>{if(k==='jsGrp')e.value=words(e.value).map(g=>'@'+g.replace(/^@+/,'')).join(' ');if(k==='jsNo')e.value=words(e.value).join(' ');opt[k]=c?e.checked:e.value;store('js8opt',opt);if(k==='jsNoHb')$('ftRows').classList.toggle('nohb',e.checked);if(/R$/.test(k))repEnd('Wiederholung beendet.')}}
+const OPT=['jsCqT','jsCqR','jsHbR','jsStat','jsGrp','jsNo','jsAck','jsBeep','jsNoHb','wakeOn','utcAuto'],opt=store('js8opt')||{};
+for(const k of OPT){const e=$(k),c=e.type==='checkbox';if(k in opt)c?e.checked=opt[k]:e.value=opt[k];e.onchange=()=>{if(k==='jsGrp')e.value=words(e.value).map(g=>'@'+g.replace(/^@+/,'')).join(' ');if(k==='jsNo')e.value=words(e.value).join(' ');opt[k]=c?e.checked:e.value;store('js8opt',opt);if(k==='utcAuto')utcNext=0;if(k==='jsNoHb')$('ftRows').classList.toggle('nohb',e.checked);if(/R$/.test(k))repEnd('Wiederholung beendet.')}}
+$('clkInfo').textContent=$('utcAuto').checked?'Abweichung von UTC wird gemessen …':'Abweichung von UTC nicht gemessen';
+/* --- Übersicht über die Bänder und wer mich hört --- Bei JS8 ist weniger los als bei FT8, deshalb zählt die letzte Stunde. */
+const FENSTER=60;
+/* ---------- Wer ist auf welchem Band? ----------
+   Merkt sich zu jedem Rufzeichen, auf welchen Bändern es zuletzt zu hören war, auch über Bandwechsel und Neuladen hinweg, 24 Stunden lang.
+   Gezählt wird nur, was die App selbst dekodiert hat. Das zuletzt gehörte Rufzeichen steht am Ende von gehoert und oben in der Liste.
+   Die App liefert APP (Betriebsart), DIAL, bandNow, qsos und tuneBand() und ruft für jede gelesene Station merkBand() auf. */
+const merk=k=>APP.toLowerCase()+k; // Namen im Speicher des Browsers, zum Beispiel ft8baender
+const TAG=864e5,gehoert=new Map((store(merk('baender'))||[]).map(([c,g,b])=>[c,{g,b}])),bandRang=b=>{const i=DIAL.findIndex(x=>x[0]===b);return i<0?99:i};
+let baenderNeu=false;
+/* c: Rufzeichen, g: Feld oder leer, t: Zeit in ms, snr: Signalstärke in dB */
+function merkBand(c,g,t,snr){if(!bandNow||c===me.call||!/^(?=.*\d)(?=.*[A-Z])[A-Z\d/]{3,11}$/.test(c))return;
+  const e=gehoert.get(c)||{g:'',b:{}};e.g=g||e.g;e.b[bandNow]=[t,snr];gehoert.delete(c);gehoert.set(c,e);baenderNeu=true}
+function sichereBaender(){baenderNeu=false;const alt=clk()-TAG;for(const[c,e]of gehoert){for(const b in e.b)if(e.b[b][0]<alt)delete e.b[b];if(!Object.keys(e.b).length||gehoert.size>2000)gehoert.delete(c)}
+  store(merk('baender'),[...gehoert].map(([c,e])=>[c,e.g,e.b]))}
+/* Solange die Maus über der Liste steht oder ein Knopf darin angewählt ist, bleibt sie stehen, sonst rutscht einem das Ziel unter dem Zeiger weg. */
+function zeigBaender(sofort){const T=$('bdRows');if(!sofort&&(T.matches(':hover')||T.querySelector(':focus-visible')))return;
+  const q=$('bdSuche').value.trim().toUpperCase(),w=$('bdBand').value,jetzt=clk(),anzahl={};for(const e of gehoert.values())for(const b in e.b)anzahl[b]=(anzahl[b]||0)+1;
+  if(document.activeElement!==$('bdBand')){const L=Object.keys(anzahl).sort((a,b)=>bandRang(a)-bandRang(b));if(w&&!anzahl[w])L.push(w);$('bdBand').replaceChildren(mk('option',{value:'',textContent:'alle Bänder'}),...L.map(b=>mk('option',{value:b,textContent:`${b} (${anzahl[b]||0})`})));$('bdBand').value=w}
+  const L=[...gehoert].reverse().filter(([c,e])=>c.includes(q)&&(!w||e.b[w])),log=new Set(qsos.map(x=>x.call+' '+bandOf(x.f)));
+  $('bdRows').tBodies[0].replaceChildren(...L.slice(0,150).map(([c,e])=>mk('tr',{},mk('td',{className:'ruf raw',textContent:c}),mk('td',{className:'land',textContent:landTxt(c),title:land(c)?landName(land(c)):''}),mk('td',{className:'km',textContent:kmTxt(e.g),title:e.g}),
+    mk('td',{},...Object.keys(e.b).sort((a,b)=>bandRang(a)-bandRang(b)).map(b=>{const[t,snr]=e.b[b],qso=log.has(c+' '+b.replace(' ','')),ziel=DIAL.find(x=>x[0]===b),da=b===bandNow;
+      return mk('button',{type:'button',className:(da?'da ':'')+(jetzt-t>36e5?'alt':''),disabled:!ziel||da||sw.on,textContent:`${b} ${utc(t)}${qso?' ✓':''}`,title:`${String(snr).replace('-','−')} dB`+(qso?', QSO im Log':'')+(da?', dieses Band ist eingestellt':ziel?'. Klick wechselt auf '+b:''),onclick:()=>{if(sw.on)return;$('ftBand').value=ziel[1];tuneBand()}})})))),
+    ...(L.length?[]:[mk('tr',{},mk('td',{colSpan:4,className:'leer',textContent:gehoert.size?'In den letzten 24 Stunden nicht gehört.':'Noch keine Station gehört.'}))]));
+  $('bdPsk').disabled=!RUFZ.test(q)}
+$('bdSuche').oninput=$('bdBand').onchange=()=>zeigBaender(true);$('bdRows').onmouseleave=()=>zeigBaender();
+setInterval(()=>{if(baenderNeu){sichereBaender();zeigBaender()}},3000);addEventListener('pagehide',()=>{if(baenderNeu)sichereBaender()});
+/* Erst der Klick ruft die fremde Seite auf. Übergeben wird nur das gesuchte Rufzeichen. */
+const pskKarte=c=>open('https://pskreporter.info/pskmap.html?preset&callsign='+encodeURIComponent(c)+'&txrx=tx&mode='+APP+'&timerange=3600','_blank','noopener,noreferrer');
+$('bdPsk').onclick=()=>pskKarte($('bdSuche').value.trim().toUpperCase());$('hmKarte').onclick=()=>RUFZ.test(me.call)?pskKarte(me.call):$('hmInfo').textContent='Trag zuerst unter „Mein Rufzeichen“ dein Rufzeichen ein.';
+/* ---------- Verbindung zu PSK Reporter ----------
+   Empfangsmeldungen von Stationen aus aller Welt, live über MQTT 3.1.1 auf WebSocket, nur lesend. Verbunden wird erst, wenn ein Haken gesetzt ist, und immer nur einmal für alles:
+   - „Was ist auf den Bändern los?“ abonniert die Betriebsart der App im eigenen Feld und den acht Nachbarfeldern. Übertragen wird das Feld.
+   - „Wer hört mich?“ abonniert Meldungen über das eigene Rufzeichen. Übertragen wird das Rufzeichen.
+   Nutzungsregeln: https://mqtt.pskreporter.info/ (nur Nötiges abonnieren, Programmname angeben, langsam neu verbinden, Quelle nennen). */
+const NETZ='wss://mqtt.pskreporter.info:1886/mqtt',netz={ws:null,da:false,feld:'',ruf:'',seit:0,pause:5,uhr:0,zuletzt:0,daten:0,min:new Map()};
+const mqStr=s=>{const b=new TextEncoder().encode(s);return[b.length>>8,b.length&255,...b]},mqPaket=(t,b)=>{const l=[];let n=b.length;do{l.push(n>127?n&127|128:n);n>>=7}while(n);return new Uint8Array([t,...l,...b])};
+const nachbarn=g=>{const[a,b]=ctr(g),L=new Set();for(const y of[0,-1,1])for(const x of[0,-2,2])L.add(locator(Math.max(-89.5,Math.min(89.5,a+y)),(b+x+540)%360-180));return[...L]};
+const RUFZ=/^(?=.*\d)(?=.*[A-Z])[A-Z\d/]{3,11}$/;
+function netzText(t){for(const k of['nb','hm'])if($(k+'Live').checked)$(k+'Info').textContent=t}
+/* Haken, Feld oder Rufzeichen geändert: sofort mit den neuen Wünschen verbinden */
+function netzNeu(){netz.pause=5;netzAuf()}
+function netzAuf(){clearTimeout(netz.uhr);netzZu();const nb=$('nbLive').checked&&ctr(me.grid),hm=$('hmLive').checked&&RUFZ.test(me.call);if(!nb&&!hm)return;
+  const g=nb?me.grid:'',L=nb?nachbarn(g):[];if(g!==netz.feld){netz.min.clear();netz.seit=0}else if(Date.now()-netz.daten>FENSTER*6e3)netz.seit=0;netz.feld=g;netz.ruf=hm?me.call:'';netzText('Verbinde mit PSK Reporter …');
+  const themen=[...L.map(f=>`pskr/filter/v2/+/${APP}/+/+/+/`+f+'/#'),...(hm?[`pskr/filter/v2/+/${APP}/`+me.call.replace(/\//g,'.')+'/#']:[])],nah=new Set(L);
+  let ws,rest=new Uint8Array(0);try{ws=new WebSocket(NETZ,'mqtt')}catch{return netzWieder()}
+  netz.ws=ws;netz.zuletzt=Date.now();ws.binaryType='arraybuffer';ws.onopen=()=>ws.send(mqPaket(0x10,[...mqStr('MQTT'),4,2,0,60,...mqStr(PROG+'-'+Math.random().toString(36).slice(2,10))]));
+  ws.onclose=()=>{if(netz.ws===ws)netzWieder()};
+  ws.onmessage=e=>{if(netz.ws!==ws)return;netz.zuletzt=Date.now();const a=new Uint8Array(e.data),z=new Uint8Array(rest.length+a.length);z.set(rest);z.set(a,rest.length);rest=z;
+    for(;;){let i=1,l=0,s=0,x;do{if(i>=rest.length)return;x=rest[i++];l+=(x&127)<<s;s+=7}while(x&128&&s<28);if(rest.length<i+l)return;const typ=rest[0]>>4,qos=rest[0]>>1&3,p=rest.subarray(i,i+l);rest=rest.slice(i+l);
+      if(typ===2){if(p[1])return ws.close();ws.send(mqPaket(0x82,[0,1,...themen.flatMap(t=>[...mqStr(t),0])]))}
+      else if(typ===9){if(p.subarray(2).every(c=>c>2))return ws.close();netz.pause=5;netz.da=true;if(nb)netz.seit||=clk();zeigBetrieb();zeigHoerer()}
+      else if(typ===3)try{const j=JSON.parse(new TextDecoder().decode(p.subarray(2+(p[0]<<8|p[1])+(qos?2:0))));if(nah.has(String(j.rl).slice(0,4).toUpperCase())){netz.daten=netz.zuletzt;netzMeldung(j)}if(hm&&j.sc===netz.ruf)gehoertVon(j)}catch{}}}}
+function netzZu(){const w=netz.ws;netz.ws=null;netz.da=false;if(w){w.onclose=null;if(w.readyState===1)w.send(new Uint8Array([0xE0,0]));w.close()}}
+/* Nach einem Abbruch erst nach 5 Sekunden neu versuchen, dann jedes Mal doppelt so lange warten, höchstens zwei Minuten. */
+function netzWieder(){netzZu();netzText('Keine Verbindung zu PSK Reporter. Nächster Versuch in {} Sekunden.'.replace('{}',netz.pause));netz.uhr=setTimeout(netzAuf,netz.pause*1000);netz.pause=Math.min(120,netz.pause*2)}
+/* Lebenszeichen. Kommt zwei Minuten lang nichts zurück, etwa nach dem Ruhezustand, wird neu verbunden. */
+setInterval(()=>{const w=netz.ws;if(!w)return;if(Date.now()-netz.zuletzt>12e4)return netzWieder();if(w.readyState===1)w.send(new Uint8Array([0xC0,0]))},45000);
+/* ---------- Was ist auf den Bändern los? ----------
+   Links, was andere in der eigenen Gegend in den letzten Minuten auf jedem Band gehört haben (live, siehe pskreporter.js), rechts der eigene Empfang aus baender.js.
+   FENSTER legt die App fest, in Minuten: kurz bei viel Betrieb, lang bei wenig. */
+$('nbZeit').textContent=FENSTER===60?'Stationen, 1 Stunde':`Stationen, ${FENSTER} Minuten`;
+/* Eine Meldung landet im Fach ihrer Minute. So altert das Bild von selbst, ohne dass jede Meldung einzeln aufgehoben wird. */
+function netzMeldung(j){const b=String(j.b).replace(/^(\d+)(c?m)$/,'$1 $2');if(bandRang(b)>98||!/^[A-Z\d/]{3,11}$/.test(j.sc))return;const m=Math.floor(clk()/6e4);let f=netz.min.get(m);
+  if(!f){netz.min.set(m,f={});for(const k of netz.min.keys())if(k<=m-FENSTER||k>m)netz.min.delete(k)}
+  const e=f[b]||={sender:new Map(),hoerer:new Set()};e.sender.set(j.sc,String(j.sl||'').slice(0,4).toUpperCase());e.hoerer.add(j.rc)}
+function netzStand(){const m=Math.floor(clk()/6e4),S={};for(const[k,f]of netz.min){const alter=m-k;if(alter<0||alter>=FENSTER)continue;
+    for(const b in f){const e=S[b]||={alle:new Map(),neu:new Set(),alt:new Set(),hoerer:new Set()};for(const[c,g]of f[b].sender){e.alle.set(c,g);(alter<FENSTER/2?e.neu:e.alt).add(c)}for(const h of f[b].hoerer)e.hoerer.add(h)}}return S}
+/* Die Zeilen stehen fest, es ändern sich nur ihre Inhalte. So bleibt jedes Band an seinem Platz. */
+const nbZeile=new Map(DIAL.map(([b,f])=>{const Z={go:mk('button',{type:'button',textContent:b,onclick:()=>{if(sw.on)return;$('ftBand').value=f;tuneBand()}}),bar:mk('b'),n:mk('span',{className:'n'}),tr:mk('span',{className:'tr'}),weit:mk('td',{className:'weit'}),ich:mk('td',{className:'ich'})};
+  $('nbRows').tBodies[0].append(Z.tr0=mk('tr',{},mk('td',{},Z.go),mk('td',{className:'st'},mk('div',{},mk('span',{className:'nbbar'},Z.bar),Z.n,Z.tr)),Z.weit,Z.ich));return[b,Z]}));
+function zeigBetrieb(){const an=$('nbLive').checked&&netz.seit,S=an?netzStand():{},jetzt=clk(),max=Math.max(10,...Object.values(S).map(e=>e.alle.size)),reif=an&&jetzt-netz.seit>FENSTER*6e4,ich={},alle=new Set(),hoerer=new Set();
+  for(const e of gehoert.values())for(const b in e.b){const i=ich[b]||={n:0,t:0},t=e.b[b][0];if(jetzt-t<36e5)i.n++;if(t>i.t)i.t=t}
+  for(const[b,Z]of nbZeile){const e=S[b],n=e?e.alle.size:0,i=ich[b],da=b===bandNow;if(e){for(const c of e.alle.keys())alle.add(c);for(const h of e.hoerer)hoerer.add(h)}
+    Z.tr0.className=da?'da':'';Z.go.disabled=da||sw.on;Z.go.title=da?'Dieses Band ist eingestellt.':'Klick wechselt auf '+b;
+    Z.bar.style.width=n/max*100+'%';Z.n.textContent=an?n:'–';Z.n.title=n?`Empfänger: ${e.hoerer.size}`:'';
+    const d=e?e.neu.size-e.alt.size:0,tr=!reif||Math.abs(d)<Math.max(4,.25*Math.max(e?.neu.size||0,e?.alt.size||0))?0:Math.sign(d);Z.tr.textContent=tr>0?'▲':tr<0?'▼':'';Z.tr.title=tr>0?`Wird mehr: in den letzten ${FENSTER/2} Minuten mehr Stationen als in den ${FENSTER/2} davor`:tr<0?`Wird weniger: in den letzten ${FENSTER/2} Minuten weniger Stationen als in den ${FENSTER/2} davor`:'';
+    let w=-1,wc='',wt='';if(e)for(const[c,g]of e.alle){const t=kmTxt(g),k=t?+t||50:-1;if(k>w){w=k;wc=c;wt=t}}
+    Z.weit.textContent=wc&&w>=0?`${wt} ${landTxt(wc)}`:'';Z.weit.title=wc&&w>=0?wc+(land(wc)?', '+landName(land(wc)):''):'';
+    Z.ich.textContent=i?.n?`${i.n} · ${utc(i.t)}`:i?utc(i.t):'';Z.ich.className='ich'+(i&&!i.n?' alt':'');Z.ich.title=!i?'':i.n?`In der letzten Stunde, zuletzt um ${utc(i.t)} UTC`:`Zuletzt um ${utc(i.t)} UTC, in der letzten Stunde nichts`}
+  if(!$('nbLive').checked)$('nbInfo').textContent=netz.ohneFeld&&!ctr(me.grid)?'Trag zuerst unter „Mein Feld“ dein Feld ein, zum Beispiel JO62.':'';else if(netz.seit&&netz.da)$('nbInfo').textContent=(reif?`${alle.size} Stationen rund um ${netz.feld}, Empfänger: ${hoerer.size}.`:`Das Bild ist um ${utc(netz.seit+FENSTER*6e4+6e4)} UTC vollständig, bis dahin steigen die Zahlen noch.`)}
+$('nbLive').onchange=()=>{const an=$('nbLive').checked,feld=!an||!!ctr(me.grid);if(!feld)$('nbLive').checked=false;store(merk('netz'),an&&feld);if(!an){netz.min.clear();netz.seit=0;netz.feld=''}
+  netz.ohneFeld=!feld;netzNeu();zeigBetrieb()};
+/* Neues Feld: erst umziehen, wenn es vollständig ist. */
+function netzFeld(){if($('nbLive').checked&&ctr(me.grid)&&me.grid!==netz.feld)netzNeu();zeigBetrieb();zeigHoerer()}
+setInterval(()=>{if(!document.hidden){zeigBetrieb();zeigHoerer()}},4000);
+/* ---------- Wer hört mich? ----------
+   Stationen, die das eigene Signal empfangen und an PSK Reporter gemeldet haben, je Station und Band die letzte Meldung, 24 Stunden lang gemerkt.
+   Es kommen nur Meldungen an, solange der Haken gesetzt und die App offen ist. */
+const hoerer=new Map((store(merk('hoerer'))||[]).map(e=>[e.c+' '+e.b,e]));
+function gehoertVon(j){const b=String(j.b).replace(/^(\d+)(c?m)$/,'$1 $2'),c=String(j.rc).toUpperCase();if(bandRang(b)>98||!/^[A-Z\d][A-Z\d/_.-]{2,19}$/.test(c))return;const t=Math.min(clk(),1000*(j.t_tx||j.t)||clk()),k=c+' '+b,g=String(j.rl||'').slice(0,4).toUpperCase();
+  if(hoerer.get(k)?.t>=t)return;hoerer.delete(k);hoerer.set(k,{c,b,t,g:ctr(g)?g:'',db:Number.isFinite(j.rp)?j.rp:null,ruf:netz.ruf});for(const[k,e]of hoerer)if(clk()-e.t>TAG||hoerer.size>1000)hoerer.delete(k);store(merk('hoerer'),[...hoerer.values()]);zeigHoerer.g=''}
+/* Neueste oben. Neu gezeichnet wird nur, wenn sich etwas geändert hat. */
+function zeigHoerer(){const an=$('hmLive').checked,L=[...hoerer.values()].filter(e=>e.ruf===me.call&&clk()-e.t<TAG).sort((a,b)=>b.t-a.t).map(e=>({...e,r:e.c.replace(/[-_.].*$/,'')})),H=L.filter(e=>clk()-e.t<36e5),km=e=>+kmTxt(e.g)||(kmTxt(e.g)?50:-1),W=H.reduce((a,e)=>!a||km(e)>km(a)?e:a,null),n=new Set(H.map(e=>e.c)).size;
+  if(!an)$('hmInfo').textContent=netz.ohneRuf&&!RUFZ.test(me.call)?'Trag zuerst unter „Mein Rufzeichen“ dein Rufzeichen ein.':'';else if(netz.da)$('hmInfo').textContent=n?(n===1?'In der letzten Stunde hat dich 1 Station gehört.':`In der letzten Stunde haben dich ${n} Stationen gehört.`)+(km(W)>0?` Am weitesten: ${W.c}, ${kmTxt(W.g)} km, auf ${W.b}.`:''):'Noch keine Meldung. Nach deiner Sendung dauert es meist ein bis fünf Minuten.';
+  const g=[me.call,me.grid,L.length,L[0]?.t,H.length].join();if(g===zeigHoerer.g)return;zeigHoerer.g=g;
+  $('hmRows').tBodies[0].replaceChildren(...L.slice(0,200).map(e=>mk('tr',{className:clk()-e.t>36e5?'alt':''},mk('td',{className:'ruf raw',textContent:e.c}),mk('td',{className:'land',textContent:landTxt(e.r),title:land(e.r)?landName(land(e.r)):''}),mk('td',{className:'km',textContent:kmTxt(e.g),title:e.g}),mk('td',{textContent:e.b}),mk('td',{textContent:e.db===null?'':String(e.db).replace('-','−')}),mk('td',{textContent:utc(e.t)}))),
+    ...(L.length?[]:[mk('tr',{},mk('td',{colSpan:6,className:'leer',textContent:'Noch hat dich niemand gemeldet.'}))]))}
+$('hmLive').onchange=()=>{const an=$('hmLive').checked,ok=!an||RUFZ.test(me.call);if(!ok)$('hmLive').checked=false;store(merk('hm'),an&&ok);netz.ohneRuf=!ok;netzNeu();zeigHoerer()};
+/* Neues Rufzeichen: erst umziehen, wenn die Eingabe fertig ist, nicht bei jedem Buchstaben. */
+$('myCall').addEventListener('change',()=>{if($('hmLive').checked&&me.call!==netz.ruf)netzNeu();zeigHoerer()});
+/* Gemerkte Haken wieder setzen und alles zum ersten Mal zeichnen, ruft die App am Ende auf. */
+function netzStart(){zeigBaender(true);$('nbLive').checked=!!store(merk('netz'))&&!!ctr(me.grid);$('hmLive').checked=!!store(merk('hm'))&&RUFZ.test(me.call);netzNeu();zeigBetrieb();zeigHoerer()}
 $('jsForm').onsubmit=e=>{e.preventDefault();const t=full();if(!t)return say('Schreib zuerst einen Text.');if(sendText(t)){$('jsText').value='';estimate()}};
 $('jsText').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('jsForm').requestSubmit()}};$('jsText').oninput=estimate;
 $('jsTo').oninput=()=>{pick($('jsTo').value.trim().toUpperCase());estimate();drawFt()};$('jsTo').onchange=()=>setTo(ft.dx);
@@ -1844,7 +2059,7 @@ async function listOut(){const info=t=>$('ftOutInfo').textContent=RN(t);let d=[]
   const old=$('ftOut').value,saved=store('ft8out'),u=d.find(x=>x.label&&x.label===saved)||d.find(x=>/usb.*(audio|codec)|codec|c-media/i.test(x.label)),sig=JSON.stringify(d.map(x=>[x.deviceId,x.label]));
   if(sig!==listOut.sig){listOut.sig=sig;$('ftOut').replaceChildren(mk('option',{value:'',textContent:d.length?'Bitte wählen':'Kein Ausgang gefunden'}),...d.map(x=>mk('option',{value:x.deviceId,textContent:x.label||'Ausgang ohne Namen'})),mk('option',{value:'default',textContent:'Standardausgang des Mac'}));$('ftOut').value=old==='default'||d.some(x=>x.deviceId===old)?old:u?u.deviceId:''}
   else if(!$('ftOut').value&&u)$('ftOut').value=u.deviceId;
-  info($('ftOut').value==='default'?$('ftOutInfo').textContent:$('ftOut').value?'':d.length?'Wähle den Eintrag des FTX-1, meist „USB Audio Device“.':location.protocol==='file:'?'Chrome gibt die Tonausgänge nicht frei. Öffne die App unter „johannesosterberg.github.io/WebCATJS8“ oder starte sie mit „WebCATJS8 starten.command“.':'Chrome gibt die Ausgänge erst frei, wenn das Mikrofon erlaubt ist. Klicke auf „Empfang starten“ und wähle „Bei jedem Besuch zulassen“.')}
+  info($('ftOut').value==='default'?$('ftOutInfo').textContent:$('ftOut').value?'':d.length?'Wähle den Eintrag des FTX-1, meist „USB Audio Device“.':location.protocol==='file:'?`Chrome gibt die Tonausgänge nicht frei. Öffne die App unter „johannesosterberg.github.io/${PROG}“ oder starte sie mit „${PROG} starten.command“.`:'Chrome gibt die Ausgänge erst frei, wenn das Mikrofon erlaubt ist. Klicke auf „Empfang starten“ und wähle „Bei jedem Besuch zulassen“.')}
 $('ftOutGo').onclick=async()=>{let s;$('ftOutGo').disabled=true;listOut.sig='';try{if(!wf)s=await askAudio();await listOut()}catch(e){$('ftOutInfo').textContent='Mikrofonzugriff fehlt, deshalb zeigt Chrome keine Ausgänge ('+e.name+').'}s&&s.getTracks().forEach(t=>t.stop());$('ftOutGo').disabled=false};
 $('ftOut').onchange=()=>{const o=$('ftOut').selectedOptions[0];store('ft8out',$('ftOut').value?o.textContent:'');$('ftOutInfo').textContent=$('ftOut').value==='default'?'Stelle in den macOS-Einstellungen unter „Ton“ die Ausgabe auf „USB Audio Device“, sonst kommt der Ton aus den Lautsprechern.':'';if(ft.on)stopFt('Tonausgang gewechselt, Senden gestoppt.')};
 if(navigator.mediaDevices)navigator.mediaDevices.addEventListener('devicechange',()=>{if(wf)listOut()});
@@ -1971,6 +2186,7 @@ $('tabFt').onclick=()=>tab('ft');$('tabSw').onclick=()=>tab('sw');for(const[a,b]
 /* --- Erklärungen zum Anklicken --- */
 const TIPS=[
  [$('wakeOn').parentElement,'Wach halten','Bildschirm und Computer gehen nicht in den Ruhezustand, solange der Empfang läuft und diese Seite sichtbar ist.'],
+ [$('utcAuto').parentElement,'Uhr','JS8 braucht eine Uhr, die auf etwa eine Sekunde stimmt. Die App fragt beim Öffnen und beim Empfang danach stündlich die genaue Uhrzeit ab, online beim Server dieser Seite, am eigenen Computer bei time.akamai.com. Ausgeglichen wird nur die Uhr der App, die Uhr des Computers bleibt, wie sie ist.'],
  [$('ftBand').parentElement,'Band','Stellt das Funkgerät auf die übliche JS8-Frequenz dieses Bands und auf DATA-U. Tagsüber gehen meist 20 bis 10 m gut, abends und nachts eher 80 bis 30 m.',1],
  [$('wfCon').parentElement,'Kontrast','Höher macht schwache Signale im Wasserfall deutlicher. Auf den Empfang hat das keinen Einfluss.',1],
  [$('ftRowsBand').parentElement,'Band','Alles, was gerade zu hören ist. Neueste oben, UTC-Zeit. dB: Signalstärke. Hz: Tonhöhe im Wasserfall. Dahinter Land und Sendegeschwindigkeit. Grün sind CQ-Rufe, Rot ist an dich gerichtet, Blau hast du selbst gesendet. Grau sind Heartbeats. Lange Texte wachsen mit jedem Durchgang, „…“ heißt: Es kommt noch etwas oder ein Teil fehlt. Ein Klick öffnet das Gespräch mit der Station.'],
@@ -2002,7 +2218,7 @@ for(const[el,name,text,inText]of TIPS){const b=mk('button',{type:'button',classN
   if(inText)[...el.childNodes].find(n=>n.nodeType===3&&n.data.trim()).after(b);else el.append(b)}
 addEventListener('click',e=>{if(!tip.contains(e.target))hideTip()});addEventListener('keydown',e=>{if(e.key==='Escape'&&tipBtn){const b=tipBtn;hideTip();b.focus()}});
 if(location.protocol==='file:')note('Bitte öffne die App unter „johannesosterberg.github.io/WebCATJS8“ oder starte sie mit „WebCATJS8 starten.command“. Nur dann merkt sich Chrome die Mikrofon-Erlaubnis, die auch für den Tonausgang nötig ist.');
-S.push(drawFt);drawLog();drawFt();draw();
+S.push(drawFt);drawLog();netzStart();drawFt();draw();
 rigPlan();if(rigInfo(store('rig')))keepRig(store('rig'));else if(store('rig')!=='FTX-1')keepRig(OFFEN);else $('rigSel').value='FTX-1';
 L10N.start();
 </script>

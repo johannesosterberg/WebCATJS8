@@ -22,6 +22,10 @@ JS8Call ist aus WSJT-X entstanden, und WebCATJS8 baut auf JS8Call auf. Die Autor
 
 WebCATJS8 wird weder von der WSJT Development Group noch von JS8Call unterstützt oder empfohlen.
 
+## Daten, die die App auf Wunsch live abruft
+
+- **Betrieb auf den Bändern und „Wer hört mich?“:** [PSK Reporter](https://pskreporter.info/) von Philip Gladstone, live über [mqtt.pskreporter.info](https://mqtt.pskreporter.info/) von Tom Fanning M0LTE. Die Nutzungsregeln dort verlangen: nur Nötiges abonnieren, sich mit Programmnamen melden, langsam neu verbinden, Quelle nennen. Bei sehr vielen Nutzern soll ein eigener Server die Daten verteilen.
+
 ## Nachgeschlagen
 
 - **CAT-Befehle des FTX-1:** Yaesu, „FTX-1 CAT Operation Reference Manual“ (2507-B), ergänzt um Antworten eines echten Geräts

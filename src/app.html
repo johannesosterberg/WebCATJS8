@@ -43,7 +43,7 @@ main,header{max-width:1400px;margin:auto;padding-left:16px;padding-right:16px}bo
 .hinweis{max-width:720px;margin:8px auto 0;line-height:1.5}
 footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:var(--dim);text-align:center}
 #ftRows .land{white-space:nowrap}
-#wfZone span{position:absolute;top:0;height:270px;border-left:1px dashed rgba(236,234,228,.55);pointer-events:none}#wfUse{position:relative;height:42px;font-size:12px;margin-top:3px}#wfUse span{position:absolute;height:19px;line-height:19px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:3px;text-align:center}#wfSig{position:absolute;top:0;left:0;right:0;height:46px;pointer-events:none;overflow:hidden}#wfSig>*{position:absolute;height:19px;min-height:0;line-height:19px;padding:0;border:0;border-radius:3px;font-size:12px;font-weight:400;text-align:center;white-space:nowrap;pointer-events:auto}#wfSig .js{background:#2f5a3a;color:#e6f5e9}#wfSig button.js{font-weight:600;cursor:pointer}#wfSig button.js:hover{background:#3c754b}#wfSig .no{background:#3c454a;color:var(--text)}#wfSig .ot{background:#6b4a17;color:#ffe9c4}#wfUse .hb{background:#3c454a;color:var(--text)}#wfUse .js{background:#2f5a3a;color:#e6f5e9}#wfUse .ot{top:21px;background:#6b4a17;color:#ffe9c4}
+#wfZone span{position:absolute;top:0;height:270px;border-left:1px dashed rgba(236,234,228,.55);pointer-events:none}#wfUse{position:relative;height:42px;font-size:12px;margin-top:3px}#wfUse span{position:absolute;height:19px;line-height:19px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:3px;text-align:center}#wfSig{position:absolute;top:0;left:0;right:0;height:67px;pointer-events:none;overflow:hidden}#wfSig>*{position:absolute;height:19px;min-height:0;line-height:19px;padding:0;border:0;border-radius:3px;font-size:12px;font-weight:400;text-align:center;white-space:nowrap;pointer-events:auto}#wfSig .js{background:#2f5a3a;color:#e6f5e9}#wfSig button.js{font-weight:600;cursor:pointer}#wfSig button.js:hover{background:#3c754b}#wfSig .no{background:#3c454a;color:var(--text)}#wfSig .ot{background:#6b4a17;color:#ffe9c4}#wfUse .hb{background:#3c454a;color:var(--text)}#wfUse .js{background:#2f5a3a;color:#e6f5e9}#wfUse .ot{top:21px;background:#6b4a17;color:#ffe9c4}
 .tri{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,.8fr);gap:12px;margin:12px 0}.tri>.panel{margin-top:0}.tri.set{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;margin-bottom:24px}
 .col{display:flex;flex-direction:column}.col .rows,#jsHeard{flex:1 1 0;min-height:0;height:auto;overflow:auto}.flt{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.flt label{display:flex;gap:7px;align-items:center;min-height:28px}.flt input{accent-color:var(--acc)}
 #ftRows,#ftRows tbody{display:block}#ftRows tr{display:grid;grid-template-columns:auto auto auto auto 1fr;column-gap:12px;padding:5px 4px 3px 8px;border-bottom:1px solid #23282b}#ftRows td{padding:0;font-size:12px;text-align:left}#ftRows td:nth-child(2):not(.tx)::after{content:" dB"}#ftRows td:nth-child(3)::after{content:" Hz"}#ftRows td:last-child{grid-column:1/-1}#ftRows td small{font-size:12px;color:var(--dim)}#ftRows td small.x{color:var(--text);font-weight:600}#ftRows td button{padding:0 4px 0 0;min-height:26px;font-size:15px}
@@ -56,6 +56,10 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 @media(max-width:720px){.tri,.tri.set{grid-template-columns:minmax(0,1fr)}.cTalk{order:-2}.cSta{order:-1}.col .rows{flex:none;height:360px}#jsChat{height:240px}}
 .msgx{max-width:1368px;margin:0 auto 12px;padding:10px 14px;border-radius:8px;background:#4a3a17;color:#ffe9c4;font-size:14px}.msgx[hidden]{display:none}
 .opts .arm{margin:0}.opts .arm input{accent-color:var(--acc)}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px;align-items:start}
+#clkInfo{min-width:330px}@media(max-width:560px){#clkInfo{min-width:100%}}
+#wfSig .alt{opacity:.55}#wfSig .alt:hover{opacity:1}#wfSig .me{background:#b3352a;color:#fff}#wfSig button.me:hover{background:#c64337}#wfSig .dx{box-shadow:inset 0 0 0 1px currentColor}
+.tri.netz{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr)}.netz .rows td,.netz .rows td:not(:last-child){padding-top:2px;vertical-align:middle}@media(max-width:1000px){.tri.netz{grid-template-columns:1fr 1fr}.tri.netz>:first-child{grid-column:1/-1}}@media(max-width:720px){.tri.netz{grid-template-columns:minmax(0,1fr)}}
+/*@@gemeinsam/band-uebersichten.css@@*/
 /*@@gemeinsam/symbole.css@@*/
 </style>
 </head>
@@ -103,13 +107,13 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
       <label>Kontrast<input type="range" id="wfCon" min="20" max="80" value="50"></label>
       <span id="wfRead"></span></div>
     <div id="wfBox" hidden><canvas id="wfSpec" width="1024" height="70"></canvas><div id="wfSig"></div><canvas id="wfFall" width="1024" height="200" role="img" aria-label="Wasserfall des Empfangstons"></canvas><div id="wfZone"></div><div id="wfTx"></div><div id="wfUse"></div><div id="wfLine" hidden></div><div id="wfAxis"></div></div>
-    <p class="hint">Klick in den Wasserfall legt den Sendeton fest (rot). Klick auf ein grünes Rufzeichen öffnet das Gespräch. Ein „?“ ist JS8, das zu schwach oder gestört ist. Orange ist FT8 oder FT4, das kann diese App nicht lesen.</p>
+    <p class="hint">Klick in den Wasserfall legt den Sendeton fest (rot). Klick auf ein Rufzeichen öffnet das Gespräch: Grün sendet gerade oder hat eben gesendet, Blass war in den letzten 10 Minuten zu hören, Rot ruft dich. Ein „?“ ist JS8, das zu schwach oder gestört ist. Orange ist FT8 oder FT4, das kann diese App nicht lesen.</p>
   </section>
   <div id="viewFt">
     <section class="panel ftbar">
       <strong id="ftUtc" aria-label="UTC-Zeit"></strong><div class="prog" aria-hidden="true"><b id="ftProg"></b></div><button id="utcGo">UTC abgleichen</button>
       <label>Band <select id="ftBand"></select></label>
-      <span id="ftRig"></span><span id="ftStat"></span><span id="clkInfo"></span><span id="ftClock" role="status"></span><button id="clkFix" hidden>Uhr ausgleichen</button>
+      <span id="clkInfo"></span><span id="ftRig"></span><span id="ftStat"></span><span id="ftClock" role="status"></span><button id="clkFix" hidden>Uhr ausgleichen</button>
     </section>
     <div class="tri">
       <section class="panel col cBand">
@@ -130,6 +134,9 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
         <div id="ftNext"></div><div id="ftInfo" role="status"></div>
       </section>
       <section class="panel col cSta"><h2>Stationen (<span id="jsHeardN">0</span>)</h2><div id="jsHeard"></div></section>
+    </div>
+    <div class="tri netz">
+<!--@@gemeinsam/band-uebersichten.html@@-->
     </div>
     <div class="tri set">
       <div>
@@ -186,7 +193,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
           <div id="swRes" hidden><div id="swPlot"></div><p class="hint">Unter der gestrichelten Linie (SWR 2) passt die Antenne gut.</p><details><summary>Werte als Tabelle</summary><table class="mono swt"><thead><tr><th>MHz</th><th>SWR</th></tr></thead><tbody id="swTab"></tbody></table></details><button id="swCsv" style="margin-top:8px">Als CSV speichern</button></div></section>
   </div>
   <input type="checkbox" id="arm" hidden>
-  <section class="panel" id="more" style="margin-bottom:24px"><h2>Weitere Einstellungen</h2><div class="opts"><div><label class="arm"><input type="checkbox" id="wakeOn" checked> Computer beim Empfang wach halten</label></div><div><button id="dimGo" aria-pressed="false" title="Bildschirm am Funkgerät dunkel oder wieder hell stellen" disabled>Display dunkel</button><p class="hint">Stellt nur den Bildschirm am Funkgerät auf die kleinste Helligkeit, die LEDs bleiben an. Beim Trennen kommt deine Helligkeit zurück.</p></div></div></section>
+  <section class="panel" id="more" style="margin-bottom:24px"><h2>Weitere Einstellungen</h2><div class="opts"><div><label class="arm"><input type="checkbox" id="wakeOn" checked> Computer beim Empfang wach halten</label><label class="arm"><input type="checkbox" id="utcAuto" checked> Uhr automatisch nach UTC abgleichen</label></div><div><button id="dimGo" aria-pressed="false" title="Bildschirm am Funkgerät dunkel oder wieder hell stellen" disabled>Display dunkel</button><p class="hint">Stellt nur den Bildschirm am Funkgerät auf die kleinste Helligkeit, die LEDs bleiben an. Beim Trennen kommt deine Helligkeit zurück.</p></div></div></section>
 </main>
 <footer>© 2026 Johannes Osterberg, DN9ABC
 <!--@@gemeinsam/hinweis-haftung.html@@-->
@@ -199,6 +206,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 <!--quelltext-->
 <!--@@gemeinsam/hinweis-quelle-steuerung.html@@-->
 <li><b>SWR-Umrechnung:</b> Stützwerte aus <a href="https://github.com/Hamlib/Hamlib/blob/master/rigs/yaesu/ftx1/ftx1.h" target="_blank" rel="noopener">Hamlib</a>, Datei von Terrell Deppe KJ5HST, LGPL 2.1 oder neuer.</li>
+<li><b>Betrieb auf den Bändern, „Wer hört mich?“:</b> Empfangsmeldungen von <a href="https://pskreporter.info/" target="_blank" rel="noopener">PSK Reporter</a>, Philip Gladstone, live über <a href="https://mqtt.pskreporter.info/" target="_blank" rel="noopener">mqtt.pskreporter.info</a>, Tom Fanning M0LTE. Nur bei gesetztem Haken.</li>
 <li><b>Länder:</b> eigene Tabelle, abgeglichen mit <a href="https://www.country-files.com/" target="_blank" rel="noopener">cty.dat</a> von Jim Reisert AD1C.</li>
 <li>Privates Projekt ohne Verbindung zu den Herstellern, zu JS8Call oder zur WSJT Development Group. Ohne Gewähr, Senden auf eigene Verantwortung.</li></ul></details></footer>
 <div id="tip" role="status" hidden></div>
@@ -209,7 +217,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 </script>
 <script>
 'use strict';
-const APP='JS8',TAKT={oft:['FA;','TX;'],selten:['AG0;','MD0;','PC;','ST;','FT;','SH0;'],senden:['TX;','RM5;','RM6;','RM4;','RI0;']};
+const APP='JS8',PROG='WebCATJS8',TAKT={oft:['FA;','TX;'],selten:['AG0;','MD0;','PC;','ST;','FT;','SH0;'],senden:['TX;','RM5;','RM6;','RM4;','RI0;']};
 /*@@gemeinsam/helfer.js@@*/
 /*@@gemeinsam/sprache.js@@*/
 /*@@gemeinsam/funkgeraete.js@@*/

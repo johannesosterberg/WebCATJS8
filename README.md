@@ -15,12 +15,16 @@ Das Bild zeigt Beispieldaten mit einem nachgebildeten Funkgerät.
 ## Was es kann
 
 - **Drei Spalten:** alles auf dem Band, das Gespräch und die gehörten Stationen mit Land, Feld und Entfernung
-- **Wasserfall mit Rufzeichen:** Sie stehen direkt über ihrer Spur, ein Klick öffnet das Gespräch. FT8 und FT4 werden erkannt und markiert, damit klar ist, warum dort nichts gelesen wird.
+- **Wasserfall mit Rufzeichen:** Sie stehen direkt über ihrer Spur und bleiben zehn Minuten lang blass stehen, ein Klick öffnet das Gespräch. FT8 und FT4 werden erkannt und markiert, damit klar ist, warum dort nichts gelesen wird.
 - **Vier Geschwindigkeiten**, alle gleichzeitig im Empfang
 - **Antworten schwacher Stationen:** Kurze Antworten von Stationen, mit denen du schreibst, liest der Decoder rund 4 dB schwächer als andere Signale (gemessen mit künstlichen Signalen).
 - **CQ, Heartbeat und automatische Antworten**, auf Wunsch wiederholt
+- **Wer hört mich?** Zeigt live, welche Stationen dein Signal empfangen (über PSK Reporter, nur auf Wunsch)
+- **Übersicht über die Bänder:** was in deiner Gegend in der letzten Stunde los war (auf Wunsch live von PSK Reporter) und welches Rufzeichen du selbst auf welchem Band gehört hast
 - **Logbuch** mit ADIF-Ausgabe, **SWR-Messung** über ein Band, Ton pegelt sich selbst ein
 - Oberfläche auf Deutsch und Englisch
+
+![Übersicht über die Bänder und wer dich hört, Beispieldaten](bilder/baender.png)
 
 Noch nicht dabei: Postfach (MSG TO, QUERY MSGS) und Weiterleiten über andere Stationen.
 
@@ -32,14 +36,18 @@ Es gibt nichts zu installieren:
 2. Verbinde das Funkgerät per USB mit dem Computer, wähle es oben aus und klicke auf „Verbinden“.
 3. Klicke auf „Empfang starten“ und erlaube das Mikrofon mit „Bei jedem Besuch zulassen“. Gemeint ist damit der Ton des Funkgeräts. „Funkgerät einrichten“ erklärt den Rest.
 
-GitHub liefert nur die Seite aus, danach läuft alles auf deinem Computer. Logbuch, Einstellungen und Empfangenes bleiben in deinem Browser. Ins Internet geht die App nur in zwei Fällen: für die Uhrzeit (nächster Abschnitt) und wenn du dein Feld per Standort ermitteln lässt, dann fragt der Browser seinen Standortdienst.
+GitHub liefert nur die Seite aus, danach läuft alles auf deinem Computer. Logbuch, Einstellungen und Empfangenes bleiben in deinem Browser. Ins Internet geht die App nur in diesen Fällen:
+
+- **Uhrzeit:** siehe nächster Abschnitt.
+- **Feld per Standort ermitteln:** Dann fragt der Browser seinen Standortdienst.
+- **„Live von PSK Reporter“:** Beide Haken sind anfangs aus. „Was ist auf den Bändern los?“ überträgt dein Feld an `mqtt.pskreporter.info`, „Wer hört mich?“ dein Rufzeichen.
 
 ### Die Uhr muss stimmen
 
 JS8 sendet und empfängt in einem festen Takt nach UTC. Geht die Uhr des Computers mehr als etwa eine Sekunde falsch, wird schlechter oder gar nicht dekodiert. Stellen kann ein Browser die Computeruhr nicht, WebCATJS8 rechnet den Fehler aber beim Empfangen und Senden heraus:
 
-- **Online-Fassung:** Während des Empfangs vergleicht die App die Uhr alle 30 Minuten von selbst mit der Uhrzeit des Webservers von GitHub. Dafür ruft sie nur ihre eigene Seite ein paarmal ab. Mit „UTC abgleichen“ geht es auch sofort.
-- **Vom eigenen Computer gestartet:** Die App fragt nur, wenn du auf „UTC abgleichen“ klickst, und zwar bei `time.akamai.com`. Akamai sieht dabei wie jeder Webserver deine IP-Adresse.
+- **Automatisch:** Die App fragt beim Öffnen, beim Empfang danach stündlich und nach dem Ruhezustand nach der genauen Uhrzeit. Neben dem Band steht, um wie viel die Uhr deines Computers abweicht. Abschalten kannst du das unter „Weitere Einstellungen“.
+- **Wo sie fragt:** Die Online-Fassung ruft dafür nur ihre eigene Seite bei GitHub ein paarmal ab. Vom eigenen Computer gestartet fragt sie `time.akamai.com`. Akamai sieht dabei wie jeder Webserver deine IP-Adresse.
 - **Ohne Internet:** Weichen die empfangenen Stationen im Mittel mehr als 0,7 Sekunden ab, erscheint „Uhr ausgleichen“. Dann richtet sich die App nach ihnen.
 
 Der Ausgleich gilt nur in der App und nur bis zum Neuladen der Seite. Die Uhr des Computers bleibt, wie sie ist.
@@ -95,7 +103,7 @@ src/js8-decoder.js       Kodieren und Dekodieren, läuft auch im Worker
 src/js8-nachrichten.js   Rahmen und Text, Kommandos
 src/js8-woerterbuch.gz   Wörterbuch von JS8Call für kürzere Texte
 src/englisch.txt         englische Texte
-src/gemeinsam/           Funkgeräte, Verbindung, Wasserfall, SWR-Messung, Zeitabgleich, Sprache
+src/gemeinsam/           Funkgeräte, Verbindung, Wasserfall, SWR-Messung, Zeitabgleich, Band-Übersichten, PSK Reporter, Sprache
 docs/                    fertige Seite, von build.py erzeugt, nicht von Hand ändern
 test/                    Gerätetest mit nachgebildeten Funkgeräten
 server.py                liefert docs/ auf diesem Computer aus

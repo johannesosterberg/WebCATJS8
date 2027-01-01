@@ -39,3 +39,9 @@ Das JS8-Wörterbuch lässt sich nicht laden, Texte bleiben unlesbar. Nimm eine a
 JS8-Gespräche => JS8 conversations
 Zeichen „{r}“ kann JS8 nicht senden. => JS8 cannot send the character “{r}”.
 Nachrichten => Messages
+alle => everyone
+Tippe deinen Text und drücke Enter. Schreib kurz, die Sendezeit steht darüber. Antworte erst, wenn die Gegenstation fertig ist (kein „…“ mehr am Ende). => Type your text and press Enter. Keep it short; the transmit time is shown above. Only reply once the other station has finished (no “…” left at the end).
+Zum Senden oben „Senden freigeben“ anhaken. => To transmit, tick “Enable transmit” above.
+Bereit zum Senden. => Ready to transmit.
+· ca. {k} km => · approx. {k} km
+· unter 100 km => · under 100 km

@@ -14,7 +14,7 @@ Das Protokoll stammt von [JS8Call](https://github.com/js8call/js8call), WebCATJS
 
 ## Was es kann
 
-- **Drei Spalten:** alles auf dem Band, das Gespräch und die gehörten Stationen mit Land, Feld und Entfernung. Ein Klick auf das Feld zeigt es auf der Karte.
+- **Drei Spalten:** links alles auf dem Band, in der Mitte oben alles zum Senden und darunter das Gespräch, rechts die gehörten Stationen mit Land, Feld und Entfernung. Ein Klick auf das Feld zeigt es auf der Karte.
 - **Wasserfall mit Rufzeichen:** Sie stehen direkt über ihrer Spur und bleiben zehn Minuten lang blass stehen, ein Klick öffnet das Gespräch. FT8 und FT4 werden erkannt und markiert, damit klar ist, warum dort nichts gelesen wird.
 - **Vier Geschwindigkeiten**, alle gleichzeitig im Empfang
 - **Antworten schwacher Stationen:** Kurze Antworten von Stationen, mit denen du schreibst, liest der Decoder rund 4 dB schwächer als andere Signale (gemessen mit künstlichen Signalen).

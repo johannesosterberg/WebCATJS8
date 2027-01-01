@@ -169,7 +169,7 @@ function tick(){const now=clk(),P=per(ft.mode),slot=Math.floor(now/P),p=now%P;
       if(r.n===0&&now-t0>=end+500)go(1);else if(r.n===1&&now-t0>=Q-130)go(2)}
   // Nachrichten, deren Rest ausbleibt, als unvollständig abschließen
   for(const m of msgs)if(!m.done&&now-m.t>3.5*per(m.mode)){m.done=true;m.gap=true;m.body+=' … (Rest fehlt)';addRow(m)}
-  repTick(now);
+  repTick(now);if(tick.wf!==!!wf){tick.wf=!!wf;drawFt()}
   if(ft.on&&!wf)return stopFt('Empfang beendet.');
   if(ft.on&&!$('arm').checked)return stopFt('Senden ist nicht mehr freigegeben.');
   if(ft.on&&!keyed&&P-p<900&&link)rigCheck();
@@ -202,13 +202,13 @@ function drawHeard(){const L=[...heard.entries()].reverse(),B=$('jsHeard'),y=B.s
   B.replaceChildren(...L.slice(0,100).map(([c,h])=>{const n=unread.get(c),fl=ctr(h.grid)?feldLink(h.grid):null,b=mk('button',{type:'button',className:fl?'mitfeld':'',title:'zuletzt '+utc(h.t)+' UTC',onclick:()=>setTo(c)},mk('span',{textContent:landTxt(c)+'  '+c}),mk('span',{textContent:h.snr+' dB'}),mk('small',{textContent:(fl?'· ':'')+[fl?'':h.grid,distTxt(h.grid),ago(h.t),SPEED[h.mode]].filter(Boolean).join(' · ')}),n?mk('span',{className:'new',textContent:n+' neu'}):'');b.dataset.c=c;b.setAttribute('aria-pressed',c===ft.dx);if(fl)fl.dataset.c=c;return mk('div',{className:'sta'},b,...(fl?[fl]:[]))}));
   if(!L.length)B.append(mk('p',{className:'hint',textContent:'Hier erscheint, wen du hörst.'}));B.scrollTop=y;if(foc)[...B.querySelectorAll('[data-c]')].find(b=>b.dataset.c===foc&&b.tagName===art)?.focus()}
 setInterval(drawHeard,30000);
-/* Verlauf: mit gewählter Station alles von ihr und an sie, sonst alles von mir und an mich. Heartbeats bleiben draußen. */
-function drawChat(live){const B=$('jsChat'),dx=ft.dx,end=!live||B.scrollHeight-B.scrollTop-B.clientHeight<40,y=B.scrollTop,mine=m=>!!me.call&&m.to===me.call;
-  const L=chat.filter(m=>m.kind!=='hb'&&(dx?m.call===dx&&(m.id!==29||m.own||mine(m)):m.own&&!/HEARTBEAT/.test(m.head)||mine(m)||groupHit(m.to))).slice(-100);
+/* Verlauf, Neuestes oben: mit gewählter Station alles von ihr und an sie, sonst alles von mir und an mich. Heartbeats bleiben draußen. */
+function drawChat(live){const B=$('jsChat'),dx=ft.dx,end=!live||B.scrollTop<40,y=B.scrollTop,hoch=B.scrollHeight,mine=m=>!!me.call&&m.to===me.call;
+  const L=chat.filter(m=>m.kind!=='hb'&&(dx?m.call===dx&&(m.id!==29||m.own||mine(m)):m.own&&!/HEARTBEAT/.test(m.head)||mine(m)||groupHit(m.to))).slice(-100).reverse();
   B.replaceChildren(...L.map(m=>{let t=txtOf(m);const who=strip(m.de);if(!m.part&&t.startsWith(m.de+': '))t=t.slice(m.de.length+2);const to=m.own?dx:mine(m)?me.call:'';if(to&&t.startsWith(to+' '))t=t.slice(to.length+1);
     return mk('div',{className:'b'+(m.own?' me':mine(m)||groupHit(m.to)?'':' ot')},mk('small',{textContent:[utc(m.t0),dx?'':m.own?'':who,m.own?'du':m.snr+' dB'].filter(Boolean).join(' · ')}),t)}));
   if(!L.length)B.append(mk('p',{className:'no',textContent:dx?'Noch nichts von oder an '+dx+'.':'Klick links auf eine Nachricht oder rechts auf eine Station. Ohne Auswahl siehst du hier alles, was an dich geht.'}));
-  B.scrollTop=end?B.scrollHeight:y}
+  B.scrollTop=end?0:y+B.scrollHeight-hoch}
 /* Bereiche unter dem Wasserfall, in echter Frequenz gerechnet: Sie wandern mit, wenn am Gerät gedreht wird. */
 function zones(){const d=link?freq(0):$('ftBand').value*1000,s=link?sense():1,g=[d,s].join();if(g===zones.g)return;zones.g=g;const o=DIAL.find(([,k])=>Math.abs(k*1000-d)<4000),U=[],Z=[];
   const seg=(a,b,cls,t,tip)=>{let x=(a-d)*s,y=(b-d)*s;if(x>y)[x,y]=[y,x];x=Math.max(0,x);y=Math.min(WF_MAX,y);if(y-x<60)return;const e=mk('span',{className:cls,textContent:t,title:tip});e.style.left=(s<0?1-y/WF_MAX:x/WF_MAX)*100+'%';e.style.width=(y-x)/WF_MAX*100+'%';U.push(e)};
@@ -216,10 +216,12 @@ function zones(){const d=link?freq(0):$('ftBand').value*1000,s=link?sense():1,g=
   if(s&&d&&o){const j=o[1]*1000;seg(j+500,j+1000,'hb','Heartbeat','Lebenszeichen, meist 500 bis 1000 Hz');seg(j+1000,j+2500,'js','JS8-Gespräche','CQ und Gespräche, meist 1000 bis 2500 Hz');line(j+500);line(j+2500);
     for(const[n,L]of OTHER)for(const k of L)seg(k*1000+200,k*1000+3000,'ot',n,'Hier senden auch '+n+'-Stationen, diese App kann sie nicht lesen')}
   $('wfUse').replaceChildren(...U);$('wfZone').replaceChildren(...Z)}
+/* Was zum Senden noch fehlt, steht dort, wo sonst Meldungen stehen */
+const wartet=()=>!wf?'Starte zuerst den Empfang.':!link?'Zum Senden muss das Funkgerät verbunden sein.':!$('arm').checked?'Zum Senden oben „Senden freigeben“ anhaken.':'Bereit zum Senden.';
 function drawFt(){zones();$('jsCmds').classList.toggle('none',!ft.dx||ft.dx[0]==='@');const tx=keyed==='ft8',h=heard.get(ft.dx),b=bw(ft.mode);feldZeile($('ftDx'),ft.dx?[landTxt(ft.dx),ft.dx].filter(Boolean).join('  '):'',ft.dx&&h?h.grid:'',ft.dx&&h?[distTxt(h.grid),h.snr+' dB'].filter(Boolean).join('  '):'');
-  $('ftNext').textContent=ft.on?(tx?`Sendet Teil ${ft.i+1} von ${ft.q.length}: `:ft.i?`Weiter mit Teil ${ft.i+1} von ${ft.q.length}: `:'Startet im nächsten Durchgang: ')+ft.text:'';$('ftInfo').textContent=ft.info;
+  $('ftNext').textContent=ft.on?(tx?`Sendet Teil ${ft.i+1} von ${ft.q.length}: `:ft.i?`Weiter mit Teil ${ft.i+1} von ${ft.q.length}: `:'Startet im nächsten Durchgang: ')+ft.text:'';if(/^(Starte zuerst den|Zum Senden muss das) /.test(ft.info)&&wartet()!==ft.info)ft.info='';const ruhe=!ft.info&&!ft.on;$('ftInfo').textContent=ruhe?wartet():ft.info;$('ftInfo').classList.toggle('ruhe',ruhe);
   $('ftNext').classList.toggle('live',tx);$('ftStop').disabled=!ft.on&&!rep;$('ftTxf').value!==''+ft.txf&&document.activeElement!==$('ftTxf')&&($('ftTxf').value=ft.txf);
-  for(const e of document.querySelectorAll('#jsCmds button'))e.disabled=ft.on||!ft.dx||ft.dx[0]==='@';for(const i of['ftCq','jsHb','jsSend'])$(i).disabled=ft.on||sw.on;$('jsMode').disabled=ft.on;$('jsLog').disabled=!ft.dx||ft.dx[0]==='@';
+  for(const e of document.querySelectorAll('#jsCmds button'))e.disabled=ft.on||!ft.dx||ft.dx[0]==='@';for(const i of['ftCq','jsHb','jsSend'])$(i).disabled=ft.on||sw.on;$('jsSend').classList.toggle('on',$('arm').checked);$('jsMode').disabled=ft.on;$('jsLog').disabled=!ft.dx||ft.dx[0]==='@';
   $('ftRig').textContent=link&&freq(0)?`${rigName}: ${fmt(freq(0))} ${MODES[mode(0)]||''}`+(rigGood()?'':`, sendet auf ${fmt(wantHz())} DATA-U`):'';
   $('armF').checked=$('arm').checked;$('armF').disabled=!link;const x=$('wfTx'),f=ft.on?ft.f:ft.txf;x.style.left=(sense()<0?1-(f+b)/WF_MAX:f/WF_MAX)*100+'%';x.style.width=b/WF_MAX*100+'%'}
 function drawLog(){$('ftLog').replaceChildren(...qsos.slice(0,50).map(q=>mk('div',{},`${new Date(q.t1).toISOString().slice(0,10)} ${utc(q.t1)}  ${landTxt(q.call)} ${q.call} `,feldLink(q.grid),`  ${q.rs}/${q.rr}`)));$('ftAdif').disabled=!qsos.length;$('ftCount').textContent=qsos.length}

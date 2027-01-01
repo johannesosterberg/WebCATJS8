@@ -21,6 +21,7 @@ Kontrast => Contrast
 Wasserfall des Empfangstons => Waterfall of the received audio
 UTC-Zeit => UTC time
 Uhr ausgleichen => Correct clock
+Uhr => Clock
 nur CQ => CQ only
 Land => Country
 ADIF speichern => Save ADIF

@@ -36,7 +36,7 @@
 main,header{max-width:1400px;margin:auto;padding-left:16px;padding-right:16px}body{--breite:1400px}
 .btns{display:flex;flex-wrap:wrap;gap:6px}
 .rows td{font-size:14px;color:var(--dim);vertical-align:top}.rows td:not(:last-child){padding-top:6px}.rows .slot td{text-align:left!important;font-size:12px;padding-top:8px}
-.rows button{white-space:pre-wrap;overflow-wrap:anywhere}.rows .own button{color:#9cc7ee}.rows .hb button{color:var(--dim)}#jsText{width:100%;margin-top:4px;font:inherit;color:var(--text);background:#30363a;border:1px solid var(--line);border-radius:6px;padding:8px 11px;resize:vertical;text-transform:uppercase}#jsTo{text-transform:uppercase}#jsTo::placeholder{text-transform:none}#jsAuto{accent-color:var(--acc)!important}#ftDx:empty{display:none}
+.rows button{white-space:pre-wrap;overflow-wrap:anywhere}.rows .own button{color:#9cc7ee}.rows .hb button{color:var(--dim)}#jsText{width:100%;font:inherit;color:var(--text);background:#30363a;border:1px solid var(--line);border-radius:6px;padding:8px 11px;resize:none;text-transform:uppercase}#jsTo{text-transform:uppercase}#jsTo::placeholder{text-transform:none}#jsAuto{accent-color:var(--acc)!important}#ftDx:empty{display:none}
 #ftRows.only tbody tr:not(.cq):not(.mine):not(.own){display:none}
 #ftHelp{margin-bottom:12px}#ftHelp+.panel{margin-top:0}#jsGuide{margin-bottom:12px}#jsGuide+.panel{margin-top:0}#jsGuide p,#jsGuide ol{max-width:75ch}#jsGuide ol{margin:0;padding-left:22px}#jsGuide li{margin:6px 0}#ftHelp ol{margin:0;padding-left:22px;max-width:75ch}#ftHelp li{margin:5px 0}#ftCheck{list-style:none;padding:0;margin:0;font-size:14px}#ftCheck .good{color:var(--ok)}#ftCheck .bad{color:#ff9c91}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.two{align-items:end}#myGrid::placeholder{text-transform:none}.loc{display:flex;gap:6px;margin-top:4px}.two .loc input{margin-top:0;min-width:0;flex:1}#gridGo{padding:0;width:40px;flex:none;display:grid;place-items:center}#gridInfo:empty{display:none}#jsMore>*+*{margin-top:12px}#jsMore .hint{margin-top:4px}#jsMore .two select{width:100%}.two label,.full{font-size:14px;display:block}.two input,.full select{width:100%;margin-top:4px;accent-color:var(--acc)}#myCall,#myGrid{text-transform:uppercase}
@@ -48,12 +48,16 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
 .col{display:flex;flex-direction:column}.col .rows,#jsHeard{flex:1 1 0;min-height:0;height:auto;overflow:auto}.flt{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.flt label{display:flex;gap:7px;align-items:center;min-height:28px}.flt input{accent-color:var(--acc)}
 #ftRows,#ftRows tbody{display:block}#ftRows tr{display:grid;grid-template-columns:auto auto auto auto auto 1fr;column-gap:12px;padding:5px 4px 3px 8px;border-bottom:1px solid #23282b}#ftRows td{padding:0;font-size:12px;text-align:left}#ftRows td:nth-child(2):not(.tx)::after{content:" dB"}#ftRows td:nth-child(3)::after{content:" Hz"}#ftRows td:empty{display:none}#ftRows td:last-child{grid-column:1/-1}#ftRows td small{font-size:12px;color:var(--dim)}#ftRows td small.x{color:var(--text);font-weight:600}#ftRows td button{padding:0 4px 0 0;min-height:26px;font-size:15px}
 #ftRows.nohb tr.hb{display:none}#ftRows tr.sel{box-shadow:inset 3px 0 var(--acc)}
-.talkh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}.talkh h2{margin:0}.to{display:flex;gap:10px;align-items:center;font-size:14px}.to input{flex:1;min-width:0}#jsForm #ftDx{margin-top:10px;font-size:17px}
-#jsChat{height:clamp(200px,calc(100vh - 590px),290px);overflow:auto;background:var(--well);border-radius:6px;margin:10px 0;padding:10px;display:flex;flex-direction:column;gap:8px}#jsChat>:first-child{margin-top:auto}#jsChat .b{max-width:86%;align-self:flex-start;background:#2c3236;border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}#jsChat .b.me{align-self:flex-end;background:#24435a}#jsChat .b.ot{background:none;border:1px solid var(--line);color:var(--dim)}#jsChat small{display:block;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}#jsChat .me small{color:#b4cde0}#jsChat .no{margin:auto;max-width:34ch;text-align:center;color:var(--dim);font-size:14px}
-#jsCmds{margin-bottom:10px}#jsCmds button{font-size:13px;min-height:32px;padding:5px 9px}#jsCmds.none{display:none}.act{align-items:center;margin-top:8px}.act .arm{margin:0}.frei{flex:1 0 100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 14px}.tempo{display:flex;align-items:center;gap:8px;font-size:14px}.tempo button.q{margin-left:0}#jsAll{accent-color:var(--acc)}
+/* Mitte: oben alles zum Senden, darunter das Gespräch mit der neuesten Nachricht zuerst */
+.frei,.ruf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px}.frei .arm{margin:0}.ruf{margin:8px 0 10px}.ruf .btns{align-items:center}
+#jsForm{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:4px 8px;font-size:14px}#jsForm>input{width:100%;align-self:start}#jsForm .txz{grid-column:2/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}#jsEst{color:var(--dim);font-size:13px}#jsSend{align-self:stretch;min-width:112px}
+.stand{min-height:40px;margin-top:6px;font-size:14px}.stand>*{min-height:0!important}.stand .ruhe{color:var(--dim)}.stand #ftNext{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.talkh{display:flex;gap:6px 10px;align-items:center;border-top:1px solid var(--line);padding-top:10px}.talkh h2{margin:0}.talkh #ftDx{margin:0;font-size:14px;flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#jsLog{margin-left:auto;flex:none}
+.verlauf{height:clamp(280px,calc(100vh - 590px),370px);display:flex;flex-direction:column;gap:10px;margin-top:10px}#jsChat{flex:1;min-height:0;overflow:auto;background:var(--well);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:8px}#jsChat>*{flex:none}#jsChat .b{max-width:86%;align-self:flex-start;background:#2c3236;border-radius:8px;padding:6px 10px;overflow-wrap:anywhere}#jsChat .b.me{align-self:flex-end;background:#24435a}#jsChat .b.ot{background:none;border:1px solid var(--line);color:var(--dim)}#jsChat small{display:block;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}#jsChat .me small{color:#b4cde0}#jsChat .no{margin:auto;max-width:34ch;text-align:center;color:var(--dim);font-size:14px}
+#jsCmds button{font-size:13px;min-height:32px;padding:5px 9px}#jsCmds.none{display:none}.tempo{display:flex;align-items:center;gap:8px;font-size:14px}.tempo button.q{margin-left:0}#jsAll{accent-color:var(--acc)}
 #jsHeard{margin-top:4px}#jsHeard .sta{position:relative}#jsHeard .sta .feld{position:absolute;left:8px;top:29px;font-size:12px;line-height:normal}#jsHeard .sta .mitfeld small{text-indent:34px}#jsHeard button{display:grid;grid-template-columns:1fr auto;gap:1px 8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 8px;min-height:0;font-variant-numeric:tabular-nums}#jsHeard button:hover{background:#2f353a}#jsHeard button[aria-pressed=true]{background:#333a3f;box-shadow:inset 3px 0 var(--acc)}#jsHeard small{font-size:12px;color:var(--dim)}#jsHeard .new{justify-self:end;background:var(--tx);color:#fff;border-radius:9px;padding:0 7px;font-size:12px;font-weight:600}
-@media(max-width:1000px){.tri{grid-template-columns:1fr 1fr}.tri .cSta{grid-column:1/-1}.tri #jsHeard{flex:none;max-height:260px}.tri.set{grid-template-columns:1fr 1fr}}
-@media(max-width:720px){.tri,.tri.set{grid-template-columns:minmax(0,1fr)}.cBand{order:-3}.cTalk{order:-2}.cSta{order:-1}.col .rows{flex:none;height:260px}#jsChat{height:240px}}
+@media(max-width:1000px){.tri{grid-template-columns:1fr 1fr}.tri .cSta{grid-column:1/-1}.tri #jsHeard{flex:none;max-height:260px}.tri.set{grid-template-columns:1fr 1fr}.ruf{gap:6px}.ruf button:not(.q){padding-left:9px;padding-right:9px}#jsForm{grid-template-columns:118px minmax(0,1fr)}#jsForm .txz{display:contents}#jsEst{grid-row:4;grid-column:1/-1;min-height:18px}#jsSend{grid-row:3;grid-column:2;min-height:37px}.talkh{flex-wrap:wrap}.talkh #ftDx{display:block;order:1;flex:1 0 100%;min-height:22px}}
+@media(max-width:720px){.tri,.tri.set{grid-template-columns:minmax(0,1fr)}.cBand{order:-3}.cTalk{order:-2}.cSta{order:-1}.col .rows{flex:none;height:260px}}
 .msgx{max-width:1368px;margin:0 auto 12px;padding:10px 14px;border-radius:8px;background:#4a3a17;color:#ffe9c4;font-size:14px}.msgx[hidden]{display:none}
 .opts .arm{margin:0}.opts .arm input{accent-color:var(--acc)}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px;align-items:start}
 #wfSig .alt{opacity:.55}#wfSig .alt:hover{opacity:1}#wfSig .me{background:#b3352a;color:#fff}#wfSig button.me:hover{background:#c64337}#wfSig .dx{box-shadow:inset 0 0 0 1px currentColor}
@@ -79,7 +83,7 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
       <ol>
         <li><b>Zuhören:</b> Wähle ein Band und starte den Empfang. Nach und nach erscheinen links Nachrichten.</li>
         <li><b>Jemanden rufen:</b> Klicke eine Station an. Sie steht dann bei „An“. Mit „Wie hörst du mich?“ fragst du nach deinem Signal. Viele Stationen antworten darauf automatisch.</li>
-        <li><b>Schreiben:</b> Tippe deinen Text und drücke Enter. Schreib kurz, die Sendezeit steht darunter. Antworte erst, wenn die Gegenstation fertig ist (kein „…“ mehr am Ende).</li>
+        <li><b>Schreiben:</b> Tippe deinen Text und drücke Enter. Schreib kurz, die Sendezeit steht darüber. Antworte erst, wenn die Gegenstation fertig ist (kein „…“ mehr am Ende).</li>
         <li><b>Selbst rufen:</b> „CQ rufen“ sucht jemanden zum Funken. „Heartbeat“ ist nur ein Lebenszeichen, darauf kommen oft automatische Empfangsberichte.</li>
         <li><b>Verabschieden:</b> Mit „73, Tschüss“ beendest du das Gespräch. Das QSO kommt dann von selbst ins Log.</li>
       </ol>
@@ -118,16 +122,16 @@ footer{max-width:1400px;margin:0 auto;padding:0 16px 24px;font-size:13px;color:v
         <div class="rows"><table id="ftRows"><thead hidden><tr><th>UTC</th><th>dB</th><th>Hz</th><th>Land</th><th>Feld</th><th>Tempo</th><th>Nachricht</th></tr></thead><tbody></tbody></table></div>
       </section>
       <section class="panel cTalk">
-        <div class="talkh"><h2>Gespräch</h2><div class="btns"><button id="ftCq">CQ rufen</button><button id="jsHb">Heartbeat</button></div></div>
+        <div class="frei"><label class="arm"><input type="checkbox" id="armF"> Senden freigeben</label><label class="tempo">Geschwindigkeit<select id="jsMode"></select></label></div>
+        <div class="ruf"><div class="btns"><button id="ftCq">CQ rufen</button><button id="jsHb">Heartbeat</button></div><button id="ftStop">Stopp</button></div>
         <form id="jsForm">
-          <label class="to">An<input type="text" id="jsTo" list="jsCalls" autocomplete="off" spellcheck="false" placeholder="Rufzeichen, leer = an alle"></label><datalist id="jsCalls"></datalist>
-          <div id="ftDx"></div>
-          <div id="jsChat" role="log" aria-label="Gesprächsverlauf" tabindex="0"></div>
-          <div class="btns" id="jsCmds"></div>
-          <label class="full">Text<textarea id="jsText" rows="2" spellcheck="false"></textarea></label><p class="hint" id="jsEst" role="status"></p>
-          <div class="btns act"><div class="frei"><label class="arm"><input type="checkbox" id="armF"> Senden freigeben</label><label class="tempo">Geschwindigkeit<select id="jsMode"></select></label></div><button id="jsSend" class="on">Senden</button><button type="button" id="ftStop">Stopp</button><button type="button" id="jsLog">QSO ins Log</button></div>
+          <label for="jsTo">An</label><div class="txz"><label for="jsText">Text</label><span id="jsEst" role="status"></span></div>
+          <input type="text" id="jsTo" list="jsCalls" autocomplete="off" spellcheck="false" placeholder="alle"><datalist id="jsCalls"></datalist>
+          <textarea id="jsText" rows="2" spellcheck="false"></textarea><button id="jsSend">Senden</button>
         </form>
-        <div id="ftNext"></div><div id="ftInfo" role="status"></div>
+        <div class="stand"><div id="ftNext"></div><div id="ftInfo" role="status"></div></div>
+        <div class="talkh"><h2>Gespräch</h2><div id="ftDx"></div><button id="jsLog">QSO ins Log</button></div>
+        <div class="verlauf"><div class="btns" id="jsCmds"></div><div id="jsChat" role="log" aria-label="Gesprächsverlauf" tabindex="0"></div></div>
       </section>
       <section class="panel col cSta"><h2>Stationen (<span id="jsHeardN">0</span>)</h2><div id="jsHeard"></div></section>
     </div>

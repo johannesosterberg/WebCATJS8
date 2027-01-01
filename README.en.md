@@ -14,7 +14,7 @@ The protocol comes from [JS8Call](https://github.com/js8call/js8call), so WebCAT
 
 ## What it does
 
-- **Three columns:** everything on the band, the conversation, and the stations heard with country, grid and distance. Click the grid square to see it on the map.
+- **Three columns:** everything on the band on the left, all transmit controls with the conversation below them in the middle, and the stations heard with country, grid and distance on the right. Click the grid square to see it on the map.
 - **Waterfall with callsigns:** they appear right above their trace and stay there in a paler shade for ten minutes, a click opens the conversation. FT8 and FT4 are recognised and marked, so you can see why nothing is read there.
 - **Four speeds**, all received at the same time
 - **Replies from weak stations:** short replies from stations you are talking to are read about 4 dB weaker than other signals (measured with synthetic signals).
